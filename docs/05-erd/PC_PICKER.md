@@ -73,9 +73,20 @@ Các cột thông số là số giá trị khác NULL của cột sinh trong ngu
 | FR | Quan sát từ dữ liệu và mã nguồn | Hành vi đề xuất |
 | --- | --- | --- |
 | FR-PCB-001 | productService.js dòng 50–68 trên main chỉ so socket khi có cả hai phía. Cả 1.340 CPU đều thiếu socket. | Thiếu một phía trả UNKNOWN, khác nhau trả INCOMPATIBLE. Chỉ xác nhận quy tắc này đạt khi hai giá trị chuẩn hóa khớp. |
-| FR-PCB-002 | buildService.js dòng 43–49 đọc v_ram_type. Tất cả bo và RAM đều thiếu trường này. RAM có speed và modules, bo có memory_slots. | Xác minh quy ước mã hóa DDR trước khi suy ra từ speed. Cộng đủ thanh theo số bộ. Không tự gán DDR. |
+| FR-PCB-002 | buildService.js dòng 43–49 đọc v_ram_type. Tất cả bo và RAM đều thiếu trường này. RAM có speed và modules, bo có memory_slots. | Chỉ dùng chuẩn DDR đã xác minh. Kiểm tra cách ghi số thanh và dung lượng theo đơn vị bán trước khi tính. Xem ví dụ bên dưới. |
 | FR-PCB-003 | 5.009/5.669 GPU có length, chỉ 1/5.293 vỏ có max_gpu_length_mm. | Kiểm tra chuẩn bo, vỏ và iGPU theo SRS. Kiểm tra kích thước GPU là đề xuất mở rộng, cần thống nhất đơn vị. |
 | FR-PCB-004 | 1.340 CPU có TDP, 2.681 nguồn có wattage. GPU chưa có TDP theo bảng đếm. | Khi có GPU cần TDP mà chưa biết, trả UNKNOWN. Chỉ dùng quy tắc demo tổng TDP cộng 100 W khi đủ thông số. |
 | FR-PCB-005 và 006 | Giá và thông số còn thiếu. | Lưu được nháp của chủ sở hữu. Khi thêm trọn bộ phải kiểm tra lại tương thích, giá, SKU, tồn và từng lỗi. Nếu bị chặn thì giỏ không đổi. |
 
 Các nhãn UNKNOWN và INCOMPATIBLE là đề xuất cho dịch vụ ở bước 06. Chưa sửa ứng dụng hoặc nhập dữ liệu vào MySQL.
+
+## FR-PCB-002 · Đếm theo đơn vị bán
+
+Đề xuất lưu thông số đã xác minh trong `skus.specs`. Với bo mạch, cần chuẩn DDR và số khe. Với RAM, cần chuẩn DDR và số thanh mỗi đơn vị bán. Để hiển thị tổng GB, phân biệt dung lượng của cả bộ với dung lượng từng thanh. Chưa xác minh được chuẩn DDR thì giữ giá trị chưa biết.
+
+| Dòng trong cùng phiên bản cấu hình | build_items.quantity | Thanh trên một đơn vị bán | Dung lượng một đơn vị bán |
+| --- | --- | --- | --- |
+| Bộ DDR5 2 × 8 GB | 1 | 2 | 16 GB |
+| Thanh DDR5 8 GB | 1 | 1 | 8 GB |
+
+Hai dòng chiếm 3 khe và có tổng 24 GB. Nếu chọn hai bộ cùng SKU thì một dòng có quantity bằng 2, chiếm 4 khe và có tổng 32 GB. Giá tính theo số đơn vị bán. Không nhân lại dung lượng cả bộ với số thanh. Ví dụ dùng dữ liệu giả và giữ nguyên DDL.

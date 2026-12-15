@@ -30,10 +30,14 @@ Nguồn gồm PCB-HL-001, BR-PCB-001 và BP-03.
 
 Đối chiếu loại RAM và số khe của đúng bo mạch, tính đủ số thanh đã chọn.
 
-- **FR-PCB-002-A** — Bo có 2 khe DDR5 chấp nhận 2 thanh DDR5 nếu các điều kiện khác đạt.
-- **FR-PCB-002-B** — Một bộ 2 thanh cộng 1 thanh lẻ vượt 2 khe. RAM DDR4 trên bo DDR5 cũng phải bị chặn.
+- **FR-PCB-002-A** — Trên bo DDR5, 2 thanh DDR5 vừa đủ 2 khe. Bo 4 khe nhận 1 thanh 8 GB hoặc bộ 2 × 8 GB kèm 1 thanh lẻ 8 GB cùng chuẩn. Trường hợp 3 thanh dùng 3/4 khe, còn 1 khe, tổng 24 GB.
+- **FR-PCB-002-B** — Bộ 2 thanh kèm 1 thanh lẻ cần 3 khe nên thiếu 1 khe trên bo 2 khe. RAM DDR4 trên bo DDR5 bị chặn dù còn khe. Cả hai trường hợp đều giữ nguyên giỏ.
 
-Nguồn gồm PCB-HL-002, BR-PCB-001 và BP-03.
+Đếm số thanh của từng bộ nhân với số bộ được chọn, rồi cộng các thanh lẻ. Hiển thị tổng dung lượng, số khe đã dùng và số khe còn trống khi đủ dữ liệu. Dưới ngưỡng đề xuất 16 GB, chỉ gợi ý nâng cấp. Không chặn lưu hoặc thêm vào giỏ chỉ vì dung lượng thấp.
+
+Nếu chưa có xung đột đã biết và thiếu chuẩn DDR, số khe hoặc số thanh, trả UNKNOWN. Nêu trường thiếu, cho lưu nháp nếu có SKU và chưa chuyển cả bộ vào giỏ. Nếu chỉ thiếu dung lượng, bỏ qua gợi ý nâng cấp.
+
+Nguồn gồm PCB-HL-002, BR-PCB-001 và [BP-03](../03-flows/BP-03.md). Trong [đặc tả RAM](../../specs/PCB-002.md), A2 minh họa tiêu chí A, B1 và B2 minh họa tiêu chí B.
 
 ## FR-PCB-003 — Vỏ và đồ họa (P0)
 

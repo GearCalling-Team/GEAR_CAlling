@@ -6,23 +6,25 @@
 ## Đầu tuần
 
 - [ ] Chốt mục tiêu tuần và người làm, người rà soát cho từng mã. Điền tên trước khi bắt đầu.
-- [ ] Xác nhận phiên bản tài liệu 06 trên nhánh làm việc. Ghi phụ thuộc còn thiếu vào bàn giao của mã liên quan.
+- [x] Xác nhận phiên bản tài liệu 06 trên nhánh làm việc. Ghi phụ thuộc còn thiếu vào bàn giao của mã liên quan.
 
 **Mục tiêu tuần** · Đối chiếu ba thay đổi của SDS/SDD v0.2.1 với SRS 04. Ghi riêng các điểm cần sửa ở ERD 05.
 
 | Mã | Kết quả cần bàn giao | Người làm / rà soát | Trạng thái |
 | --- | --- | --- | --- |
-| PCB-002 | SRS và trace.csv nêu đúng cả hai trường hợp lắp 3 thanh RAM | — / — | Sẵn sàng |
+| PCB-002 | SRS và trace.csv nêu đúng cả hai trường hợp lắp 3 thanh RAM | — / — | Bản nháp chờ rà soát |
 | ROM-008 | Xác định quyền chuyển chủ, phê duyệt chủ phụ và giới hạn 2 chủ. Liệt kê ảnh hưởng đến ERD | — / — | Chờ phân công |
 | GAM-006 | Mô tả tin nhắn, chỉ báo đang nhập và quyền xem theo phòng. Ghi câu hỏi về lưu tin | — / — | Chờ phân công |
 
 ## Hôm nay · PCB-002
 
 - [ ] **Nhận việc** · Ghi tên và nhánh thực tế. Kiểm tra `git status -sb` để tránh ghi đè phần người khác đang làm.
-- [ ] **Đọc đúng phần** · Mở mục `FR-PCB-002` trong `docs/04-srs/PCB.md` và các dòng cùng mã trong `docs/04-srs/trace.csv`.
-- [ ] **Thực hiện** · Bổ sung trường hợp bo 4 khe nhận 3 thanh đúng chuẩn, còn 1 khe. Giữ ca bo 2 khe thiếu 1 khe và ca sai chuẩn DDR.
-- [ ] **Đối chiếu** · Kiểm tra hai tệp thống nhất về mã và kết quả. Chạy `git diff --check` và `git diff --cached --check`. Ghi phần chưa thử.
-- [ ] **Bàn giao** · Cập nhật `handoff/PCB-002.md` với bằng chứng, vướng mắc và đúng một bước tiếp theo. Đổi trạng thái trong bảng nếu cần.
+- [x] **Đọc đúng phần** · Mở mục `FR-PCB-002` trong `docs/04-srs/PCB.md` và các dòng cùng mã trong `docs/04-srs/trace.csv`.
+- [x] **Thực hiện** · Bổ sung trường hợp bo 4 khe nhận 3 thanh đúng chuẩn, còn 1 khe. Giữ ca bo 2 khe thiếu 1 khe và ca sai chuẩn DDR.
+- [x] **Đối chiếu** · Kiểm tra hai tệp thống nhất về mã và kết quả. Chạy `git diff --check` và `git diff --cached --check`. Ghi phần chưa thử.
+- [x] **Bàn giao** · Cập nhật `handoff/PCB-002.md` với bằng chứng, vướng mắc và đúng một bước tiếp theo. Đổi trạng thái trong bảng nếu cần.
+
+- [ ] **Rà soát** · Đối chiếu A2 và B1 với PCB-03 trước khi duyệt bản nháp.
 
 ## Cuối tuần
 
