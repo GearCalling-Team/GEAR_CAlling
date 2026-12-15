@@ -20,9 +20,24 @@
 
 ¹ Admin có đầy đủ quyền Member, Staff và quản trị trên cùng tài khoản. Staff cần có thêm quyền khách hàng để dùng chức năng Member.
 
-² Tham gia cần phòng mở và mã hợp lệ. Host chỉ là quyền trong phòng mình tạo.
+² Tham gia cần phòng mở và mã hợp lệ. Host là chủ chính hiện tại của đúng phòng, do tạo phòng hoặc nhận chuyển quyền. Chủ phụ có các quyền Member và phần bổ sung dưới đây.
 
 ³ Thành viên cùng phòng không đọc địa chỉ của chủ đơn. Kiểm tra cả phản hồi từ máy chủ, kể cả khi trang đã ẩn nút.
+
+## Quyền Party Room · ROM-008
+
+Ma trận dưới đây là đề xuất chi tiết cho [R01](../../DECISIONS.md). Mỗi lần ghi, máy chủ xác định quyền lại theo tài khoản, phòng và trạng thái. Guest không thao tác. Staff cần có quyền Member để tham gia.
+
+| Thao tác | Thành viên | Chủ phụ đã duyệt | Chủ chính | Admin |
+| --- | --- | --- | --- | --- |
+| Mời bằng liên kết còn hiệu lực, điều phối bình chọn khi mở | Không | Có | Có | Theo vai trò phòng |
+| Thu hồi liên kết, loại dòng khác, duyệt món thắng | Không | Không | Có | Theo vai trò phòng |
+| Chuyển chủ chính, đề cử chủ phụ | Không | Không | Có | Theo vai trò phòng |
+| Duyệt, từ chối, thu hồi quyền phụ | Không | Không | Không | Có, theo từng phòng |
+| Đổi trần, khóa, mở lại, hủy phòng, chốt đơn | Không | Không | Có theo trạng thái | Theo vai trò phòng |
+| Rời khi mở | Có | Có, gỡ quyền phụ | Chuyển chủ trước | Theo vai trò phòng |
+
+Quyền Admin cộng với quyền thành viên trên cùng tài khoản. Duyệt một đề cử không đưa Admin vào phòng, không cấp quyền xem địa chỉ riêng và không trao quyền chốt đơn nhóm. Chủ phụ không tự nâng quyền. Trường hợp Admin là ứng viên hoặc người đề cử còn chờ quyết định về tự duyệt.
 
 ## Chín tình huống IAM-001
 
