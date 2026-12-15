@@ -37,9 +37,9 @@ Nguồn gồm FOD-HL-002, BR-FOD-001 và BP-01, BP-02.
 
 ## FR-FOD-003 — Sửa số phần (P0)
 
-Thêm, đổi số phần hoặc bỏ món khỏi giỏ cá nhân và giỏ phòng theo quyền.
+Thêm, đổi hoặc bỏ món theo quyền. Web cập nhật số phần và tổng tiền, mặc định tắt âm thanh.
 
-- **FR-FOD-003-A** — Thêm 2 phần, đổi còn 1 rồi bỏ dòng. Tổng thay đổi đúng ở giỏ được chọn và không ảnh hưởng giỏ còn lại.
+- **FR-FOD-003-A** — Thêm 2 phần, đổi còn 1 rồi bỏ dòng. Số phần và tổng tiền đổi đúng giỏ, giỏ kia giữ nguyên. Web mặc định không phát âm thanh.
 - **FR-FOD-003-B** — Số phần âm hoặc lẻ bị từ chối. Thành viên thường không sửa được dòng do người khác thêm.
 
 Nguồn gồm FOD-HL-003, BR-FOD-002 và BP-05.

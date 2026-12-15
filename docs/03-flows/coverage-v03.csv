@@ -1,0 +1,70 @@
+﻿BRS,HLR,Mức,Quy tắc,Quy trình,Yêu cầu HLR v0.3
+BRS-001,IAM-HL-001,P0,BR-IAM-001,"BP-01, BP-02","Cho phép khách xem hàng, tìm kiếm và xem món mà không cần đăng nhập."
+BRS-001,IAM-HL-002,P0,BR-IAM-001,"BP-01, BP-01A",Đăng ký bằng email duy nhất. Báo lỗi dữ liệu thiếu hoặc trùng trên biểu mẫu.
+BRS-001,IAM-HL-003,P0,BR-IAM-002,"BP-01, BP-01A","Đăng nhập, đăng xuất và từ chối phiên hết hạn hoặc tài khoản đã khóa."
+BRS-001,IAM-HL-004,P0,BR-IAM-002,"BP-01, BP-01A","Kiểm tra chủ sở hữu trước khi trả cấu hình, giỏ hoặc đơn cá nhân."
+BRS-001,IAM-HL-005,P0,BR-IAM-003,BP-01A,Giới hạn nghiệp vụ nhân viên và quản trị viên ở cả màn hình lẫn API.
+BRS-001,IAM-HL-006,P0,BR-IAM-004,"BP-01, BP-01A, BP-04",Giữ trang đích sau đăng nhập và xác minh quyền tham gia phòng trước khi mở.
+BRS-002,CAT-HL-001,P0,BR-CAT-001,BP-02,"Quản trị viên tạo, sửa, ẩn sản phẩm và gán danh mục, hãng, SKU duy nhất."
+BRS-002,CAT-HL-002,P0,BR-CAT-001,BP-02,"Phân biệt PC, linh kiện, smartphone và từng biến thể dung lượng hoặc bộ nhớ."
+BRS-002,CAT-HL-003,P0,BR-CAT-002,"BP-01, BP-02","Tìm theo tên, lọc theo loại, hãng, khoảng giá và phân trang. Giữ điều kiện khi quay lại."
+BRS-002,CAT-HL-004,P0,BR-CAT-002,"BP-01, BP-02","Hiện ảnh, thông số, giá bằng VND và trạng thái còn hàng trong trang chi tiết."
+BRS-002,CAT-HL-005,P0,BR-CAT-003,"BP-02, BP-03",Thông báo khi thiết bị đã ẩn hoặc hết hàng. Không cho chốt dòng bị ảnh hưởng.
+BRS-002,CAT-HL-006,P0,BR-CAT-004,"BP-02, BP-03, BP-07","Đối chiếu tồn và đơn giá khi chuyển sang bước xác nhận, kể cả khi giỏ đã lưu."
+BRS-003,PCB-HL-001,P0,BR-PCB-001,BP-03,"Cho chọn linh kiện theo nhóm và lọc CPU, bo mạch theo socket tương ứng."
+BRS-003,PCB-HL-002,P0,BR-PCB-001,BP-03,"Đối chiếu loại RAM và số khe của đúng bo mạch, tính đủ số thanh đã chọn."
+BRS-003,PCB-HL-003,P0,BR-PCB-002,BP-03,Kiểm tra chuẩn vỏ máy và yêu cầu GPU rời nếu CPU không có iGPU.
+BRS-003,PCB-HL-004,P0,BR-PCB-003,BP-03,So sánh công suất nguồn với TDP ước tính cộng 100 W. Báo thiếu dữ liệu nếu chưa xác định được.
+BRS-003,PCB-HL-005,P0,BR-PCB-004,"BP-03, BP-11","Tính tổng giá theo SKU và số lượng. Lưu, mở lại bản nháp của đúng tài khoản."
+BRS-003,PCB-HL-006,P0,BR-PCB-004,"BP-03, BP-11","Kiểm tra đủ sáu nhóm cơ bản, GPU khi cần và tồn kho trước khi thêm cả bộ vào giỏ."
+BRS-003,PCB-HL-007,P1,BR-PCB-004,BP-03,Liệt kê lịch sử cấu hình đã lưu theo thời gian và mở lại từng bản.
+BRS-004,FOD-HL-001,P0,BR-FOD-001,BP-02,"Tạo, sửa, ẩn món theo nhóm, đặt đơn giá và số phần còn bán."
+BRS-004,FOD-HL-002,P0,BR-FOD-001,"BP-01, BP-02","Hiển thị tên, ảnh, mô tả, đơn vị và trạng thái của từng món trên điện thoại."
+BRS-004,FOD-HL-003,P0,BR-FOD-002,BP-05,"Thêm, đổi hoặc bỏ món theo quyền; cập nhật số lượng/tổng tiền, âm thanh mặc định tắt trên Web."
+BRS-004,FOD-HL-004,P0,BR-FOD-003,"BP-05, BP-07",Đối chiếu lượng món khả dụng ngay trước khi đặt và báo từng dòng vượt tồn.
+BRS-004,FOD-HL-005,P1,BR-FOD-003,BP-05,Tính số phần cần cho combo và món lẻ cùng lúc. Khóa combo khi thiếu thành phần.
+BRS-004,FOD-HL-006,P1,BR-FOD-004,BP-05,Ghi một lựa chọn hiện hành của mỗi người cho mỗi lượt bình chọn. Chỉ thêm sau khi chủ phòng duyệt.
+BRS-005,ROM-HL-001,P0,BR-ROM-001,BP-04,"Tạo phòng với tên, thời gian, chủ phòng, ngân sách và danh sách thành viên."
+BRS-005,ROM-HL-002,P0,BR-ROM-003,BP-04,Sinh QR/link; gửi lời mời trực tiếp hiệu lực 5 phút. Chủ phòng được thu hồi; người nhận chấp nhận hoặc từ chối.
+BRS-005,ROM-HL-003,P0,BR-ROM-001,BP-04,"Không thêm trùng người, kể cả khi cùng tài khoản mở liên kết trên hai thiết bị."
+BRS-005,ROM-HL-004,P0,BR-ROM-002,BP-05,"Chỉ cho sửa dòng có quyền khi phòng mở. Khi thành viên rời, bỏ các dòng của họ và tính lại."
+BRS-005,ROM-HL-005,P0,BR-ROM-002,"BP-06, BP-07, BP-09","Chủ phòng được khóa, mở lại trước khi đặt hoặc hủy. Phòng đã đặt giữ liên kết tới đúng một đơn."
+BRS-005,ROM-HL-006,P0,BR-ROM-004,BP-05,"Chọn gói thuê máy chơi game mẫu theo buổi, chỉ dự toán. Không giữ máy, tính giờ thật; ghi nhãn mô phỏng khi chốt."
+BRS-005,ROM-HL-007,P1,BR-ROM-004,BP-05,Ghi yêu cầu thuê dự kiến theo thời gian và số bộ để nhân viên xem riêng trên đơn.
+BRS-006,BUD-HL-001,P0,BR-BUD-001,BP-06,"Chấp nhận hạn mức nguyên dương, chỉ chủ phòng được sửa khi phòng mở."
+BRS-006,BUD-HL-002,P0,BR-BUD-002,BP-06,"Tách tiền thiết bị, gói mẫu, đồ ăn, phí giao và giảm giá. Cộng đúng từng khoản một lần."
+BRS-006,BUD-HL-003,P0,BR-BUD-002,BP-06,Hiển thị mức dư hoặc vượt sau thay đổi. Chặn chốt nếu tổng cao hơn hạn mức.
+BRS-006,BUD-HL-004,P0,BR-BUD-003,"BP-04, BP-06","Chia theo danh sách người đang tham gia, tính cả chủ phòng. Xử lý trường hợp không có người."
+BRS-006,BUD-HL-005,P0,BR-BUD-003,BP-06,Phân bổ phần dư theo thứ tự tham gia để tổng các phần bằng đúng giá trị đơn.
+BRS-006,BUD-HL-006,P0,BR-BUD-004,"BP-06, BP-07",Lưu bảng chia cùng phiên bản đã chốt. Không tạo giao dịch thu tiền từng người.
+BRS-007,ORD-HL-001,P0,BR-ORD-001,"BP-02, BP-05, BP-07","Quản lý nhiều dòng hàng, món và gói mẫu trong giỏ. Tách giỏ cá nhân khỏi giỏ phòng."
+BRS-007,ORD-HL-002,P0,BR-ORD-001,BP-07,"Kiểm tra địa chỉ, người đặt, trạng thái khóa phòng và số lượng trước khi tiếp nhận."
+BRS-007,ORD-HL-003,P0,BR-ORD-002,BP-07,Báo mọi chênh lệch giá hoặc tồn theo dòng. Yêu cầu duyệt lại phiên bản mới trước khi gửi.
+BRS-007,ORD-HL-004,P0,BR-ORD-003,BP-07,Dùng lại khóa cũ khi thử lại. Trả lại mã đơn cũ nếu đã thành công và từ chối nội dung khác.
+BRS-007,ORD-HL-005,P0,BR-ORD-004,BP-07,Cho kiểm thử hai kết quả thanh toán mô phỏng. Thất bại không tạo đơn hoặc trừ tồn.
+BRS-007,ORD-HL-006,P0,BR-ORD-002,BP-07,"Ghi đồng thời đơn, chi tiết theo giá đã duyệt và biến động tồn. Hoàn tác tất cả khi có lỗi."
+BRS-007,ORD-HL-007,P0,BR-ORD-004,"BP-07, BP-08","Hiện mã đơn, tổng, trạng thái và lịch sử đúng chủ sở hữu. Giữ giá cũ sau khi giá bán thay đổi."
+BRS-007,ORD-HL-008,P1,BR-ORD-002,"BP-06, BP-07",Áp dụng tối đa một mã giảm giá hợp lệ và hiển thị khoản giảm trước khi chốt.
+BRS-008,OPS-HL-001,P0,BR-OPS-001,BP-08,"Cho nhân viên lọc đơn, xem chi tiết, địa chỉ và ghi nhận từng bước xử lý."
+BRS-008,OPS-HL-002,P0,BR-OPS-001,"BP-08, BP-09",Kiểm tra trạng thái và phiên bản khi cập nhật. Chặn chuyển ngược hoặc bỏ bước.
+BRS-008,OPS-HL-003,P0,BR-OPS-002,BP-09,Chỉ hiện thao tác hủy hợp lệ theo vai trò và yêu cầu nhân viên nhập lý do.
+BRS-008,OPS-HL-004,P0,BR-OPS-003,BP-09,"Khi hủy, hoàn tồn đúng SKU và số phần đã trừ một lần. Bỏ qua gói thuê mô phỏng."
+BRS-008,OPS-HL-005,P0,BR-OPS-003,BP-08,Cho quản trị viên nhập bổ sung tồn có lý do và xem lịch sử thay đổi theo SKU.
+BRS-008,OPS-HL-006,P0,BR-OPS-001,"BP-08, BP-09","Ghi người thao tác, thời điểm và giá trị trước, sau. Khách theo dõi được trạng thái mới."
+BRS-008,OPS-HL-007,P1,BR-OPS-004,BP-08,Tổng hợp số đơn hoàn tất và tổng giá trị mô phỏng theo khoảng ngày hoàn tất.
+BRS-009,GAM-HL-001,P1,BR-GAM-001,BP-10,Mở Reaction Time từ phòng trên Web. Từ chối người ngoài phòng.
+BRS-009,GAM-HL-002,P1,BR-GAM-002,BP-10,"Mỗi lượt chờ ngẫu nhiên độc lập 2–5 giây; không đếm ngược/âm báo trước. Click sớm, mất focus/chuyển tab hủy lượt."
+BRS-009,GAM-HL-003,P1,BR-GAM-002,BP-10,"Đo ms trên trình duyệt từ tín hiệu xanh đến click, bỏ độ trễ mạng. Ghi 5 lượt hợp lệ và trung bình một lần; kiểm tra bất thường."
+BRS-009,GAM-HL-004,P1,BR-GAM-003,BP-10,"Bảng xếp hạng riêng từng phòng, trung bình ms tăng dần; ván bỏ dở không xếp hạng."
+BRS-009,GAM-HL-005,P1,BR-GAM-004,BP-10,"Cho quay về phòng khi trò chơi lỗi. Giữ nguyên tổng tiền, hạn mức và lựa chọn của nhóm."
+BRS-010,DEL-HL-001,P0,BR-DEL-001,BP-06,"Yêu cầu tên, số liên hệ và địa chỉ còn nội dung sau khi bỏ khoảng trắng. Kiểm tra định dạng số liên hệ."
+BRS-010,DEL-HL-002,P0,BR-DEL-002,"BP-06, BP-07",Hiện phí cố định trước khi chốt. Lưu địa chỉ và phí đã xác nhận vào đơn.
+BRS-010,DEL-HL-003,P0,BR-DEL-001,"BP-06, BP-07, BP-08",Chỉ chủ đơn và người xử lý có quyền được đọc thông tin giao hàng.
+BRS-010,DEL-HL-004,P1,BR-DEL-002,BP-06,Dùng quãng đường mẫu và bảng giá để báo phí. Không cộng chồng với mức cố định.
+BRS-010,DEL-HL-005,P1,BR-DEL-003,BP-06,"Tính số lít dự kiến và chi phí nhiên liệu nội bộ, tách khỏi tổng tiền khách."
+BRS-010,DEL-HL-006,P1,BR-DEL-004,BP-06,"Khi dữ liệu quãng đường lỗi, thông báo và yêu cầu duyệt mức phí dự phòng trước khi đặt."
+BRS-011,SOC-HL-001,P1,BR-SOC-001,BP-11,Cho chủ cấu hình tạo và thu hồi liên kết xem một phiên bản đã lưu.
+BRS-011,SOC-HL-002,P1,BR-SOC-002,BP-11,Hiển thị trang chỉ đọc và từ chối chỉnh sửa bản gốc qua đường dẫn chia sẻ.
+BRS-011,SOC-HL-003,P1,BR-SOC-003,BP-11,"Giới hạn dữ liệu chia sẻ ở tên cấu hình, linh kiện, số lượng và giá tham khảo."
+BRS-011,SOC-HL-004,P1,BR-SOC-004,BP-11,"Tạo bản nháp riêng khi sao chép và đối chiếu giá, tồn, khả năng tương thích theo dữ liệu mới."
+BRS-011,SOC-HL-005,P2,BR-SOC-004,BP-11,Cho đăng một bản chia sẻ lên danh sách cộng đồng và gỡ bài. Ẩn nội dung khi thu hồi nguồn.

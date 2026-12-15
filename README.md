@@ -54,7 +54,7 @@ Split Bill is an expense calculation feature, not a promise of multi-party payme
 
 ### Gaming Zone
 
-The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10.md). Players wait for the signal, then click, tap or press Space. A lower valid reaction time in milliseconds ranks higher. Room members can chat and see who is typing. Shopping and checkout work independently of gaming. Game and game-key sales are outside the MVP.
+The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10.md). Each attempt starts with an independent random wait of 2–5 seconds. Players respond to a green CLICK NOW cue. Early input or loss of focus restarts only that attempt. The room leaderboard ranks completed games by the mean of five valid reactions in milliseconds, lowest first. Room members can chat and see who is typing. Shopping and checkout work independently of gaming. Game and game-key sales are outside the MVP.
 
 ## User roles
 

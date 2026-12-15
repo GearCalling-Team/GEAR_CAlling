@@ -19,4 +19,4 @@ Dự thảo 03 v0.2 ngày 14/12/2026. Mã BP không thay thế mã HLR. Chọn m
 
 Tra mã cụ thể trong [coverage.csv](coverage.csv). Đọc [quyết định](../../DECISIONS.md) khi cần xác nhận phạm vi.
 
-Cột “Yêu cầu gốc” của coverage.csv giữ nội dung HLR đã phát hành. Khi đọc GAM, đối chiếu [đề xuất thay đổi 01–02](../02-HLR/GAM-review.md) trước khi dùng BP-10.
+[Bảng HLR v0.3](coverage-v03.csv) giữ 69 mã và liên kết BP. So với [bản gốc](coverage.csv), 7 nội dung thay đổi ở FOD-003, ROM-002, ROM-006 và GAM-001 đến 004. Xem [phạm vi](../01-BRS/versions.md) và [luật Gaming](../02-HLR/GAM-review.md).

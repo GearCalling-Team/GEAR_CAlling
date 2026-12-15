@@ -18,6 +18,6 @@ Các tình huống dưới đây là tiêu chí đề xuất. Chưa triển khai
 
 ## Đồng bộ tài liệu trước khi triển khai
 
-SRS 04 và ERD 05 vẫn ở phiên bản cũ. Cần cập nhật R01, quyền Host, quy tắc chia tiền và ma trận truy vết. Đề xuất giữ rooms.host_id cho chủ chính hiện tại, thêm co_host_id tùy chọn, lưu người duyệt và nhật ký. Kiểm tra hai mã khác nhau và cả hai đều là thành viên.
+PDF 04 và 05 vẫn ở phiên bản cũ. Xem bản Markdown về [R01](../04-srs/ROM.md), [chia tiền](../04-srs/BUD.md) và [bảng truy vết](../09-RTM/README.md). Đề xuất giữ rooms.host_id cho chủ chính hiện tại, thêm co_host_id tùy chọn, lưu người duyệt và nhật ký. Kiểm tra hai mã khác nhau và cả hai đều là thành viên.
 
 Giữ join_seq theo thời điểm vào phòng, không kiểm tra chủ hiện tại phải ở vị trí 1. Giữ chủ chính cố định sau đặt để bảo toàn liên kết người mua. Dự kiến bổ sung game_messages cho tin đã gửi. Trạng thái nhập chỉ tồn tại tạm thời. DDL hiện tại chưa thay đổi.

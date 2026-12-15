@@ -28,10 +28,10 @@ Nguồn gồm ROM-HL-001, BR-ROM-001 và BP-04.
 
 ## FR-ROM-002 — Lời mời (P0)
 
-Sinh đường dẫn mời và QR tương ứng. Cho chủ phòng thu hồi lời mời cũ.
+Sinh QR hoặc đường dẫn và hỗ trợ lời mời trực tiếp. Chủ phòng có thể thu hồi lời mời.
 
-- **FR-ROM-002-A** — QR và liên kết cùng trỏ tới một phòng. Người được mời đã đăng nhập có thể vào khi phòng mở.
-- **FR-ROM-002-B** — Chủ phòng thu hồi liên kết thì cả URL cũ và QR tương ứng đều không còn cho phép tham gia.
+- **FR-ROM-002-A** — QR và link dẫn đến cùng phòng mở, thu hồi vô hiệu cả hai. Lời mời trực tiếp cho đúng tài khoản hết hạn sau 5 phút từ khi tạo. Nhận lời hợp lệ chỉ thêm một thành viên.
+- **FR-ROM-002-B** — Popup tự ẩn sau 15 giây hiển thị, mở lại được tại Notification Center. Từ chối, hết hạn và thu hồi có trạng thái riêng, không cho tham gia bằng lời mời đó.
 
 Nguồn gồm ROM-HL-002, BR-ROM-003 và BP-04.
 
@@ -64,7 +64,7 @@ Nguồn gồm ROM-HL-005, BR-ROM-002 và BP-06, BP-07, BP-09.
 
 ## FR-ROM-006 — Gói mẫu (P0)
 
-Cho chọn gói thiết bị mẫu với phí theo buổi. Ghi nhãn mô phỏng ở phòng và bước chốt.
+Dự toán gói máy theo buổi. Ghi nhãn mô phỏng ở phòng và khi chốt, không tính giờ thực.
 
 - **FR-ROM-006-A** — Hai bộ giá 250.000 đ mỗi buổi cho một buổi cộng đúng 500.000 đ. Hiện nhãn mô phỏng tại phòng và xác nhận.
 - **FR-ROM-006-B** — Khi đặt hay hủy, không giữ máy, thu cọc hoặc thay đổi số lượng máy bán lẻ.
