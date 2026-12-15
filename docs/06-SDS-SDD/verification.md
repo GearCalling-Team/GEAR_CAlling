@@ -6,7 +6,7 @@ Mọi ca bên dưới là mục tiêu kiểm thử. Chưa có kết quả chạy
 | --- | --- | --- |
 | AT-01, NFR-05 | Guest, hai Member, Staff và Admin cùng truy cập đơn | Không lộ đơn của người khác. Admin thực hiện được cả luồng mua cá nhân và vận hành theo quyền. |
 | AT-02 | Đổi CPU, thiếu thông số RAM, ẩn một SKU rồi thử cả bộ hợp lệ | Giỏ không đổi trong các ca bị chặn. Ca hợp lệ thêm đủ SKU, số lượng và tổng tiền. |
-| AT-03, NFR-02 | Hai thiết bị quét lại lời mời rồi sửa giỏ nhóm | Đếm đúng 5 người. Ít nhất 19/20 lần cập nhật trong 5 giây. |
+| AT-03, NFR-02 | Hai thiết bị quét lại lời mời rồi sửa giỏ nhóm | Đếm đúng 5 người. Ít nhất 19/20 thao tác hợp lệ từ bấm gửi đến hiển thị ở máy nhận trong ≤ 3 giây. Báo quá hạn nếu sau 60 giây vẫn chưa đồng bộ. Thử lại không ghi trùng. |
 | AT-04 | Xác nhận bằng trần, vượt 1 đồng và ghi bằng phiên cũ | Theo Q02, trường hợp bằng trần đủ điều kiện về ngân sách. Hai trường hợp còn lại bị chặn. |
 | AT-05 | Ngắt phản hồi sau commit và gửi lại cùng khóa | Nhận một mã đơn, không ghi thêm biến động kho. |
 | AT-06, NFR-03 | Hai người tranh đơn vị cuối, khởi tạo lại 10 vòng | Mỗi vòng có đúng một đơn, tồn 0. Hủy lặp chỉ hoàn một lần. |

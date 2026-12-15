@@ -24,7 +24,7 @@ The retail experience draws inspiration from Phong Vũ, GearVN, HACOM, Newegg an
 | BUD | Smart Budget & Split Bill | Set a group budget, calculate individual shares, display remaining budget and warn about overspending | P0 |
 | ORD | Hybrid Cart & Orders | Combine eligible technology and food items, review totals, confirm orders and track status | P0 |
 | OPS | Store Operations & Inventory | Manage orders, products, menus, prices, stock and staff permissions; support warranty workflows where applicable | P0 |
-| GAM | Gaming Zone & Leaderboard | Casual mini-games, initially a memory card-matching game, score recording and leaderboards | P1 |
+| GAM | Gaming Zone & Leaderboard | Reaction Time, room leaderboards in milliseconds and live room chat | P1 |
 | DEL | Delivery & Fee Estimation | Delivery details and estimated delivery costs; fuel or distance-based estimates may be evaluated as an extension | P1 |
 | SOC | Social & Sharing | Share and copy PC configurations; broader community features may follow | P1 / P2 |
 
@@ -54,7 +54,7 @@ Split Bill is an expense calculation feature, not a promise of multi-party payme
 
 ### Gaming Zone
 
-A dedicated entertainment area for casual mini-games and leaderboard activities. The initial planned game is memory card matching. Games are separate from financial transactions and are not required to complete a purchase. Additional games and community features are subject to later review.
+The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10.md). Players wait for the signal, then click, tap or press Space. A lower valid reaction time in milliseconds ranks higher. Room members can chat and see who is typing. Shopping and checkout work independently of gaming. Game and game-key sales are outside the MVP.
 
 ## User roles
 

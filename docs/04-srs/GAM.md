@@ -1,74 +1,75 @@
-# GAM — Trò chơi và bảng xếp hạng
+# GAM · Reaction Time và trò chuyện trong phòng
 
-SRS 04 v0.2, dự thảo. BRS-009. UI-07, UI-13. P1 tùy nguồn lực.
+Bản rà soát 15/12/2026 · P1 · BRS-009 · UI-07, UI-13 · [BP-10](../03-flows/BP-10.md)
 
-Chỉ thành viên của phòng được chơi lật thẻ và xem kết quả tại phòng đó. Trò chơi chạy độc lập với thao tác mua hàng và có thể hoãn nếu P0 chưa ổn định.
+MVP web có một trò chơi. Thành viên chờ tín hiệu rồi phản ứng càng nhanh càng tốt. Thời gian hợp lệ thấp hơn xếp trên. Thành viên có thể nhắn tin khi chờ. Không cần chơi để hoàn thành mua hàng.
 
-Điểm bằng giá trị lớn hơn giữa 1 và 100 trừ số lượt. Xếp theo điểm giảm dần, sau đó thời gian tăng dần. Chưa quy định thứ tự khi cả hai chỉ số bằng nhau.
+## Phạm vi và quyết định
 
-**Kiểm chứng** — Đối chiếu mã ván, phòng, tài khoản, lượt và thời lượng. So giỏ trước và sau lỗi ghi điểm để phát hiện tác động ngoài ý muốn.
+- **Định hướng** · Thời gian tính bằng mili giây. Chỉ báo đang nhập chỉ hiện trong đúng phòng. Không gửi bản nháp.
+- **Đề xuất để rà soát** · Cho chơi và chat khi OPEN hoặc LOCKED. Mỗi người được xếp hạng theo lần tốt nhất tại phòng đó. Hai người bằng nhau cùng hạng, ví dụ 1, 1, 3. Chưa mở bảng xếp hạng chung.
+- **Truy vết** · [Thay đổi HLR](../02-HLR/GAM-review.md) giải thích các mã có nội dung mới. GAM-006 là mã công việc mở rộng của FR-GAM-001 và FR-GAM-005. Chưa cấp mã FR mới.
 
-Chỉ mở luồng cần thiết. [BP-10](../03-flows/BP-10.md).
+## Ca sử dụng
 
-## Ca sử dụng từ HLR
+| Mã | Hành động | Kết quả |
+| --- | --- | --- |
+| UC-GAM-001 | Chọn bắt đầu, chờ tín hiệu và phản ứng | Hiện thời gian hoặc thông báo bấm sớm. Chơi lại dùng mã ván mới. |
+| UC-GAM-002 | Xem hạng và quay về phòng | Hiện thành tích trong phòng. Nếu lỗi vẫn có thể tiếp tục đặt đơn. |
 
-| Mã | Người dùng | Khi | Xử lý | Kết quả | Ngoại lệ |
-| --- | --- | --- | --- | --- | --- |
-| UC-GAM-001 | Thành viên | Bắt đầu ván | Ghép hết các cặp thẻ | Có kết quả | Bỏ dở không tính. |
-| UC-GAM-002 | Thành viên | Xem thứ hạng | Đọc điểm trong phòng | Xếp đúng thứ tự | Lỗi điểm vẫn đặt được. |
+## FR-GAM-001 — Quyền vào phòng (P1)
 
-## FR-GAM-001 — Quyền vào ván (P1)
+Cho thành viên mở Reaction Time, xem hạng và dùng chat trong phòng của mình trên web.
 
-Mở trò chơi từ phòng trên máy tính và điện thoại. Từ chối người ngoài phòng.
+- **FR-GAM-001-A** — Thành viên đang ở đúng phòng mở được trò chơi và chat trên trình duyệt máy tính hoặc điện thoại khi tính năng bật.
+- **FR-GAM-001-B** — Guest, người ngoài hoặc người đã rời không thể chơi, xem hạng, đọc tin hay nhận trạng thái đang nhập của phòng.
 
-- **FR-GAM-001-A** — Thành viên mở trò chơi của phòng mình trên máy tính và điện thoại.
-- **FR-GAM-001-B** — Người ngoài dùng liên kết trực tiếp không được vào hoặc đọc thứ hạng phòng.
+Đối chiếu GAM-HL-001, BR-GAM-001 và BP-10.
 
-Nguồn gồm GAM-HL-001, BR-GAM-001 và BP-10.
+## FR-GAM-002 — Tín hiệu và bấm sớm (P1)
 
-## FR-GAM-002 — Bộ thẻ (P1)
+Sau khoảng chờ ngẫu nhiên, hiển thị tín hiệu và đo lần phản ứng đầu tiên.
 
-Tạo từng cặp thẻ từ hình và tên món. Có bộ thẻ thay thế khi thiếu ảnh.
+- **FR-GAM-002-A** — Khi hiện “Bấm ngay”, nhận một lần nhấp, chạm hoặc nhấn phím cách ở vùng chơi. Phím giữ lặp và lần chạm sau không tạo kết quả thứ hai.
+- **FR-GAM-002-B** — Bấm vùng chơi trước tín hiệu hiện “Quá sớm”. Ván kết thúc, không ghi kết quả và phải bắt đầu ván mới.
 
-- **FR-GAM-002-A** — Tạo các cặp từ tên và hình món. Mỗi thẻ trong bộ có một thẻ ghép tương ứng.
-- **FR-GAM-002-B** — Ảnh lỗi có tên thay thế. Nếu thiếu ảnh tạo bộ, dùng bộ dự phòng để vẫn hoàn thành ván.
+Đối chiếu GAM-HL-002, BR-GAM-002 và BP-10.
 
-Nguồn gồm GAM-HL-002, BR-GAM-002 và BP-10.
+## FR-GAM-003 — Ghi kết quả (P1)
 
-## FR-GAM-003 — Kết quả (P1)
+Ghi đúng một thời gian phản ứng hợp lệ tính bằng ms cho mỗi mã ván.
 
-Ghi số lượt, thời lượng và điểm đúng một lần cho mỗi ván hoàn tất.
+- **FR-GAM-003-A** — Tín hiệu hiện tại mốc 2.000 ms và người chơi bấm tại mốc 2.215 ms trên cùng đồng hồ. Kết quả là 215 ms, bỏ qua thời gian chờ và truyền mạng.
+- **FR-GAM-003-B** — Ván dở không vào bảng. Gửi lại cùng mã và kết quả trả bản đã lưu. Đổi giá trị trên mã đã chốt bị từ chối, không ghi đè.
 
-- **FR-GAM-003-A** — Ghép hết cặp sau 12 lượt ghi 88 điểm và thời lượng. Với 105 lượt chỉ ghi 1 điểm.
-- **FR-GAM-003-B** — Ván dở không vào bảng. Gửi lại cùng mã ván đã hoàn tất không tăng số kết quả.
+Đối chiếu GAM-HL-003, BR-GAM-002 và BP-10.
 
-Nguồn gồm GAM-HL-003, BR-GAM-002 và BP-10.
+## FR-GAM-004 — Xếp hạng theo phòng (P1)
 
-## FR-GAM-004 — Xếp hạng (P1)
+Xếp hạng theo thời gian phản ứng hợp lệ tăng dần trong từng phòng.
 
-Hiển thị bảng điểm riêng theo phòng, xếp theo điểm giảm dần rồi thời gian tăng dần.
+- **FR-GAM-004-A** — Trong cùng phòng, 185 ms đứng trên 215 ms. Theo đề xuất, mỗi người có một dòng với thời gian tốt nhất và kết quả bằng nhau đồng hạng.
+- **FR-GAM-004-B** — Cùng tài khoản đạt 170 ms ở phòng khác không thay đổi kết quả 185 ms tại phòng hiện tại. Không trộn kết quả giữa hai phòng.
 
-- **FR-GAM-004-A** — Người 90 điểm xếp trên người 88 điểm. Cùng 88 điểm thì 35 giây xếp trên 42 giây.
-- **FR-GAM-004-B** — Hai phòng có người chơi trùng nhau vẫn không trộn kết quả giữa các phòng.
+Đối chiếu GAM-HL-004, BR-GAM-003 và BP-10.
 
-Nguồn gồm GAM-HL-004, BR-GAM-003 và BP-10.
+## FR-GAM-005 — Phục hồi và quay về phòng (P1)
 
-## FR-GAM-005 — Quay lại phòng (P1)
+Cho phép trở về phòng khi ván kết thúc hoặc gặp lỗi. Tách game và chat khỏi đơn hàng.
 
-Cho quay về phòng khi trò chơi lỗi. Giữ nguyên tổng tiền, hạn mức và lựa chọn của nhóm.
+- **FR-GAM-005-A** — Rời ván hoặc lỗi lưu vẫn quay lại phòng được. Khi chat nối lại, chỉ lấy bù tin đủ quyền, không gửi bản nháp hoặc hiện trùng tin đã lưu.
+- **FR-GAM-005-B** — Lỗi chơi, xếp hạng hoặc chat không đổi giỏ, hạn mức, phí hay tồn kho, không cấp ưu đãi và không chặn đặt đơn.
 
-- **FR-GAM-005-A** — Hoàn thành hoặc rời ván đều có đường quay về phòng để tiếp tục đặt hàng.
-- **FR-GAM-005-B** — Lỗi ghi điểm không đổi dòng giỏ, tổng, trần, không phát mã giảm giá và không chặn đặt đơn.
+Đối chiếu GAM-HL-005, BR-GAM-004 và BP-10.
 
-Nguồn gồm GAM-HL-005, BR-GAM-004 và BP-10.
+## GAM-006 · Chat và chỉ báo đang nhập
 
-## Quy tắc gốc
+| Tình huống | Kết quả cần quan sát | Liên kết |
+| --- | --- | --- |
+| Hai người đang gõ, một người gửi | Người xem thấy tên người đang gõ. Người gửi biến mất khỏi chỉ báo ngay. Người còn lại tắt sau 3 giây ngừng gõ. | FR-GAM-001-A |
+| Thiết bị mất kết nối | Nếu thiếu tín hiệu dừng, chỉ báo hết hạn trong 5 giây từ lần làm mới cuối. Nối lại không phát lại trạng thái cũ. | FR-GAM-005-A |
+| Phản hồi xác nhận bị mất | Thử gửi lại cùng mã chỉ hiện một tin. Không tự phát bản nháp. | FR-GAM-005-A |
+| Thành viên rời phòng hoặc phiên hết hạn | Ngừng nhận tin và chỉ báo, từ chối gửi và lấy bù. Đổi chủ không làm mất quyền của người vẫn là thành viên. | FR-GAM-001-B |
+| Người chơi bấm Gửi hoặc Enter trong chat | Gửi tin theo luật chat. Không kích hoạt vùng chơi hoặc tạo kết quả. | FR-GAM-002-A |
 
-- **BR-GAM-001** — Chỉ thành viên phòng được xem bảng xếp hạng của phòng đó.
-- **BR-GAM-002** — Mỗi ván hoàn thành chỉ có một kết quả. Ván bỏ dở không được xếp hạng.
-- **BR-GAM-003** — Điểm bằng 100 trừ số lượt, tối thiểu 1. Điểm cao hơn xếp trước, nếu bằng thì ưu tiên thời gian ngắn hơn.
-- **BR-GAM-004** — Lỗi tải ảnh hoặc ghi điểm không được chặn chốt đơn, thay đổi tiền hoặc tự phát voucher.
-
-Xem [quyết định còn mở](../../DECISIONS.md) trước khi chốt chi tiết phụ thuộc. Chưa có kết quả chạy ứng dụng.
-
-Đọc [quyền Admin và chính sách địa chỉ](ADMIN.md) khi xử lý quyền theo tài khoản.
+Xem [quy tắc đo và tính hạng](../../specs/GAM-001.md), [chat](../../specs/GAM-006.md), [sự kiện](../06-SDS-SDD/chat-events.md) và [dữ liệu dự kiến](../05-erd/GAM-006.md). Các kỳ vọng trên chưa được chạy trên ứng dụng.

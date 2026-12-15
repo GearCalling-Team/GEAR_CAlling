@@ -14,7 +14,9 @@ Dự thảo 03 v0.2 ngày 14/12/2026. Mã BP không thay thế mã HLR. Chọn m
 | [BP-07](BP-07.md) | Xác nhận đơn và xử lý khi mất phản hồi | P0 và P1 |
 | [BP-08](BP-08.md) | Xử lý đơn và đối chiếu tồn kho | P0 và P1 |
 | [BP-09](BP-09.md) | Hủy đơn và hoàn tồn đúng một lần | P0 |
-| [BP-10](BP-10.md) | Chơi lật thẻ và xem điểm trong phòng | P1 |
+| [BP-10](BP-10.md) | Reaction Time, xếp hạng và chat theo phòng | P1 |
 | [BP-11](BP-11.md) | Chia sẻ và sao chép cấu hình PC | P1 và P2 |
 
 Tra mã cụ thể trong [coverage.csv](coverage.csv). Đọc [quyết định](../../DECISIONS.md) khi cần xác nhận phạm vi.
+
+Cột “Yêu cầu gốc” của coverage.csv giữ nội dung HLR đã phát hành. Khi đọc GAM, đối chiếu [đề xuất thay đổi 01–02](../02-HLR/GAM-review.md) trước khi dùng BP-10.

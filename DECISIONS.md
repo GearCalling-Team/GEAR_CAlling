@@ -13,6 +13,13 @@
 - R01 · Đã chốt khả năng chuyển chủ. Phòng luôn có một chủ chính. Thêm tối đa một chủ phụ khi Admin cho phép. Quyền chi tiết và thời điểm chuyển theo [đề xuất ROM-008](specs/ROM-008.md).
 - GAM · Chat văn bản theo thời gian thực và chỉ báo đang nhập theo phòng. Xem [GAM-006](specs/GAM-006.md). Điều này không thay đổi GAM-OPEN về chơi solo.
 
+### GAM · Phạm vi rà soát ngày 15/12/2026
+
+- **Định hướng hiện tại** · Một trò Reaction Time trong MVP web. Đo thời gian phản ứng theo ms, số thấp hơn xếp trên. Chat và chỉ báo đang nhập giới hạn theo phòng. Không bán game hoặc key trong MVP.
+- **Truy vết** · [Đề xuất cho BRS và HLR](docs/02-HLR/GAM-review.md) ghi thay đổi về luật chơi. Giữ FR-GAM-001 đến 005, phân bổ nội dung chat vào quyền truy cập và phục hồi. GAM-006 là mã công việc. Các tài liệu đã phát hành cần được duyệt lại.
+- **Đề xuất chưa chốt** · Một dòng tốt nhất mỗi người mỗi phòng, đồng hạng nếu bằng ms. Chờ chốt thời gian chờ, xử lý mất tiêu điểm, giới hạn gửi và quyền đọc lịch sử. Xem [bàn giao GAM-006](handoff/GAM-006.md).
+- **NFR-02** · Đồng bộ ngưỡng của SRS Word v0.2.1. Với phòng 5 người, mạng ổn định, ít nhất 19/20 thao tác hợp lệ trong ≤ 3 giây từ nhấn gửi đến hiển thị đúng ở thiết bị nhận. Nếu sau 60 giây chưa đồng bộ thì báo quá hạn. Thời gian phản xạ, tuổi thọ tín hiệu gõ và độ trễ giữa hai thiết bị được đo riêng.
+
 ### R01 · Phạm vi rà soát ngày 15/12/2026
 
 Theo Q02, dùng thứ tự tham gia để chia đồng dư vì chuyển quyền không thêm người hoặc thay đổi chi phí. Cách hiểu này giải quyết cụm “chủ phòng đầu tiên” trong BRS cũ. Người tạo và chủ chính hiện tại có thể khác nhau.

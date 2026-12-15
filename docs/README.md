@@ -9,4 +9,6 @@
 | 05 | [ERD và Data Dictionary v0.2](05-erd/GEAR_CAlling_05_ERD_Data_Dictionary_v0.2.pdf) | [Sơ đồ](05-erd/GEAR_CAlling_05_ERD.drawio), [đối chiếu](05-erd/PC_PICKER.md), [đề xuất chủ phòng](05-erd/ROM-008.md) và [DDL](../database/README.md) |
 | 06 | [SDS/SDD v0.2.1](06-SDS-SDD/README.md) | Bổ sung RAM, chuyển chủ phòng, chat GAM và tiêu chí kiểm tra |
 
-Các bước 07–10 có trang mô tả phần cần làm. Xem trạng thái kiểm thử và phạm vi trong [bàn giao](../HANDOFF.md) và [quyết định](../DECISIONS.md).
+**Bản rà soát Gaming** · [Thay đổi 01–02](02-HLR/GAM-review.md) · [Luồng](03-flows/BP-10.md) · [SRS](04-srs/GAM.md) · [Dữ liệu](05-erd/GAM-006.md) · [Bàn giao](../handoff/GAM-006.md). Các bản PDF và draw.io ở trên vẫn phản ánh thời điểm phát hành.
+
+Các bước 07–10 trong nhánh này có trang mô tả phần cần làm. Xem trạng thái kiểm thử và phạm vi trong [bàn giao](../HANDOFF.md) và [quyết định](../DECISIONS.md).

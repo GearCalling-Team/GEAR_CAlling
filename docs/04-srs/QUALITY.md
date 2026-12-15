@@ -7,7 +7,7 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | Mã | Nhóm | Ngưỡng | Bằng chứng |
 | --- | --- | --- | --- |
 | NFR-01 | Phản hồi danh mục | Với 200 SKU mẫu và 10 người dùng đồng thời trong 5 phút, ít nhất 95% lượt đọc API danh mục hoàn thành trong 2 giây. | Lưu tổng lượt đọc, số lượt trong ngưỡng và cấu hình môi trường. Báo lỗi riêng, không tính lượt lỗi là đạt. |
-| NFR-02 | Đồng bộ phòng | Với 5 thành viên, ít nhất 19 trong 20 lần sửa hiển thị ở thiết bị thứ hai trong 5 giây khi mạng ổn định. | Đo từ khi ghi được chấp nhận đến khi thiết bị thứ hai hiển thị đúng phiên bản. Lưu đủ 20 cặp thời điểm. |
+| NFR-02 | Đồng bộ phòng | Phòng 5 thành viên, mạng ổn định. Ít nhất 19/20 thao tác hợp lệ hiển thị đúng trên thiết bị nhận trong ≤ 3 giây. Sau 60 giây chưa đồng bộ, báo lỗi quá hạn. | Đo từ lúc bấm gửi tới khi máy nhận hiển thị đúng phiên bản. Lưu 20 cặp mốc có đồng bộ thời gian. Kiểm tra riêng quá hạn và thử lại không ghi trùng. |
 | NFR-03 | Toàn vẹn | Thực hiện 10 lần thử cạnh tranh đơn vị cuối với dữ liệu khởi tạo lại. Mỗi lần đúng một đơn, tồn bằng 0. | Chạy hai yêu cầu cạnh tranh ở mỗi vòng. Đối chiếu 10 cặp kết quả, đơn và biến động kho từng vòng. |
 | NFR-04 | Khả năng sử dụng | Hoàn thành luồng mời, chọn món, chia tiền và xem đơn ở chiều rộng 360 px và 1366 px, không cuộn ngang toàn trang. | Lưu ảnh hai kích thước cùng kết quả thao tác. Kiểm tra cuộn ngang toàn trang ở từng bước. |
 | NFR-05 | Quyền riêng tư | Mọi ca từ chối trong ma trận quyền không trả dữ liệu riêng. Nhật ký và báo cáo không chứa mật khẩu hoặc token. | So dữ liệu phản hồi của tài khoản A và B, ảnh và nhật ký đã lọc. Kiểm tra cả yêu cầu trực tiếp. |
@@ -37,7 +37,7 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | EC-05 | Hai yêu cầu hợp lệ tranh món cuối. | Một yêu cầu thành công. Yêu cầu còn lại không làm giảm tồn thiết bị. |
 | EC-06 | Mất kết nối sau khi ghi đơn. | Truy vấn lại theo khóa gửi ban đầu, hiển thị đơn đã ghi. |
 | EC-07 | Hai nhân viên cùng xử lý hủy và chuyển giao. | Chấp nhận một lần cập nhật hợp lệ. Lần sau phải đọc lại trạng thái. |
-| EC-08 | Ván chơi không thể lưu điểm. | Cho phép quay lại và tiếp tục đặt đơn. Không sửa giỏ hoặc giảm giá. |
+| EC-08 | Không lưu được thời gian phản ứng. | Cho phép quay lại và tiếp tục đặt đơn. Không sửa giỏ hoặc giảm giá. |
 
 ## Tích hợp
 
@@ -46,7 +46,7 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | INT-01 | Cấu hình và kho | Ánh xạ mã nguồn sang SKU đã duyệt. Không xác định được thì giữ nháp. |
 | INT-02 | Phòng và đơn | Gửi mã phòng, phiên bản và khóa xác nhận. Phát hiện bản cũ thì yêu cầu tải lại. |
 | INT-03 | Đơn và thanh toán mẫu | Lưu kết quả mô phỏng theo khóa. Không phát sinh giao dịch bên ngoài. |
-| INT-04 | Phí giao và game | Chỉ dùng phí dự phòng đã được duyệt. Lỗi bảng điểm không ảnh hưởng đơn. |
+| INT-04 | Phí giao và game | Chỉ dùng phí dự phòng đã được duyệt. Lỗi xếp hạng hoặc chat không ảnh hưởng đơn. |
 
 ## Màn hình
 
@@ -64,7 +64,7 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | UI-10 | Lịch sử đơn | Xem ngày, giá chốt và tiến độ. Cho hủy khi trạng thái còn cho phép. |
 | UI-11 | Quản lý hàng và món | Quản trị viên cập nhật giá, nhập tồn, ẩn mặt hàng và tra nhật ký. |
 | UI-12 | Hàng chờ xử lý | Nhân viên lọc đơn, xem thông tin giao và chọn hành động hợp lệ tiếp theo. |
-| UI-13 | Trò chơi và bảng điểm | Thành viên chơi lật thẻ, xem thứ hạng và quay lại phòng kể cả khi lỗi. |
+| UI-13 | Reaction Time và bảng xếp hạng | Thành viên chờ tín hiệu, xem số ms, thứ hạng và chat. Có thể về phòng kể cả khi lỗi. |
 | UI-14 | Cấu hình chia sẻ | Người nhận xem bản chỉ đọc, sao chép nếu đã đăng nhập và kiểm tra giá mới. |
 
 Điều kiện phát hành gồm P0 đầy đủ, đạt 7/7 AT, ít nhất 90% tổng số ca đã chốt đạt, không có lỗi Critical hoặc High mở, CI bắt buộc thành công, có URL demo, hồ sơ và bằng chứng phục hồi. Ca chờ, bị chặn hoặc chưa chạy vẫn nằm trong mẫu số.
