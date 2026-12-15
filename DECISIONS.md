@@ -7,20 +7,26 @@
 - Quyền · Áp dụng [ma trận SRS v0.2](docs/04-srs/ACCESS.md) và [phạm vi Admin](docs/04-srs/ADMIN.md) cho các khác biệt về Guest, Member và Admin giữa các tài liệu.
 - GAM-OPEN · Đã có nhánh Gaming. SRS v0.2 và game_results hiện yêu cầu phòng. Giao diện v0.7 có khu Gaming riêng. Cần ghi nhận quyết định cụ thể về chơi solo, lưu lịch sử và quyền của Guest trước khi đổi khóa phòng. Đề xuất tách điểm phòng khỏi chơi thử cá nhân.
 
+## Cập nhật theo SDS/SDD v0.2.1
+
+- RAM · Đếm số thanh thực tế. Bo 4 khe nhận được 1 thanh hoặc 1 bộ 2 thanh kèm 1 thanh lẻ đúng chuẩn. Gợi ý hiệu suất dựa vào tổng GB, không chặn mua chỉ vì 8 GB. Ngưỡng mặc định 16 GB là phương án đề xuất.
+- R01 · Đã chốt khả năng chuyển chủ. Phòng luôn có một chủ chính. Thêm tối đa một chủ phụ khi Admin cho phép. Quyền chi tiết và thời điểm chuyển theo [đề xuất ROM-008](specs/ROM-008.md).
+- GAM · Chat văn bản theo thời gian thực và chỉ báo đang nhập theo phòng. Xem [GAM-006](specs/GAM-006.md). Điều này không thay đổi GAM-OPEN về chơi solo.
+
 ## Quyết định từ SRS v0.2
 
-Cả 11 mục đang chờ duyệt. Q là phương án từ BRS, R là câu hỏi phát hiện ở 03 kèm hướng đề xuất tại 04. UX-01 là đề xuất về trải nghiệm khách.
+R01 đã cập nhật một phần ở trên. Các mục khác vẫn chờ duyệt. Q là phương án từ BRS, R là câu hỏi phát hiện ở 03 kèm hướng đề xuất tại 04. UX-01 là đề xuất về trải nghiệm khách.
 
 ### Danh sách mở
 
 | Mã | Nội dung | Ảnh hưởng |
 | --- | --- | --- |
 | Q01 | Đăng nhập trước khi vào phòng, tính cả chủ và không tính trùng. | IAM, ROM, BUD |
-| Q02 | Bằng trần được chốt. Chia phần dư theo thứ tự tham gia, chủ đầu tiên. | BUD, ORD |
+| Q02 | Bằng trần được chốt. Chia phần dư theo thứ tự tham gia. Người tạo vào đầu tiên. Chuyển chủ giữ nguyên thứ tự. | BUD, ORD |
 | Q03 | Gói mẫu tính theo buổi, không giữ máy. Thanh toán chỉ mô phỏng. | ROM, ORD, OPS |
 | Q04 | Người đặt hủy lúc chờ. Nhân viên được hủy đến hết bước chuẩn bị nếu ghi lý do. | OPS |
 | Q05 | Phí cố định ở P0. Dự toán xăng dùng nội bộ. Cần chốt mức mẫu và môi trường đo. | DEL, NFR |
-| R01 | Chủ phòng muốn rời khi phòng mở. Đề xuất yêu cầu hủy phòng trước, chưa hỗ trợ chuyển chủ. | ROM, BUD |
+| R01 | Cho phép chuyển chủ trước khi rời. Còn mở cách xử lý khi không có thành viên nào nhận quyền. | ROM, BUD |
 | R02 | Giá đổi khi đã khóa. Đề xuất chủ mở lại, xem chênh lệch, khóa và duyệt phiên bản mới. | ROM, BUD, ORD |
 | R03 | Cần chốt thời hạn giữ kết quả theo khóa. Khi đang xử lý, đề xuất cho tra lại và chặn lần ghi mới. | ORD |
 | R04 | Mô phỏng thành công nhưng lỗi ghi. Đề xuất thông báo chưa tạo đơn, kiểm tra kết quả cũ trước khi cho thử mới. | ORD, OPS |

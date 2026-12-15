@@ -7,5 +7,6 @@
 | 03 | [Business Process Flow v0.2](03-flows/README.md) | [PDF](03-flows/GEAR_CAlling_03_Business_Process_Flow_v0.2.pdf) và [sơ đồ](03-flows/GEAR_CAlling_03_Flows_v0.2.drawio) |
 | 04 | [SRS v0.2](04-srs/README.md) | [PDF](04-srs/GEAR_CAlling_04_SRS_v0.2.pdf) và [bảng truy vết](04-srs/trace.csv) |
 | 05 | [ERD và Data Dictionary v0.2](05-erd/GEAR_CAlling_05_ERD_Data_Dictionary_v0.2.pdf) | [Sơ đồ](05-erd/GEAR_CAlling_05_ERD.drawio), [đối chiếu](05-erd/PC_PICKER.md) và [DDL](../database/README.md) |
+| 06 | [SDS/SDD v0.2.1](06-SDS-SDD/README.md) | Bổ sung RAM, chuyển chủ phòng, chat GAM và tiêu chí kiểm tra |
 
-Các bước 06–10 có trang mô tả phần cần làm. Dữ liệu thử nghiệm ứng dụng và scope được duyệt xem trong [bàn giao](../HANDOFF.md) và [quyết định](../DECISIONS.md).
+Các bước 07–10 có trang mô tả phần cần làm. Xem trạng thái kiểm thử và phạm vi trong [bàn giao](../HANDOFF.md) và [quyết định](../DECISIONS.md).
