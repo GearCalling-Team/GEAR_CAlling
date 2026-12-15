@@ -9,7 +9,8 @@
 | Đặt và tra đơn cá nhân | Không | Của mình | Của mình | Không¹ | Của mình |
 | Nhập, sửa địa chỉ trước chốt | Không | Đơn mình | Đơn mình | Không¹ | Đơn mình |
 | Tạo hoặc vào phòng | Không | Có² | Có² | Không¹ | Có² |
-| Chọn món, chơi và xem điểm | Không | Phòng đã vào | Phòng mình | Không¹ | Phòng đã vào |
+| Chọn món, chơi và xem hạng | Không | Phòng đã vào | Phòng mình | Không¹ | Phòng đã vào |
+| Gửi, đọc tin và xem ai đang nhập | Không | Phòng còn quyền | Phòng còn quyền | Không¹ | Phòng còn quyền |
 | Sửa dòng khi phòng mở | Không | Dòng mình | Có thể loại dòng khác | Không¹ | Như Member hoặc Host |
 | Đổi trần, khóa, chốt nhóm | Không | Không | Phòng mình | Không | Khi là Host |
 | Xem địa chỉ của đơn nhóm | Không | Không³ | Đơn mình | Khi xử lý | Đơn mình hoặc xử lý |
@@ -38,6 +39,10 @@ Ma trận dưới đây là đề xuất chi tiết cho [R01](../../DECISIONS.md
 | Rời khi mở | Có | Có, gỡ quyền phụ | Chuyển chủ trước | Theo vai trò phòng |
 
 Quyền Admin cộng với quyền thành viên trên cùng tài khoản. Duyệt một đề cử không đưa Admin vào phòng, không cấp quyền xem địa chỉ riêng và không trao quyền chốt đơn nhóm. Chủ phụ không tự nâng quyền. Trường hợp Admin là ứng viên hoặc người đề cử còn chờ quyết định về tự duyệt.
+
+## Gaming và chat theo phòng
+
+Đề xuất mở cho thành viên trong phòng OPEN hoặc LOCKED. Chủ chính, chủ phụ và Admin tham gia theo cùng quy tắc. Quyền quản trị không tự cấp quyền đọc tin riêng của phòng khác. Kiểm tra tại máy chủ khi đăng ký, gửi, lấy bù, đọc hạng hoặc ghi kết quả. Mất quyền thì ngừng nhận sự kiện. Xem [GAM-006](../../specs/GAM-006.md).
 
 ## Chín tình huống IAM-001
 

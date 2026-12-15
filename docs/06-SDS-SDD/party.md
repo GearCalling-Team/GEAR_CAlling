@@ -20,8 +20,8 @@ Ví dụ 2 gói mẫu tổng 500.000 đ, bàn phím 180.000 đ, 5 món 200.000 �
 
 Theo đề xuất Q02, chia nguyên rồi phát mỗi đồng dư theo thứ tự tham gia. Ví dụ 100.001 đ cho ba người cho ra 33.334, 33.334 và 33.333 đ. Đây là bảng chia tham khảo. Đề xuất chỉ chủ chính xác nhận đơn. Chuyển quyền không đổi thứ tự chia tiền.
 
-Đề xuất tải phiên bản mỗi 2 giây khi đang xem phòng, tải lại khi quay về tab và bỏ phản hồi cũ. Kiểm tra mục tiêu 19/20 thay đổi hiển thị trên thiết bị thứ hai trong 5 giây. Cần đo thực tế.
+Tải lại phòng khi quay về tab và bỏ phiên bản cũ. Với 5 người và mạng ổn định, mục tiêu NFR-02 là ít nhất 19/20 thao tác từ bấm gửi đến hiển thị đúng ở thiết bị nhận trong ≤ 3 giây. Sau 60 giây chưa đồng bộ, báo quá hạn và đọc lại trạng thái trước khi thử lại. Chưa có số đo.
 
 ## Gaming và trao đổi trong phòng
 
-Kiểm tra thành viên khi mở game, đọc điểm và tham gia chat. Mỗi round_key có tối đa một kết quả. Chat hiển thị ai đang nhập. Khi chat hoặc bảng điểm lỗi, giữ nguyên giỏ và hạn mức. Chơi solo còn mở theo GAM-OPEN.
+Kiểm tra thành viên khi mở [Reaction Time](../../specs/GAM-001.md), gửi kết quả, đọc hạng hoặc dùng [chat](chat-events.md). Mỗi mã ván có tối đa một kết quả. Số ms thấp hơn xếp trên. Lỗi chat hoặc bảng xếp hạng giữ nguyên giỏ và hạn mức. Chơi solo còn mở theo GAM-OPEN.

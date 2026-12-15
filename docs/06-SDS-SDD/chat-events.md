@@ -1,6 +1,6 @@
 # GAM · Sự kiện chat và kết nối lại
 
-Thiết kế đề xuất cho FR-GAM-006 · Phạm vi theo roomId · WebSocket
+Thiết kế đề xuất cho công việc GAM-006 · Phạm vi theo roomId · WebSocket
 
 GAM nhận tư cách thành viên từ ROM. Máy chủ kiểm tra phiên và thành viên khi kết nối, tham gia kênh, gửi tin, lấy tin bù và phát trạng thái nhập. Danh tính người gửi lấy từ phiên. Không dùng tên hay mã tài khoản tự khai của trình duyệt.
 
@@ -23,3 +23,11 @@ Giữ trạng thái gõ tạm theo phòng, người và kết nối. Xóa khi ng
 ## Phạm vi và dữ liệu
 
 Đề xuất chat khi phòng OPEN hoặc LOCKED. Khi rời phòng, mất quyền hoặc phòng đóng, hủy đăng ký kênh và gỡ trạng thái gõ. Lỗi chat không dừng ván và không làm thay đổi điểm, tồn kho, ngân sách hoặc giỏ. Thời hạn lưu tin và quyền xem lịch sử trước lúc tham gia cần chốt trước triển khai.
+
+## Thứ tự tin và thiết bị
+
+Đề xuất mỗi tin có mã máy chủ và số thứ tự tăng trong phòng. Phản hồi xác nhận liên kết mã tạm của người gửi với mã máy chủ. Nếu sự kiện tin đến trước xác nhận, hợp nhất theo cặp mã đó. Khi thiếu số thứ tự, lấy lại các tin từ mốc liên tục cuối cùng có quyền đọc rồi loại trùng. Không dùng giờ thiết bị để sắp xếp.
+
+Khi hai thiết bị cùng tài khoản đang gõ, hiển thị tên một lần. Ngắt một thiết bị chỉ gỡ chỉ báo của kết nối đó. Máy chủ không phát trạng thái của phòng này sang phòng khác. Sau khi nối lại, chỉ báo chỉ xuất hiện khi có lần nhập mới.
+
+Các mốc 2 giây, 3 giây và 5 giây ở trên dùng cho tín hiệu tạm thời. [NFR-02](../04-srs/QUALITY.md) đo đồng bộ thao tác phòng giữa hai thiết bị. Không dùng hạn chờ 60 giây để duy trì chỉ báo đang nhập.

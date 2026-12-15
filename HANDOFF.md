@@ -1,9 +1,9 @@
 # GEAR_CAlling · Bàn giao 15/12/2026
 
-**Đã tích hợp** · PR #4 đồng bộ PCB-002 tại `36491c0` sau PR #3 về thiết kế 06 v0.2.1. Xem [kế hoạch tuần](handoff/CHECKLIST.md). SRS có 69 FR và 138 tiêu chí. Mô hình 37 bảng còn ở mức dự thảo.
+**Đã tích hợp** · [PCB-002](handoff/PCB-002.md) qua PR #4 và [ROM-008](handoff/ROM-008.md) qua PR #5 vào develop tại `5e21bdb`. Trạng thái merge tài liệu không xác nhận các quyết định còn mở hay kết quả ứng dụng.
 
-**Đang rà soát** · [Thiết kế 06 v0.2.1](docs/06-SDS-SDD/README.md). Với PC Builder, đọc [socket](handoff/PCB-001.md) hoặc [bàn giao RAM](handoff/PCB-002.md). Với Party Room, đọc [bàn giao chuyển chủ](handoff/ROM-008.md). Với Gaming, đọc [chat](specs/GAM-006.md) và [sự kiện](docs/06-SDS-SDD/chat-events.md).
+**Đang rà soát** · [GAM-006](handoff/GAM-006.md) về Reaction Time, xếp hạng theo ms và chat phòng. SRS giữ 69 FR và 138 tiêu chí. Xem [kế hoạch tuần](handoff/CHECKLIST.md) và [quyết định](DECISIONS.md).
 
-**Việc tiếp theo** · Rà soát [R01](DECISIONS.md) và đề xuất quyền phụ. Việc kế tiếp là GAM-006 về chat trong phòng và trạng thái đang nhập. Quyết định chơi solo và R05 vẫn mở.
+**Việc tiếp theo** · Duyệt cách tính hạng và chính sách tin nhắn rồi đối chiếu các tài liệu phát hành. R01, R05 và GAM-OPEN còn mục chưa chốt.
 
-**Kiểm chứng** · Chưa triển khai tính năng hoặc chạy MySQL. Không ghi nhận các ca thiết kế là đã đạt. Mỗi việc dùng một tệp bàn giao theo mã và PR hướng về develop.
+**Kiểm chứng** · Chỉ kiểm tra tài liệu. SQL hiện tại vẫn theo luật cũ. Chưa triển khai, chạy MySQL hoặc đo độ trễ. Mỗi việc dùng một tệp bàn giao theo mã và PR về develop.
