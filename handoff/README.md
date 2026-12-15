@@ -1,6 +1,12 @@
 # Bàn giao từng nhiệm vụ
 
-Tạo một tệp theo mã, ví dụ FOD-001.md. Khi đổi người phụ trách, cập nhật cùng tệp để giữ lịch sử qua Git.
+Bắt đầu ở [kế hoạch tuần và ngày](CHECKLIST.md). Mỗi người chọn một mã riêng, ghi tên và thống nhất người rà soát. Kế hoạch mẫu có thể đổi theo ưu tiên của nhóm.
+
+Việc mới dùng [mẫu bàn giao](TEMPLATE.md), ví dụ [PCB-002](PCB-002.md). Đặt tên theo mã, chẳng hạn `FOD-001.md`. Nếu đã có tệp theo mã, tiếp tục trong tệp đó. Mẫu đặc tả ở [specs](../specs/TEMPLATE.md) mô tả hành vi cần đạt.
+
+Cuối phiên, thay phần điểm dừng cũ bằng thông tin mới. Lịch sử đã lưu trong Git. Khi bàn giao cho AI, gửi mã và đường dẫn nếu AI có quyền đọc nhánh. Nếu chưa có quyền, gửi mục hôm nay, điểm dừng và đoạn đặc tả cần dùng. Loại bỏ token, mật khẩu và dữ liệu cá nhân.
+
+## Nội dung mỗi bàn giao
 
 - Mã FR, phạm vi và nhánh
 - Tệp đã sửa và quyết định liên quan
