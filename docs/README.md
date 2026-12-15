@@ -8,7 +8,10 @@
 | 04 | [SRS v0.2](04-srs/README.md) | [PDF](04-srs/GEAR_CAlling_04_SRS_v0.2.pdf) và [bảng truy vết](04-srs/trace.csv) |
 | 05 | [ERD và Data Dictionary v0.2](05-erd/GEAR_CAlling_05_ERD_Data_Dictionary_v0.2.pdf) | [Sơ đồ](05-erd/GEAR_CAlling_05_ERD.drawio), [đối chiếu](05-erd/PC_PICKER.md), [đề xuất chủ phòng](05-erd/ROM-008.md) và [DDL](../database/README.md) |
 | 06 | [SDS/SDD v0.2.1](06-SDS-SDD/README.md) | Bổ sung RAM, chuyển chủ phòng, chat GAM và tiêu chí kiểm tra |
+| 07 | [UI/UX](07-UI-UX/README.md) | 52 màn hình đề xuất và trạng thái Reaction Time |
+| 08 | [GraphQL](08-API/README.md) | 60 thao tác dự thảo, tách phần mở rộng |
+| 09 | [RTM](09-RTM/README.md) | 69 FR, 138 tiêu chí, đối chiếu Excel |
 
-**Bản rà soát Gaming** · [Thay đổi 01–02](02-HLR/GAM-review.md) · [Luồng](03-flows/BP-10.md) · [SRS](04-srs/GAM.md) · [Dữ liệu](05-erd/GAM-006.md) · [Bàn giao](../handoff/GAM-006.md). Các bản PDF và draw.io ở trên vẫn phản ánh thời điểm phát hành.
+**Đọc từ đây** · [Đối chiếu 01–09](../handoff/SYNC-01-09.md) · [Phạm vi v0.3](01-BRS/versions.md) · [HLR Gaming](02-HLR/GAM-review.md) · [Bảng HLR mới](03-flows/coverage-v03.csv) · [Quyết định](../DECISIONS.md).
 
-Các bước 07–10 trong nhánh này có trang mô tả phần cần làm. Xem trạng thái kiểm thử và phạm vi trong [bàn giao](../HANDOFF.md) và [quyết định](../DECISIONS.md).
+PDF và draw.io là bản lưu. Khi rà soát thay đổi sau PR #6, đọc Markdown và CSV tương ứng. Tài liệu 10 và kiểm thử ứng dụng chưa thực hiện.

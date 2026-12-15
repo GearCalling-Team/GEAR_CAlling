@@ -24,4 +24,8 @@ Tải lại phòng khi quay về tab và bỏ phiên bản cũ. Với 5 người
 
 ## Gaming và trao đổi trong phòng
 
-Kiểm tra thành viên khi mở [Reaction Time](../../specs/GAM-001.md), gửi kết quả, đọc hạng hoặc dùng [chat](chat-events.md). Mỗi mã ván có tối đa một kết quả. Số ms thấp hơn xếp trên. Lỗi chat hoặc bảng xếp hạng giữ nguyên giỏ và hạn mức. Chơi solo còn mở theo GAM-OPEN.
+Kiểm tra thành viên khi mở [Reaction Time](../../specs/GAM-001.md), gửi kết quả, đọc hạng hoặc dùng [chat](chat-events.md). Mỗi lượt chờ độc lập 2–5 giây. Mất tiêu điểm hoặc bấm sớm chỉ hủy lượt hiện tại. Mỗi mã ván có tối đa một kết quả với 5 số đo. Xếp trung bình ms tăng dần trong phòng. Lỗi chat hoặc bảng xếp hạng giữ nguyên giỏ và hạn mức. Chơi solo còn mở theo GAM-OPEN.
+
+## Mời trực tiếp
+
+Tách hạn trên máy chủ (5 phút từ khi tạo) khỏi thời gian popup trên thiết bị (15 giây từ khi hiển thị). Tải lại tại Notification Center theo đúng người nhận. Kiểm tra trạng thái cuối cùng trước khi ghi nhận phản hồi, kể cả khi người gửi vừa thu hồi. QR và link theo chính sách riêng. Xem [ví dụ hai mốc thời gian](../03-flows/BP-04.md).

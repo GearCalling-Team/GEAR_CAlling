@@ -1,26 +1,15 @@
-# GAM · Đề xuất cập nhật BRS và HLR
+# BRS-009 · Reaction Time trong phòng
 
-15/12/2026 · Web trước, P1 · BRS-009 · [BP-10](../03-flows/BP-10.md)
+BRS và HLR Word v0.3, D-03 · P1 · [BP-10](../03-flows/BP-10.md) · [SRS](../04-srs/GAM.md)
 
-Trong MVP, nhóm dự kiến cung cấp một trò chơi Reaction Time cho thành viên phòng. Người chơi phản ứng sau tín hiệu, so thời gian bằng mili giây và trò chuyện với nhau. Ván chơi không phát sinh giao dịch. Bán game hoặc key nằm ngoài phạm vi.
-
-## Đối chiếu với bản phát hành trước
-
-BRS và HLR v0.2 dạng Word vẫn dùng luật lật thẻ. Các PDF 01–02 và cột yêu cầu gốc của [coverage.csv](../03-flows/coverage.csv) giữ nguyên. Bảng này ghi nội dung đề xuất dùng ở lần cập nhật tiếp theo. Các mã cũ được giữ để đối chiếu thay đổi.
-
-| Mã | Nội dung đề xuất | Nơi đối chiếu |
+| HLR | Quy tắc | Kết quả cần kiểm tra |
 | --- | --- | --- |
-| BR-GAM-001 | Thành viên chỉ xem hạng và tham gia chat trong phòng có quyền. | FR-GAM-001 |
-| BR-GAM-002 | Mỗi ván hợp lệ có một kết quả. Bấm sớm hoặc bỏ ván không được xếp hạng. | FR-GAM-002, FR-GAM-003 |
-| BR-GAM-003 | So thời gian phản ứng bằng ms theo thứ tự tăng dần. | FR-GAM-004 |
-| BR-GAM-004 | Lỗi game và chat không được ảnh hưởng đơn hàng, chi phí hoặc khuyến mãi. | FR-GAM-005 |
+| GAM-HL-001 | BR-GAM-001 | Chỉ thành viên phòng được mở trò chơi và xem hạng của phòng đó. |
+| GAM-HL-002 | BR-GAM-002 | Mỗi lượt chờ độc lập 2–5 giây. Bấm sớm, mất tiêu điểm hoặc đổi tab chỉ hủy lượt hiện tại. |
+| GAM-HL-003 | BR-GAM-002 | Trình duyệt đo 5 phản ứng từ lúc hiện xanh. Máy chủ kiểm tra và lưu tối đa một kết quả cho mỗi ván. |
+| GAM-HL-004 | BR-GAM-003 | Xếp theo trung bình 5 lượt tăng dần trong phòng. Ván dở không có hạng. |
+| GAM-HL-005 | BR-GAM-004 | Luôn có đường về phòng. Lỗi điểm không đổi tiền, giỏ, hạn mức hay ưu đãi. |
 
-## HLR cho bản web
+UC-GAM-001 kết thúc khi đủ 5 lượt hợp lệ. UC-GAM-002 hiển thị hạng đã xác nhận. Bản v0.3 thay luật thẻ cũ và cách ghi một lần bấm thành một ván ở PR #6.
 
-- **GAM-HL-001** · Cho thành viên mở Reaction Time, xem hạng và dùng chat trong phòng của mình trên web.
-- **GAM-HL-002** · Sau khoảng chờ ngẫu nhiên, hiển thị tín hiệu và đo lần phản ứng đầu tiên.
-- **GAM-HL-003** · Ghi đúng một thời gian phản ứng hợp lệ tính bằng ms cho mỗi mã ván.
-- **GAM-HL-004** · Xếp hạng theo thời gian phản ứng hợp lệ tăng dần trong từng phòng.
-- **GAM-HL-005** · Cho phép trở về phòng khi ván kết thúc hoặc gặp lỗi. Tách game và chat khỏi đơn hàng.
-
-**Phạm vi còn mở** · Chơi solo, quyền Guest ngoài phòng và lịch sử tài khoản chưa được chốt. GAM-006 là mã công việc về chat. Đề xuất tiếp tục dùng FR-GAM-001 và FR-GAM-005 cho phạm vi truy cập và phục hồi, chờ quyết định về mã FR riêng.
+[Chat và trạng thái đang nhập](../../specs/GAM-006.md) là yêu cầu bổ sung của dự án gắn với FR-GAM-001 và 005. Chưa cấp FR riêng. Chơi solo, lịch sử cá nhân và cách xử lý hòa chờ duyệt.

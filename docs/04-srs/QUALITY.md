@@ -7,7 +7,7 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | Mã | Nhóm | Ngưỡng | Bằng chứng |
 | --- | --- | --- | --- |
 | NFR-01 | Phản hồi danh mục | Với 200 SKU mẫu và 10 người dùng đồng thời trong 5 phút, ít nhất 95% lượt đọc API danh mục hoàn thành trong 2 giây. | Lưu tổng lượt đọc, số lượt trong ngưỡng và cấu hình môi trường. Báo lỗi riêng, không tính lượt lỗi là đạt. |
-| NFR-02 | Đồng bộ phòng | Phòng 5 thành viên, mạng ổn định. Ít nhất 19/20 thao tác hợp lệ hiển thị đúng trên thiết bị nhận trong ≤ 3 giây. Sau 60 giây chưa đồng bộ, báo lỗi quá hạn. | Đo từ lúc bấm gửi tới khi máy nhận hiển thị đúng phiên bản. Lưu 20 cặp mốc có đồng bộ thời gian. Kiểm tra riêng quá hạn và thử lại không ghi trùng. |
+| NFR-02 | Đồng bộ phòng | Phòng 5 thành viên, mạng ổn định. Ít nhất 19/20 thao tác hợp lệ hiển thị đúng trên thiết bị nhận trong ≤ 3 giây. Sau 60 giây chưa đồng bộ, báo quá hạn và tra cứu trạng thái trước khi thử lại. | Đo từ lúc bấm gửi tới khi máy nhận hiển thị đúng phiên bản. Lưu 20 cặp mốc có đồng bộ thời gian. Kiểm tra riêng quá hạn và thử lại không ghi trùng. |
 | NFR-03 | Toàn vẹn | Thực hiện 10 lần thử cạnh tranh đơn vị cuối với dữ liệu khởi tạo lại. Mỗi lần đúng một đơn, tồn bằng 0. | Chạy hai yêu cầu cạnh tranh ở mỗi vòng. Đối chiếu 10 cặp kết quả, đơn và biến động kho từng vòng. |
 | NFR-04 | Khả năng sử dụng | Hoàn thành luồng mời, chọn món, chia tiền và xem đơn ở chiều rộng 360 px và 1366 px, không cuộn ngang toàn trang. | Lưu ảnh hai kích thước cùng kết quả thao tác. Kiểm tra cuộn ngang toàn trang ở từng bước. |
 | NFR-05 | Quyền riêng tư | Mọi ca từ chối trong ma trận quyền không trả dữ liệu riêng. Nhật ký và báo cáo không chứa mật khẩu hoặc token. | So dữ liệu phản hồi của tài khoản A và B, ảnh và nhật ký đã lọc. Kiểm tra cả yêu cầu trực tiếp. |
@@ -57,14 +57,14 @@ Chưa chạy các kiểm tra. Mọi bằng chứng phải gắn với phiên b�
 | UI-03 | Chi tiết sản phẩm | Chọn biến thể, xem giá, lượng còn và lý do không thể thêm. |
 | UI-04 | Tạo cấu hình PC | Thành viên chọn từng nhóm linh kiện, xem lỗi theo dòng và lưu nháp. |
 | UI-05 | Giỏ cá nhân | Đổi số lượng, bỏ dòng, xem tạm tính và xác nhận địa chỉ. |
-| UI-06 | Thực đơn | Chọn món, số phần và nơi nhận lựa chọn là giỏ riêng hoặc phòng. |
-| UI-07 | Phòng nhóm | Chủ phòng tạo QR, quản lý thành viên và khóa. Mọi người xem trạng thái đồng bộ. |
+| UI-06 | Thực đơn | Chọn món và giỏ. Hiện số phần và tiền, âm thanh mặc định tắt. |
+| UI-07 | Phòng nhóm | Chủ phòng quản lý thành viên và khóa. Popup mời trực tiếp 15 giây, mở lại tại Notification Center. Hiển thị trạng thái đồng bộ và quá hạn. |
 | UI-08 | Ngân sách và chia tiền | Hiện các khoản, phần chia, tiền dư hoặc vượt. Khi chặn phải có lý do. |
 | UI-09 | Xác nhận đơn | Người đặt duyệt tổng, nhận mã hoặc tra cứu lần gửi chưa rõ kết quả. |
 | UI-10 | Lịch sử đơn | Xem ngày, giá chốt và tiến độ. Cho hủy khi trạng thái còn cho phép. |
 | UI-11 | Quản lý hàng và món | Quản trị viên cập nhật giá, nhập tồn, ẩn mặt hàng và tra nhật ký. |
 | UI-12 | Hàng chờ xử lý | Nhân viên lọc đơn, xem thông tin giao và chọn hành động hợp lệ tiếp theo. |
-| UI-13 | Reaction Time và bảng xếp hạng | Thành viên chờ tín hiệu, xem số ms, thứ hạng và chat. Có thể về phòng kể cả khi lỗi. |
+| UI-13 | Reaction Time và bảng xếp hạng | Chờ đỏ, xanh CLICK NOW, tiến độ 0/5 đến 5/5, trung bình ms và hạng. Chat độc lập. Luôn có nút về phòng. |
 | UI-14 | Cấu hình chia sẻ | Người nhận xem bản chỉ đọc, sao chép nếu đã đăng nhập và kiểm tra giá mới. |
 
 Điều kiện phát hành gồm P0 đầy đủ, đạt 7/7 AT, ít nhất 90% tổng số ca đã chốt đạt, không có lỗi Critical hoặc High mở, CI bắt buộc thành công, có URL demo, hồ sơ và bằng chứng phục hồi. Ca chờ, bị chặn hoặc chưa chạy vẫn nằm trong mẫu số.

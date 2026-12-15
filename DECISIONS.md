@@ -15,9 +15,9 @@
 
 ### GAM · Phạm vi rà soát ngày 15/12/2026
 
-- **Định hướng hiện tại** · Một trò Reaction Time trong MVP web. Đo thời gian phản ứng theo ms, số thấp hơn xếp trên. Chat và chỉ báo đang nhập giới hạn theo phòng. Không bán game hoặc key trong MVP.
-- **Truy vết** · [Đề xuất cho BRS và HLR](docs/02-HLR/GAM-review.md) ghi thay đổi về luật chơi. Giữ FR-GAM-001 đến 005, phân bổ nội dung chat vào quyền truy cập và phục hồi. GAM-006 là mã công việc. Các tài liệu đã phát hành cần được duyệt lại.
-- **Đề xuất chưa chốt** · Một dòng tốt nhất mỗi người mỗi phòng, đồng hạng nếu bằng ms. Chờ chốt thời gian chờ, xử lý mất tiêu điểm, giới hạn gửi và quyền đọc lịch sử. Xem [bàn giao GAM-006](handoff/GAM-006.md).
+- **D-03 theo BRS và HLR v0.3** · Một trò Reaction Time, chờ độc lập 2–5 giây trước mỗi tín hiệu. Hủy riêng lượt bấm sớm hoặc mất tiêu điểm. Xếp theo trung bình 5 lượt hợp lệ tăng dần trong phòng. Lý do cập nhật PR #6 là để một lần bấm riêng lẻ không quyết định cả ván.
+- **Truy vết** · [Đối chiếu BRS và HLR v0.3](docs/02-HLR/GAM-review.md) ghi thay đổi về luật chơi. Giữ FR-GAM-001 đến 005, phân bổ nội dung chat vào quyền truy cập và phục hồi. GAM-006 là mã công việc. Các tài liệu đã phát hành cần được duyệt lại.
+- **Đề xuất chưa chốt** · Chọn ván có trung bình thấp nhất của mỗi người trong phòng, bằng nhau cùng hạng. Cần duyệt giới hạn gửi, quyền đọc và hạn lưu tin. Xem [bàn giao GAM-006](handoff/GAM-006.md).
 - **NFR-02** · Đồng bộ ngưỡng của SRS Word v0.2.1. Với phòng 5 người, mạng ổn định, ít nhất 19/20 thao tác hợp lệ trong ≤ 3 giây từ nhấn gửi đến hiển thị đúng ở thiết bị nhận. Nếu sau 60 giây chưa đồng bộ thì báo quá hạn. Thời gian phản xạ, tuổi thọ tín hiệu gõ và độ trễ giữa hai thiết bị được đo riêng.
 
 ### R01 · Phạm vi rà soát ngày 15/12/2026
@@ -47,3 +47,7 @@ R01 đã cập nhật một phần ở trên. Các mục khác vẫn chờ duy�
 | R05 | Địa chỉ cá nhân và địa chỉ đơn đã đặt. Chốt quy tắc áp dụng ngay, phạm vi sửa sau đặt và khả năng tự duyệt ở trang 23. | IAM, DEL, OPS |
 
 Khi duyệt, ghi lựa chọn, lý do, người quyết định, ngày, phiên bản và FR cần cập nhật. Cần xác định thêm thời hạn phiên, hạn mời, chuẩn số điện thoại và làm tròn phí. Đăng nhập Google và Facebook chưa có HLR riêng.
+
+## Đối chiếu tài liệu 01–09 · 15/12/2026
+
+Theo [BRS và HLR v0.3](docs/01-BRS/versions.md), dùng âm thanh tắt mặc định cho Food, tách popup 15 giây khỏi hạn mời trực tiếp 5 phút và giữ gói máy mô phỏng theo buổi. Các bản nháp 07–09 dùng để rà soát. Gói MySQL BE v0.3 là phương án riêng, chưa thay DDL trong Git.
