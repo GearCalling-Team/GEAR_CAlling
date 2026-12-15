@@ -13,6 +13,12 @@
 - R01 · Đã chốt khả năng chuyển chủ. Phòng luôn có một chủ chính. Thêm tối đa một chủ phụ khi Admin cho phép. Quyền chi tiết và thời điểm chuyển theo [đề xuất ROM-008](specs/ROM-008.md).
 - GAM · Chat văn bản theo thời gian thực và chỉ báo đang nhập theo phòng. Xem [GAM-006](specs/GAM-006.md). Điều này không thay đổi GAM-OPEN về chơi solo.
 
+### R01 · Phạm vi rà soát ngày 15/12/2026
+
+Theo Q02, dùng thứ tự tham gia để chia đồng dư vì chuyển quyền không thêm người hoặc thay đổi chi phí. Cách hiểu này giải quyết cụm “chủ phòng đầu tiên” trong BRS cũ. Người tạo và chủ chính hiện tại có thể khác nhau.
+
+[ROM-008](specs/ROM-008.md) bổ sung chi tiết vào FR-ROM-004, FR-ROM-005 và FR-BUD-005 để giữ mã truy vết. Các quyền phụ và trình tự xử lý là dự thảo. Phần [ảnh hưởng dữ liệu](docs/05-erd/ROM-008.md) chưa phải migration.
+
 ## Quyết định từ SRS v0.2
 
 R01 đã cập nhật một phần ở trên. Các mục khác vẫn chờ duyệt. Q là phương án từ BRS, R là câu hỏi phát hiện ở 03 kèm hướng đề xuất tại 04. UX-01 là đề xuất về trải nghiệm khách.
@@ -26,7 +32,7 @@ R01 đã cập nhật một phần ở trên. Các mục khác vẫn chờ duy�
 | Q03 | Gói mẫu tính theo buổi, không giữ máy. Thanh toán chỉ mô phỏng. | ROM, ORD, OPS |
 | Q04 | Người đặt hủy lúc chờ. Nhân viên được hủy đến hết bước chuẩn bị nếu ghi lý do. | OPS |
 | Q05 | Phí cố định ở P0. Dự toán xăng dùng nội bộ. Cần chốt mức mẫu và môi trường đo. | DEL, NFR |
-| R01 | Cho phép chuyển chủ trước khi rời. Còn mở cách xử lý khi không có thành viên nào nhận quyền. | ROM, BUD |
+| R01 | Đã chốt chuyển chủ và giới hạn một chủ chính cùng tối đa một chủ phụ do Admin duyệt. Còn mở phạm vi quyền phụ, trạng thái cho phép, xử lý khi chủ ở một mình và trường hợp Admin có liên quan đến đề cử. | ROM, BUD, IAM |
 | R02 | Giá đổi khi đã khóa. Đề xuất chủ mở lại, xem chênh lệch, khóa và duyệt phiên bản mới. | ROM, BUD, ORD |
 | R03 | Cần chốt thời hạn giữ kết quả theo khóa. Khi đang xử lý, đề xuất cho tra lại và chặn lần ghi mới. | ORD |
 | R04 | Mô phỏng thành công nhưng lỗi ghi. Đề xuất thông báo chưa tạo đơn, kiểm tra kết quả cũ trước khi cho thử mới. | ORD, OPS |

@@ -13,6 +13,10 @@ Cùng một tài khoản Admin có thể sử dụng đầy đủ chức năng k
 | AD-05 | Đổi địa chỉ mặc định | Nếu bổ sung sổ địa chỉ, đề xuất lưu thay đổi của chủ tài khoản cho lần sau. Đơn đã đặt vẫn giữ nguyên địa chỉ và phí tại thời điểm chốt. |
 | AD-06 | Sửa địa chỉ đơn đã đặt | Chưa có quy tắc duyệt tự động. Tạm giữ nguyên bản đã chốt. Nếu mở chức năng, cần thống nhất trạng thái cho sửa, người duyệt và cách lưu lịch sử. |
 | AD-07 | Duyệt chính yêu cầu của mình | Chưa cấp quyền tự duyệt ngoại lệ. Đề xuất tách người yêu cầu và người duyệt nếu cho phép sửa đơn sau khi chốt. Quy tắc này chờ quyết định. |
+| AD-08 | Xử lý đề cử chủ phụ | Duyệt đúng một thành viên khác chủ chính trong đúng phòng. Từ chối nếu vị trí đã có người hoặc đề cử hết hiệu lực. Ghi người xử lý và kết quả. |
+| AD-09 | Thu hồi chủ phụ | Sau khi thu hồi, từ chối thao tác dựa trên quyền phụ cũ. Giữ tư cách thành viên, lựa chọn và phần chia. |
+
+Xem [ma trận ROM-008](ACCESS.md). Quyền Admin không tự tạo vị trí thứ ba. Đề xuất cần một Admin khác duyệt nếu Admin là ứng viên hoặc người đề cử. Chính sách này còn mở, độc lập với R05.
 
 Quyền cập nhật trường dữ liệu và quyền duyệt thay đổi là hai quyết định khác nhau. Đổi địa chỉ không tự xác nhận đơn, không đánh dấu thanh toán thành công và không cho phép bỏ bước giao hàng.
 

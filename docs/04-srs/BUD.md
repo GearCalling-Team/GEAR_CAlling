@@ -4,7 +4,9 @@ SRS 04 v0.2, dự thảo. BRS-006. UI-07, UI-08, UI-09. Q01, Q02, Q03, Q05.
 
 Chỉ áp dụng hạn mức cho phòng. Tổng gồm hàng bán, gói mẫu, các phần ăn uống và đúng một phí giao, trừ ưu đãi đã duyệt nếu có. Mọi khoản tính bằng đồng nguyên.
 
-Chia lấy phần nguyên rồi phát từng đồng dư theo thứ tự tham gia, bắt đầu ở chủ phòng. Khi danh sách thay đổi, tính lại từ tổng hiện hành trước khi khóa.
+Chia lấy phần nguyên rồi phát từng đồng dư theo `join_seq` tăng dần của các tài khoản còn trong phòng. Mỗi người chỉ tính một lần. Quyền chủ chính, chủ phụ hoặc Admin không làm thay đổi thứ tự. Khi một người rời, bỏ lựa chọn của họ, cập nhật tổng và chia lại trước khi khóa. Không đánh lại số thứ tự.
+
+Trong phạm vi hạn mức, “chủ phòng” là chủ chính hiện tại. Chuyển chủ giữ nguyên hạn mức và bảng chia nếu chi phí không đổi. Khi người chốt mới xác nhận thông tin giao hàng của mình, tính lại phần chia nếu phí thay đổi. Không chuyển địa chỉ riêng của chủ cũ cho người nhận.
 
 **Kiểm chứng** — Đối chiếu tổng các phần với tổng cuối cùng của đơn và phiên bản phòng. Kiểm tra riêng ba mốc dưới, bằng và vượt trần.
 
@@ -57,7 +59,7 @@ Nguồn gồm BUD-HL-004, BR-BUD-003 và BP-04, BP-06.
 
 Phân bổ phần dư theo thứ tự tham gia để tổng các phần bằng đúng giá trị đơn.
 
-- **FR-BUD-005-A** — 100.001 đ chia 3 cho kết quả 33.334, 33.334 và 33.333 đ theo thứ tự vào, chủ trước.
+- **FR-BUD-005-A** — A, B, C vào theo thứ tự đó. Chia 100.001 đ lần lượt được 33.334, 33.334 và 33.333 đ. A chuyển chủ cho C vẫn giữ cả ba phần.
 - **FR-BUD-005-B** — Nếu một người rời khi mở, tính lại từ danh sách còn lại. Tổng các phần luôn bằng tổng cuối.
 
 Nguồn gồm BUD-HL-005, BR-BUD-003 và BP-06.
@@ -75,7 +77,7 @@ Nguồn gồm BUD-HL-006, BR-BUD-004 và BP-06, BP-07.
 
 - **BR-BUD-001** — Ngân sách phòng phải là số nguyên dương. Chỉ áp dụng hạn mức cho giỏ phòng.
 - **BR-BUD-002** — Tổng không âm. Bằng hạn mức thì được chốt. Vượt dù 1 đồng thì chặn cho tới khi sửa.
-- **BR-BUD-003** — Chia đều theo số người đã tham gia. Chia lấy phần nguyên, phân bổ từng đồng dư theo thứ tự tham gia, chủ phòng đầu tiên.
+- **BR-BUD-003** — Chia đều theo số người đã tham gia. Chia lấy phần nguyên, phân bổ từng đồng dư theo thứ tự tham gia, chủ phòng đầu tiên. *(BRS v0.1. Theo Q02, người tạo vào đầu tiên. Đổi chủ giữ nguyên thứ tự của người còn tham gia.)*
 - **BR-BUD-004** — Bảng chia tiền chỉ để đối chiếu. Chủ phòng xác nhận toàn bộ đơn bằng thanh toán mô phỏng một lần.
 
 Xem [quyết định còn mở](../../DECISIONS.md) trước khi chốt chi tiết phụ thuộc. Chưa có kết quả chạy ứng dụng.

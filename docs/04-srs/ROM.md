@@ -2,7 +2,7 @@
 
 SRS 04 v0.2, dự thảo. BRS-005. UI-02, UI-07, UI-08. Q01, Q03, R01, R02.
 
-Chủ phòng đặt tên, lịch chơi và ngân sách. Mọi lần ghi thành công làm thay đổi phiên bản phòng. QR dẫn đến lời mời, không thay cho bước kiểm tra tài khoản.
+Người tạo đặt tên, lịch chơi và ngân sách. Trong tài liệu này, “chủ phòng” là chủ chính hiện tại, có thể thay đổi sau khi tạo. Mọi lần ghi thành công làm thay đổi phiên bản phòng. QR dẫn đến lời mời, không thay cho bước kiểm tra tài khoản.
 
 Thành viên chỉ sửa dòng của mình. Chủ được loại dòng và điều chỉnh trần lúc mở. Nếu hai người cùng sửa một phiên bản thì chỉ lần hợp lệ đầu tiên được ghi.
 
@@ -48,8 +48,8 @@ Nguồn gồm ROM-HL-003, BR-ROM-001 và BP-04.
 
 Chỉ cho sửa dòng có quyền khi phòng mở. Khi thành viên rời, bỏ các dòng của họ và tính lại.
 
-- **FR-ROM-004-A** — Phòng mở cho sửa dòng của mình. Khi thành viên thường rời, bỏ lựa chọn của họ và chia lại cho người còn lại.
-- **FR-ROM-004-B** — Bản cũ gửi sau khi khóa bị từ chối. Không đổi dòng, tổng hay danh sách và phải hiển thị trạng thái mới.
+- **FR-ROM-004-A** — Phòng mở cho sửa dòng của mình. Chuyển chủ cho thành viên khác giữ nguyên giỏ. Khi chủ cũ hoặc thành viên rời, bỏ lựa chọn của người rời và chia lại.
+- **FR-ROM-004-B** — Từ chối bản cũ sau khi khóa hoặc đổi chủ. Khi duyệt chủ phụ đồng thời, chỉ một yêu cầu hợp lệ được ghi. Tải lại phòng, giữ nguyên giỏ và danh sách.
 
 Nguồn gồm ROM-HL-004, BR-ROM-002 và BP-05.
 
@@ -57,8 +57,8 @@ Nguồn gồm ROM-HL-004, BR-ROM-002 và BP-05.
 
 Chủ phòng được khóa, mở lại trước khi đặt hoặc hủy. Phòng đã đặt giữ liên kết tới đúng một đơn.
 
-- **FR-ROM-005-A** — Chủ phòng khóa, mở lại trước khi đặt và duyệt lại. Hủy trước đặt vô hiệu mã mời và không làm đổi tồn.
-- **FR-ROM-005-B** — Sau khi đặt, không được mở lại hoặc nối đơn thứ hai vào phòng, kể cả khi đơn đầu đã hủy.
+- **FR-ROM-005-A** — Chỉ chủ chính hiện tại được khóa, mở lại trước đặt và duyệt lại. Chủ phụ cần Admin duyệt và không được chốt. Hủy trước đặt vô hiệu mã mời và không đổi tồn.
+- **FR-ROM-005-B** — Sau khi đặt, không đổi chủ, mở lại hoặc nối đơn thứ hai vào phòng, kể cả khi đơn đầu đã hủy.
 
 Nguồn gồm ROM-HL-005, BR-ROM-002 và BP-06, BP-07, BP-09.
 
@@ -79,6 +79,22 @@ Ghi yêu cầu thuê dự kiến theo thời gian và số bộ để nhân viê
 - **FR-ROM-007-B** — Thay đổi dự kiến trước khi chốt không tạo giữ chỗ thật. Không tính khoản thuê lần hai trên đơn.
 
 Nguồn gồm ROM-HL-007, BR-ROM-004 và BP-05.
+
+## ROM-008 · Quyền theo phòng và chuyển chủ
+
+**Đã chốt theo R01.** Mỗi phòng có một chủ chính, được chuyển quyền cho thành viên khác. Chỉ Admin có thể duyệt thêm một chủ phụ cụ thể. Hai vai trò thuộc hai tài khoản khác nhau. Không có vị trí thứ ba. Chuyển chủ chính không cần bật chế độ hai chủ.
+
+**Đề xuất để rà soát.** Chỉ chuyển chủ và bổ nhiệm khi OPEN. Chủ cũ trở thành thành viên. Chủ phụ hỗ trợ mời người và điều phối bình chọn. Chỉ chủ chính duyệt món thắng, quản lý trần, khóa, mở lại, hủy phòng và chốt đơn. Admin có thể thu hồi quyền phụ trong phòng OPEN hoặc LOCKED. Phòng đã đặt hoặc hủy giữ lịch sử.
+
+| Tình huống | Kết quả quan sát được | Tiêu chí liên quan |
+| --- | --- | --- |
+| A chuyển cho B, C đang là chủ phụ | B chính, C phụ. A không thể khóa hay chốt bằng phiên cũ. Không đổi giỏ. | FR-ROM-004-B, FR-ROM-005-A |
+| B là chủ phụ và nhận quyền chính | B chỉ giữ quyền chính. Vị trí phụ trống. A muốn làm chủ phụ phải được duyệt riêng. | FR-ROM-004-A |
+| Admin từ chối hoặc thu hồi | Người được đề cử không có quyền phụ. Không xóa họ hay món họ đã chọn. | FR-ROM-004-A/B |
+| Hai yêu cầu duyệt cùng phiên bản | Tối đa một yêu cầu thành công. Tải lại trạng thái trước khi thao tác tiếp. | FR-ROM-004-B |
+| A rời sau khi chuyển | Bỏ các dòng của A và chia lại đúng một lần. Không tự thay đổi thứ tự người còn lại. | FR-ROM-004-A, FR-BUD-005-B |
+
+ROM-008 là mã đặc tả mở rộng các FR hiện có. Xem [quyền chi tiết](ACCESS.md), [xử lý đồng thời](../../specs/ROM-008.md) và [dữ liệu đề xuất](../05-erd/ROM-008.md).
 
 ## Quy tắc gốc
 
