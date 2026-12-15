@@ -1,10 +1,10 @@
 # GEAR_CAlling · Hướng dẫn cho mỗi phiên làm việc
 
-1. Đọc [HANDOFF.md](HANDOFF.md), kiểm tra nhánh hiện tại và những thay đổi đang có. Giữ nguyên thay đổi của người cùng làm.
+1. Đọc [HANDOFF.md](HANDOFF.md), kiểm tra nhánh hiện tại và những thay đổi đang có. Giữ nguyên thay đổi của người cùng làm. Xem [kế hoạch tuần và ngày](handoff/CHECKLIST.md) và bàn giao của đúng mã được giao. Ưu tiên yêu cầu mới nhất của người dùng nếu kế hoạch đã cũ.
 2. Xác định đúng mã FR và mở một tệp trong [SRS](docs/04-srs/README.md). Đọc luồng BP, mục quyết định và phần dữ liệu liên quan khi cần. Chỉ mở bản PDF đầy đủ khi thiếu thông tin.
 3. Dùng [mẫu đặc tả](specs/TEMPLATE.md) để ghi phạm vi, ngoại lệ và tiêu chí chấp nhận. Giữ mã FR trong yêu cầu, kiểm thử và pull request. Nếu cần thay đổi hành vi đã thống nhất, ghi quyết định cùng lý do.
 4. Khi có mã, kiểm tra trường hợp thành công, thất bại và quyền truy cập liên quan. Ghi lệnh, kết quả thật và phần chưa chạy. Không suy ra tính năng đã hoạt động từ việc có tài liệu hoặc bảng SQL.
-5. Cập nhật bàn giao theo việc trong [handoff](handoff/README.md). Giữ HANDOFF.md ngắn và chỉ cập nhật mục chung khi có thay đổi quan trọng.
+5. Cập nhật bàn giao theo việc trong [handoff](handoff/README.md). Ghi kết quả, phần chưa kiểm tra và một bước tiếp theo. Khi đổi trạng thái, cập nhật đúng dòng của mã việc trong kế hoạch. Chỉ sửa HANDOFF.md khi có thay đổi chung quan trọng.
 
 ## Git và dữ liệu
 
