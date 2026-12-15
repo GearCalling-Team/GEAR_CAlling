@@ -155,3 +155,31 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# GEAR_CAlling local data and generated artifacts
+uploads/
+playwright-report/
+test-results/
+blob-report/
+*.log
+*.dump
+*.bak
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.pfx
+/database/local/
+/database/dumps/
+/database/exports/
+/private/
+/.local/
+/docker/mysql-data/
+users.csv
+products_latest.csv
+almost product on category.csv
+*.patch
+*.zip
+.env
+.env.*
+!.env.example
