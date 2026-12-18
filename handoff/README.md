@@ -6,6 +6,12 @@ Việc mới dùng [mẫu bàn giao](TEMPLATE.md), ví dụ [PCB-002](PCB-002.md
 
 Cuối phiên, thay phần điểm dừng cũ bằng thông tin mới. Lịch sử đã lưu trong Git. Khi bàn giao cho AI, gửi mã và đường dẫn nếu AI có quyền đọc nhánh. Nếu chưa có quyền, gửi mục hôm nay, điểm dừng và đoạn đặc tả cần dùng. Loại bỏ token, mật khẩu và dữ liệu cá nhân.
 
+## Bàn giao về dữ liệu
+
+- [DB-17](DB-17.md) · Trạng thái MySQL 17.8.1, EER, CHECK và SP01.
+- [SHOP-03](SHOP-03.md) · Từ điển CAT-02 cho PC Builder, bước 17.8.2.
+- [OPS-005](OPS-005.md) · Quyền và chứng từ nhập kho, bước 17.8.3.
+
 ## Nội dung mỗi bàn giao
 
 - Mã FR, phạm vi và nhánh
