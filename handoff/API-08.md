@@ -25,6 +25,6 @@ Kiến trúc đề xuất dùng Node.js/Express chia module, mysql2, React/Vite,
 
 Product thiếu slug và description trong SDL. Sku.available chưa biểu diễn rõ tồn chưa xác minh. Đề xuất dùng danh sách sản phẩm công khai để ánh xạ slug → ID, gọi product(id). Rà trường hợp ẩn SKU và thiếu dữ liệu. Chưa sửa SDL.
 
-[Card mạng r2](CAT-02-11.md) chờ duyệt. Nếu dùng cấu hình đã lưu, kiểm tra chủ sở hữu. Chưa thêm thao tác mới, chưa lưu máy nhập nhanh hoặc đặt quy tắc chặn mua lẻ.
+[Card mạng](CAT-02-11.md) đã duyệt hướng kiểm tra với máy sẵn có. Nếu dùng cấu hình đã lưu, kiểm tra chủ sở hữu. Chưa thêm thao tác mới, chưa lưu máy nhập nhanh hoặc đặt quy tắc chặn mua lẻ.
 
 **Bước tiếp theo** · So sáu thao tác đầu với SDL và chốt nguồn slug công khai với FE-11 trước khi dựng trang chi tiết.

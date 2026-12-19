@@ -1,7 +1,7 @@
 # SHOP-03 · Shop v0.3 và từ điển CAT-02
 
-19/12/2026 · **17.8.2B r2 · đã nhận ý kiến 12/12 nhóm** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
-Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc đối chiếu `6fd0382`.
+19/12/2026 · **17.8.2B r3 · đã phân loại 17.8.2D** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
+Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc bàn giao trước `b91f096`.
 
 **Đọc trước** · [CAT](../docs/04-srs/CAT.md), FR-CAT-001–006, 031–037 và FR-PCB-031–033 theo Master v0.6 ngoài Git.
 
@@ -11,11 +11,11 @@ Giữ 5 danh mục gồm PC, linh kiện PC, smartphone, Technology Accessories 
 
 ## Phân nhóm 19/12/2026
 
-Đồng ý cách phân nhóm 01–10. [Card mạng](CAT-02-11.md) đã có đề xuất sửa, chưa duyệt. Card âm thanh để sau. Số dòng dưới đây là thống kê nguồn, chưa phải số SKU LIVE. Nhóm HDD được đồng ý về phân loại nhưng chưa gán dòng nào.
+Đồng ý cách phân nhóm 01–11, gồm [card mạng](CAT-02-11.md) bán lẻ tùy chọn và hướng kiểm tra với máy sẵn có. Card âm thanh để sau. Số dòng dưới đây là thống kê nguồn, chưa phải số SKU LIVE. Nhóm HDD được đồng ý về phân loại nhưng chưa gán dòng nào.
 
 Số dòng là số ứng viên theo nguồn. Riêng HDD có 1.617 dòng cần xác minh, chưa có dòng nào được gán chính thức.
 
-| Mã đề xuất | Nhóm | Slug nguồn | Slug đích | Số dòng | Vai trò dự kiến | Đối chiếu | Ý kiến r2 |
+| Mã đề xuất | Nhóm | Slug nguồn | Slug đích | Số dòng | Vai trò dự kiến | Đối chiếu | Ý kiến r3 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CAT-02-01 | CPU | cpu | cpu | 1.340 | Bắt buộc | Khớp nhóm | Đồng ý |
 | CAT-02-02 | Bo mạch chủ | mainboard | motherboard | 4.249 | Bắt buộc | Khớp nhóm | Đồng ý |
@@ -27,7 +27,7 @@ Số dòng là số ứng viên theo nguồn. Riêng HDD có 1.617 dòng cần x
 | CAT-02-08 | HDD | internal-storage | hdd | 1.617 | SSD hoặc HDD | Chờ chứng cứ | Đồng ý |
 | CAT-02-09 | Tản nhiệt CPU | cpu-cooler | cpu-cooler | 1.967 | Tùy chọn | Khớp nhóm | Đồng ý |
 | CAT-02-10 | Quạt vỏ | case-fan | case-fan | 100 | Tùy chọn | Khớp nhóm | Đồng ý |
-| CAT-02-11 | Card mạng | — | network-card | 0 | Bán lẻ, có kiểm tra máy sẵn có | Chưa có nguồn | Cần sửa |
+| CAT-02-11 | Card mạng | — | network-card | 0 | Bán lẻ, có kiểm tra máy sẵn có | Chưa có nguồn | Đồng ý |
 | CAT-02-12 | Card âm thanh | — | sound-card | 0 | Bán lẻ | Chưa có nguồn | Để sau |
 
 ## Đối chiếu số lượng
@@ -36,12 +36,14 @@ Số dòng là số ứng viên theo nguồn. Riêng HDD có 1.617 dòng cần x
 - Còn 1.617 ứng viên HDD chưa xác minh, 30 dòng thiếu loại ổ và 873 dòng ngoài CAT-02. Không suy HDD từ trường type dạng số. Giữ slug nguồn mainboard, ánh xạ sang motherboard ở đích.
 - Không tự gán nhóm phụ kiện, không xóa hàng giá 0, dữ liệu nghi trùng hoặc mẫu kiểm thử. Chưa duyệt nhập, sửa nguồn hay mở bán. Kết quả GEAR không có danh mục thuộc phiên đọc riêng.
 
-## Phần sẽ làm
+## Chuyển thử 17.8.2C
 
-- [ ] Chốt đề xuất card mạng bán lẻ. Không thêm điều kiện bắt buộc cho bộ máy. Để nhóm 12 ngoài đợt này.
-- [ ] Sau khi chốt ánh xạ, thiết kế chuyển đổi JSON tại 17.8.2C, rà 11 trường lõi ở [DB-17](DB-17.md). Đối chiếu cùng một SKU trên Catalog, Builder và checkout.
-- [ ] Chốt ánh xạ danh mục, slug và dữ liệu công khai cùng [API-08](API-08.md). Bàn giao quyền kho riêng ở [OPS-005](OPS-005.md).
+Trong 36.448 dòng xác định được nhóm, 28.527 có ít nhất một thông số đề xuất, 7.919 chưa có trường chuyển an toàn và 2 dòng phải giữ riêng vì xung đột. Cộng ba nhóm còn lại ở trên được 38.968 dòng. Không dòng nào tự động được duyệt bán.
 
-**Nguồn** · GEAR_CAT02_Review_17.8.2B_r2.md và GEAR_CAT02_Mapping_17.8.2B_r2.md. Chỉ đối chiếu tài liệu và tổng số. Chưa chạy kiểm thử sản phẩm.
+**Nguồn riêng** · Bảng ánh xạ 17.8.2B r3 và báo cáo chuyển thử 17.8.2C. Chưa thử cùng một SKU xuyên suốt Catalog, Builder và checkout. Slug và dữ liệu công khai chờ [API-08](API-08.md). Quyền nhập kho theo [OPS-005](OPS-005.md).
 
-**Bước tiếp theo** · Duyệt các tình huống của [CAT-02-11](CAT-02-11.md), nhất là máy đã có kết nối và máy chưa rõ khe trống.
+## Sau phân loại 17.8.2D
+
+Theo [DB-17](DB-17.md), 4.451 dòng đủ khóa nháp. Đề xuất ưu tiên 1.381 dòng giá nguồn dương và chưa gắn cờ nghi trùng. Giữ 3.070 dòng còn lại. Việc rà thông số chưa xác nhận tiền tệ, giá bán hay quyền dùng ảnh.
+
+**Bước tiếp theo** · [Ngày 23/12](PLAN-2026-12-23.md) kiểm tra kích thước vật lý của 14 SSD ghi PCIe tại `form_factor` trước khi đề xuất chuẩn hóa.

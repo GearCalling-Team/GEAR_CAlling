@@ -1,15 +1,15 @@
 # Bàn giao cho nhóm hai người
 
-Mở [CHECKLIST](CHECKLIST.md) để nhận việc. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
+Buổi 23/12 mở [kế hoạch 17.8.2E](PLAN-2026-12-23.md) và [CHECKLIST](CHECKLIST.md) để nhận việc. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
 
 ## Danh mục ngày 19/12/2026
 
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | 17.8.2B r2 · chờ 17.8.2C |
-| [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | 10 nhóm đồng ý · 11 cần sửa · 12 hoãn |
-| [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đề xuất r2 chờ xác nhận |
+| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | 17.8.2D đã phân loại · 23/12 dự kiến rà PSU và SSD |
+| [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
+| [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · chưa có SKU nguồn |
 | [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Phương án B đã chọn · hợp đồng còn mở |
 | [API-08](API-08.md) | Hợp đồng API Web | Dự thảo 18/12 · chưa chạy resolver |
 | [IAM-001](IAM-001.md) | Guest, đăng nhập và phân quyền | Có thiết kế và bảng IAM · chờ hợp đồng |
@@ -31,7 +31,7 @@ Mở [CHECKLIST](CHECKLIST.md) để nhận việc. Khi đã có mã FR, tìm đ
 
 ## Căn cứ khi có khác biệt
 
-- Master 01–09 v0.7 bổ sung Web, 17.8.2B r2 cập nhật phân nhóm sau bản Master. Xem [SHOP-03](SHOP-03.md). Chưa áp dụng phần đặc tả ngoài handoff lên Git. Không áp chồng các bản vá cũ vì có thể ghi lùi tiến độ.
+- Master 01–09 v0.7 bổ sung Web, 17.8.2B r3 cập nhật phân nhóm sau bản Master. Xem [SHOP-03](SHOP-03.md). Chưa áp dụng phần đặc tả ngoài handoff lên Git. Không áp chồng các bản vá cũ vì có thể ghi lùi tiến độ.
 
 - Git `develop` tại `6fd0382` là mốc đối chiếu bàn giao. Quy tắc làm việc ở [AGENTS](../AGENTS.md). [SYNC-01-09](SYNC-01-09.md) chỉ rõ các mục Git còn cũ. Những file ngoài Git dưới đây được dùng để đối chiếu, không phải tệp đính kèm trong repo.
 - `GEAR_CAlling_Master_01-09_v0.6.zip` · FR_Matrix.csv và AC_Register.csv là nguồn của bảng tra. 55 P0, 20 P1, 1 P2, 22 chưa chốt và 2 theo nhóm. Có 70 FR thiết kế Full, 29 đang rà Shop và FR-SOC-005 hoãn. Đây là ảnh chụp trạng thái thiết kế ngày 17/12. Khi thay phiên bản, so lại theo ID và duy trì một đường dẫn chính cho mỗi FR.
