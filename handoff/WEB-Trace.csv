@@ -1,0 +1,16 @@
+﻿Mã kiểm tra,Quy tắc,FR tham chiếu,Màn hình tham chiếu,Tình huống,Kết quả mong đợi,Bằng chứng cần có,Thực thi
+KT-WEB-01,WEB-01,FR-IAM-001,SCR-CAT-001,Mở trang chủ khi tắt JavaScript,"HTML có tiêu đề, H1, nội dung và liên kết thật tới Shop, Food.",HTML gốc và trạng thái HTTP,Chưa chạy
+KT-WEB-02,WEB-01,FR-CAT-003,SCR-CAT-002,Mở Shop bằng liên kết trực tiếp,Trang trả danh sách công khai hoặc trạng thái trống đúng dữ liệu. Không yêu cầu đăng nhập.,HTML danh mục,Chưa chạy
+KT-WEB-03,WEB-01,FR-FOD-002,SCR-FOD-001,Xem thực đơn công khai,"Có tên và mô tả món được công bố hoặc thông báo trống. Không lẫn giỏ, thông tin phòng.",HTML thực đơn,Chưa chạy
+KT-WEB-04,WEB-02,FR-CAT-004,SCR-CAT-003,Đọc mã nguồn chi tiết SKU LIVE,"Title, mô tả, H1, canonical và JSON-LD khớp sản phẩm hiển thị. Giá có đơn vị VND nếu công bố.",HTML và JSON-LD đã phân tích,Chưa chạy
+KT-WEB-05,WEB-02,FR-CAT-003,SCR-CAT-002,"Đổi lọc, sắp xếp, trang và tham số theo dõi",Giữ đúng bộ lọc khi quay lại. Sitemap loại các tổ hợp lọc và tham số theo dõi. Trang phân trang có nội dung riêng dùng URL chuẩn riêng nếu duyệt.,URL và sitemap XML,Chưa chạy
+KT-WEB-06,WEB-02,FR-CAT-005,SCR-CAT-003,Ẩn SKU cuối cùng của sản phẩm,"Gỡ URL khỏi sitemap và bản tĩnh đã phát hành. Truy cập slug bị ẩn trả 404, không còn Offer cũ.","HTTP, sitemap và cache sau cập nhật",Chưa chạy
+KT-WEB-07,WEB-03,FR-IAM-004,SCR-ACC-001,Mở tài khoản khi chưa đăng nhập và sau đăng xuất,"Không có dữ liệu cá nhân trong HTML, cache dùng chung hoặc sitemap. API từ chối yêu cầu không hợp lệ.",Kết quả đã che dữ liệu,Chưa chạy
+KT-WEB-08,WEB-03,FR-ROM-002,SCR-ROM-002,Mở liên kết mời khi chưa nhận lời,"Không lập chỉ mục, không tự tham gia, không đưa token vào metadata hoặc sitemap.",Kiểm tra phản hồi và số thành viên,Chưa chạy
+KT-WEB-09,WEB-03,FR-IAM-005,SCR-OPS-003,Chuyển từ Staff có quyền về Guest,"Không còn số tồn, giá vốn hoặc dữ liệu kho trong giao diện hay cache của phiên sau.",So sánh hai phiên,Chưa chạy
+KT-WEB-10,WEB-04,FR-CAT-006,SCR-CAT-003,Giá đổi sau khi trang được dựng,"Nạp lại theo SKU, sửa giá hiển thị và thông tin cấu trúc. Không tự ghi giỏ với giá cũ.",Ảnh và phản hồi API đã lọc,Chưa chạy
+KT-WEB-11,WEB-04,FR-ORD-003,SCR-ORD-002,SKU thiếu tồn hoặc giá mới chưa duyệt,"Chặn chốt, nêu dòng cần sửa. Không tạo đơn hay trừ kho.",Kết quả preview và kiểm tra tác động,Chưa chạy
+KT-WEB-12,WEB-05,FR-IAM-006,SCR-IAM-003,Điều hướng bàn phím qua hộp đăng nhập rồi hủy,"Trả focus về nút mở. Không mất SKU, không đổi giỏ và không chuyển đến đích ngoài hệ thống.",Chuỗi thao tác và kết quả a11y,Chưa chạy
+KT-WEB-13,WEB-05,FR-CAT-003,SCR-CAT-002,Đổi chiều rộng và bật giảm chuyển động,"Ở 360, 768, 1366, 1920 px vẫn thao tác được bộ lọc, bàn phím và phân trang. Không mất nhãn khi thu sidebar.",Ảnh từng cỡ và kiểm tra bàn phím,Chưa chạy
+KT-WEB-14,WEB-02,—,SCR-SYS-002,"Kiểm tra FAQ, Giới thiệu và Liên hệ","Chỉ xuất bản trang có nội dung đã duyệt, không tự đặt số điện thoại hoặc địa chỉ. Không sinh ID màn hình ngoài bản gốc.",Danh sách URL và nội dung phê duyệt,Chưa chạy
+KT-WEB-15,WEB-04,FR-CAT-004,SCR-CAT-003,Nguồn công khai lỗi lúc tạo bản dựng,"Dừng phát hành bản dựng thiếu dữ liệu. Phân biệt lỗi API với danh sách trống hợp lệ, không tạo giá hoặc tồn giả.",Nhật ký build và danh sách trang,Chưa chạy

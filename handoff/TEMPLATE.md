@@ -1,14 +1,21 @@
 # [Mã việc] · [Kết quả cần đạt]
 
-- Cập nhật ngày [ngày] · [người làm] / [người rà soát] · [trạng thái].
-- Nhánh và mốc gốc · [nhánh] từ [commit]. PR [liên kết nếu có].
-- Phạm vi · [việc cần làm]. Giữ nguyên [phần ngoài phạm vi].
-- Đọc trước · [tệp và tiêu đề hoặc mã FR]. Mở thêm [nguồn] khi [lý do].
-- Hoàn thành khi · [kết quả có thể kiểm chứng].
+[Ngày] · [Trạng thái] · [Người làm] / [Người duyệt] · Nhánh [tên] từ develop [SHA] · PR [số hoặc chưa mở]
 
-## Điểm dừng gần nhất
+**Đọc trước** · [Một tệp, mục hoặc mã FR/AC]. Chỉ mở thêm [nguồn] nếu [điều kiện].
 
-- Đã làm · [tệp thay đổi, quyết định và lý do ngắn].
-- Kiểm tra · [lệnh hoặc cách đối chiếu, kết quả thực tế, bằng chứng đã lọc]. Chưa chạy [phần còn lại].
-- Vướng mắc · [vấn đề, người cần xử lý hoặc không có].
-- Bước tiếp theo · [một hành động cụ thể và nơi bắt đầu].
+## Điểm dừng
+
+- Đã làm · [thay đổi cụ thể và tệp]. Quyết định [ngày, nguồn, điều thay thế].
+- Kiểm tra · [môi trường, lệnh, kết quả thật và bằng chứng đã lọc]. Chưa chạy [phần còn lại].
+- Còn vướng · [phụ thuộc, câu hỏi, người có thể chốt]. Ngoài phạm vi [giới hạn].
+
+## Phần sẽ làm
+
+- [ ] [Đầu việc nhỏ nhất có thể bàn giao, kèm kết quả mong đợi].
+- [ ] [Ca sai, quyền, gửi lại hoặc ngoại lệ liên quan].
+- [ ] [Cập nhật liên kết FR, AC, bằng chứng và dòng trong CHECKLIST].
+
+**Hoàn thành khi** · [Tiêu chí đo được trên đúng môi trường].
+
+**Bước tiếp theo** · [Đúng một hành động, nơi bắt đầu và kết quả cần để lại].
