@@ -6,6 +6,7 @@
 |---|---|
 | Máy chủ, quyền và chênh lệch giữa Dev với Git | [Trạng thái database](docs/DATABASE_STATUS.md) |
 | Thứ tự công việc và tiêu chí kiểm tra | [Lộ trình SQL](docs/SQL_ROADMAP.md) |
+| Thử trên bản sao và thiết kế kho | [CAT-02 F/G](docs/reviews/17.8.2G_LAB.md) · [OPS-005](docs/reviews/17.8.3_OPS005.md) |
 | Các mốc đã xác minh | [Nhật ký](docs/CHANGELOG.md) |
 | Tiếp tục công việc trong nhóm | [Bàn giao DB-17](../handoff/DB-17.md) |
 

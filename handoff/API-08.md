@@ -28,3 +28,7 @@ Product thiếu slug và description trong SDL. Sku.available chưa biểu diễ
 [Card mạng](CAT-02-11.md) đã duyệt hướng kiểm tra với máy sẵn có. Nếu dùng cấu hình đã lưu, kiểm tra chủ sở hữu. Chưa thêm thao tác mới, chưa lưu máy nhập nhanh hoặc đặt quy tắc chặn mua lẻ.
 
 **Bước tiếp theo** · So sáu thao tác đầu với SDL và chốt nguồn slug công khai với FE-11 trước khi dựng trang chi tiết.
+
+## Đầu vào 20/12 · OPS-005
+
+Rà [hai mẫu phản hồi và quy tắc phát lại](../database/docs/reviews/17.8.3_OPS005.md). Đề xuất bỏ expectedVersion riêng với nhập cộng dồn chưa được duyệt. Chưa sửa SDL hoặc chạy resolver.

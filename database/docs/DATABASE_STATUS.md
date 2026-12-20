@@ -1,6 +1,6 @@
-# Trạng thái MySQL ngày 18/12/2026
+# Trạng thái MySQL · cập nhật 20/12/2026
 
-**DB-17 · Hoàn tất kiểm kê 17.8.1.** Bước tiếp theo là [17.8.2 · từ điển CAT-02](SQL_ROADMAP.md). Các số liệu dưới đây lấy từ kết quả Workbench, mô hình EER và biên bản phục hồi. Đợt đồng bộ tài liệu này không chạy lệnh trên Dev.
+**DB-17** · [Đã có kết quả F/G trên Docker riêng](reviews/17.8.2G_LAB.md). [17.8.3](reviews/17.8.3_OPS005.md) đang ở bước thiết kế. Các số liệu dưới đây lấy từ kết quả Workbench, mô hình EER và biên bản phục hồi. Đợt đồng bộ tài liệu này không chạy lệnh trên Dev.
 
 ## Đối chiếu cấu trúc
 
@@ -31,6 +31,6 @@ Giữ quyền ứng dụng hiện có. Khi thấy 0 thủ tục trong phiên ứ
 
 - **Khôi phục 17.6.3** · SHA-256 bản sao hợp lệ, máy chủ thử có UUID khác Dev. Có 36 dòng nền, 0 tham chiếu mồ côi, Workbench 29/29, SP01 23/23 và mã 1370 theo đúng tài khoản.
 - **Mô hình 17.7.5** · 7 sơ đồ trong `GEAR_CAlling_EER_Full_v0.7.mwb`. Bản này không lưu đầy đủ các CHECK. Dùng metadata MySQL để xác minh CHECK.
-- **Chưa kiểm thử** · Các view từng trả 0 dòng. Cần kiểm tra công thức và phân quyền trên bộ dữ liệu nghiệp vụ được duyệt. Chưa xác nhận SP02–12, FN01–09 hay triển khai trigger.
+- **Đã thử trên clone** · 18 view và đối chiếu tồn đạt 19/19, mở bán thử và hoàn tác đạt 6/6. Không phải mọi view đều có dữ liệu nghiệp vụ. Cần kiểm tra công thức và phân quyền trên bộ dữ liệu nghiệp vụ được duyệt. Chưa xác nhận SP02–12, FN01–09 hay triển khai trigger.
 
 [Nhật ký](CHANGELOG.md) · [Bàn giao DB-17](../../handoff/DB-17.md)

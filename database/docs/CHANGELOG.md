@@ -2,6 +2,11 @@
 
 Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh này chỉ cập nhật tài liệu.
 
+## 20/12/2026
+
+- 17.8.2E r4 · Có 1.381 SKU nháp, chưa duyệt nhập. [F/G](reviews/17.8.2G_LAB.md) đã đạt trên Docker cách ly với 34 SKU giả lập.
+- [17.8.3](reviews/17.8.3_OPS005.md) · Dự thảo chống trùng theo yêu cầu và dòng chứng từ. Chờ kiểm thử 17.8.3A. Giữ nguyên database Dev, quyền và API.
+
 | Ngày | Mốc | Kết quả và phạm vi |
 |---|---|---|
 | 18/12/2026 | [17.8.1](reviews/17.8.1_CHECK_REVIEW.md) | Đối chiếu 66 CHECK trên 31 bảng, 5 CHECK thuộc hai bảng IAM. Cùng máy chủ, root thấy SP01 khớp mốc 17.6.3, gear_dev không thấy. Phiên quản trị ghi nhận 0 trigger. |

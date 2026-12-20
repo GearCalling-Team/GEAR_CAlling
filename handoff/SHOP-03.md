@@ -1,6 +1,6 @@
 # SHOP-03 · Shop v0.3 và từ điển CAT-02
 
-19/12/2026 · **17.8.2B r3 · đã phân loại 17.8.2D** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
+20/12/2026 · **17.8.2E r4 và kết quả Docker F/G** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
 Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc bàn giao trước `b91f096`.
 
 **Đọc trước** · [CAT](../docs/04-srs/CAT.md), FR-CAT-001–006, 031–037 và FR-PCB-031–033 theo Master v0.6 ngoài Git.
@@ -46,4 +46,8 @@ Trong 36.448 dòng xác định được nhóm, 28.527 có ít nhất một thô
 
 Theo [DB-17](DB-17.md), 4.451 dòng đủ khóa nháp. Đề xuất ưu tiên 1.381 dòng giá nguồn dương và chưa gắn cờ nghi trùng. Giữ 3.070 dòng còn lại. Việc rà thông số chưa xác nhận tiền tệ, giá bán hay quyền dùng ảnh.
 
-**Bước tiếp theo** · [Ngày 23/12](PLAN-2026-12-23.md) kiểm tra kích thước vật lý của 14 SSD ghi PCIe tại `form_factor` trước khi đề xuất chuẩn hóa.
+## Bản nháp E và thử nghiệm F/G
+
+Trong 1.381 ứng viên có 41 dòng đã rà thông số, 184 dòng cần căn cứ và 1.156 chưa tra. 36.446 mã đề xuất đã bao gồm nhóm 1.381 này. Giữ 2.522 dòng chưa gán mã. Mã cửa hàng mô phỏng và giá mẫu không xác nhận sản phẩm thật. Chỉ 34 SKU giả lập được dùng trong [lab](../database/docs/reviews/17.8.2G_LAB.md).
+
+**Bước tiếp theo** · Rà chứng cứ và 138 trường hợp cần phân biệt. Kiểm tra chéo cùng SKU ở Catalog, Builder và checkout trước SP02.

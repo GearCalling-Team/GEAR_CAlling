@@ -2,18 +2,18 @@
 
 Lập ngày 19/12 · Buổi kế tiếp **thứ Tư 23/12** · Chưa phân công.
 
-## 23/12 · Đề xuất 17.8.2E
+## 23/12 · Rà tiếp 17.8.2E
 
 Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứng thông số theo đúng mã sản phẩm và ghi rõ phần còn thiếu.
 
 | Việc | Kết quả cần có | Làm / duyệt | Trạng thái |
 | --- | --- | --- | --- |
-| [DB-17](DB-17.md) | Đối chiếu 601 PSU và 780 SSD với báo cáo 17.8.2D | — / — | Chưa bắt đầu |
-| [SHOP-03](SHOP-03.md) | Rà 14 SSD ghi PCIe ở trường kích thước, ghi câu hỏi còn mở | — / — | Chưa bắt đầu |
+| [DB-17](DB-17.md) | Đối chiếu 601 PSU và 780 SSD với báo cáo 17.8.2D | — / — | Đã phân loại, còn rà thông số |
+| [SHOP-03](SHOP-03.md) | Rà 14 SSD ghi PCIe ở trường kích thước, ghi câu hỏi còn mở | — / — | Đã có bản nháp, còn xác minh |
 
-- [ ] Mở gói riêng, kiểm tra đầu vào. Nếu thiếu gói, chỉ soạn tiêu chí và ghi phần bị chặn.
+- [x] Mở và đối chiếu gói riêng. Giữ thông số đề xuất tách khỏi bằng chứng.
 - [ ] Chia danh sách PSU và SSD. Ghi bằng chứng đúng mã sản phẩm và thống kê phần chưa rà.
-- [ ] Đối chiếu chéo, trình bảng tổng hợp, ghi kết quả và phần chưa thử. Chưa tạo thêm dữ liệu.
+- [ ] Đối chiếu chéo, trình bảng tổng hợp, ghi kết quả và phần chưa thử. Mẫu giả ở F và G không xác nhận thuộc tính thật.
 - [ ] Kết phiên ghi nhánh, PR và một bước tiếp vào đúng bàn giao. Việc mới dùng [mẫu](TEMPLATE.md).
 
 ## Mốc đã có trước buổi làm
@@ -23,6 +23,10 @@ Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứ
 - [x] PR #9 đã vào develop tại `b91f096` với bàn giao Web v0.7 và CAT-02 r2.
 - [x] 17.8.2B r3 duyệt nhóm 01–11, hoãn 12. 17.8.2C đã chuyển thử riêng, không nhập Dev.
 - [x] 17.8.2D phân loại 38.968 ID. Có 4.451 dòng đủ khóa nháp, chưa có dòng nào được duyệt bán.
+
+- [x] 17.8.2E r4 · 1.381 bản nháp. F đạt hai lần chạy và hoàn tác. [G](../database/docs/reviews/17.8.2G_LAB.md) đạt khi khôi phục đủ 42 bảng trên Docker.
+- [x] 17.8.3 · Đã viết [thiết kế kho](../database/docs/reviews/17.8.3_OPS005.md) và hai mẫu phản hồi cho API-08.
+- [ ] 17.8.3A · Chạy migration và hoàn nguyên trên bản sao riêng. Kiểm tra chặn ghi trực tiếp trùng dòng chứng từ. Chưa chạy trên Dev.
 
 ## Việc giữ lại cho các buổi sau
 

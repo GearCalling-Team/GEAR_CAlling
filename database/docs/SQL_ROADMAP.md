@@ -1,14 +1,16 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
-**Ngày 18/12/2026** · [DB-17](../../handoff/DB-17.md) đã hoàn tất kiểm kê 17.8.1. Xem [trạng thái Dev](DATABASE_STATUS.md) và [nhật ký](CHANGELOG.md). Các bước dưới đây là kế hoạch.
+**20/12/2026** · [DB-17](../../handoff/DB-17.md) đã ghi nhận [F/G](reviews/17.8.2G_LAB.md). Mốc Dev giữ nguyên. Xem [thiết kế kho](reviews/17.8.3_OPS005.md) và [nhật ký](CHANGELOG.md).
 
 ## 17.8.2 · Danh mục và PC Builder
 
 Bắt đầu bằng CPU, bo mạch chủ và RAM trong [SHOP-03](../../handoff/SHOP-03.md). Đối chiếu [FR-PCB-001 và FR-PCB-002](../../docs/04-srs/PCB.md). Với mỗi nhóm, ghi mã, nhóm cha, điều kiện vào Builder, khóa JSON, kiểu, đơn vị, nguồn, trường bắt buộc và cách xử lý khi thiếu. Rà các khóa hiện có `tdp_w`, `wattage_w`, `has_igpu` và các slug `cpu`, `gpu`, `psu` của `vw_build_summary`.
 
-Điều kiện để chốt từ điển 12 nhóm là cùng một SKU cho cùng kết luận tại Catalog, Builder và checkout. Kiểm tra socket, DDR, số thanh vật lý theo từng kit và số khe. Thiếu thông số bắt buộc trả UNKNOWN, cho lưu nháp và chặn mua cả bộ. Chỉ viết SP02 sau khi duyệt từ điển.
+Phạm vi hiện tại là nhóm 01–11, hoãn 12. Điều kiện để chốt từ điển là cùng một SKU cho cùng kết luận tại Catalog, Builder và checkout. Kiểm tra socket, DDR, số thanh vật lý theo từng kit và số khe. Thiếu thông số bắt buộc trả UNKNOWN, cho lưu nháp và chặn mua cả bộ. Chỉ viết SP02 sau khi duyệt từ điển.
 
 ## 17.8.3 · Kho và API
+
+**17.8.3A** · Thử ràng buộc chống trùng, kiểm tra quyền, phục hồi và so mốc SP01 trên bản sao. Không dùng kết quả nguyên mẫu G thay cho kết quả migration.
 
 Đối chiếu [FR-OPS-005](../../handoff/OPS-005.md) với quyền hiệu lực, chứng từ, khóa yêu cầu và phiên bản. Quyền mặc định trong [SQL mẫu](../design/02_permissions.sql) chưa đủ để suy ra quyền của từng tài khoản. So sánh kết quả nhập cùng chứng từ hai lần, hoàn từng phần và thay đổi quyền giữa hai yêu cầu.
 
