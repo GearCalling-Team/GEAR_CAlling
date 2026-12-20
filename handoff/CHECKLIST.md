@@ -14,7 +14,7 @@ Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứ
 - [x] Mở và đối chiếu gói riêng. Giữ thông số đề xuất tách khỏi bằng chứng.
 - [ ] Chia danh sách PSU và SSD. Ghi bằng chứng đúng mã sản phẩm và thống kê phần chưa rà.
 - [ ] Đối chiếu chéo, trình bảng tổng hợp, ghi kết quả và phần chưa thử. Mẫu giả ở F và G không xác nhận thuộc tính thật.
-- [ ] Kết phiên ghi nhánh, PR và một bước tiếp vào đúng bàn giao. Việc mới dùng [mẫu](TEMPLATE.md).
+- [x] [PR #11](https://github.com/GearCalling-Team/GEAR_CAlling/pull/11) · Nhánh `docs/db17-ops005-1783` cập nhật kết quả và bàn giao thiết kế. Tiếp theo là thử migration độc lập.
 
 ## Mốc đã có trước buổi làm
 

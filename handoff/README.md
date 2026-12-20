@@ -7,10 +7,10 @@ Buổi 23/12 mở [kế hoạch 17.8.2E](PLAN-2026-12-23.md) và [CHECKLIST](CHE
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | 17.8.2D đã phân loại · 23/12 dự kiến rà PSU và SSD |
+| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | E r4 đã phân loại · F/G đạt trên bản sao · 17.8.3 đang thiết kế |
 | [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
 | [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · chưa có SKU nguồn |
-| [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Phương án B đã chọn · hợp đồng còn mở |
+| [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Phương án B · [dự thảo 17.8.3](../database/docs/reviews/17.8.3_OPS005.md) |
 | [API-08](API-08.md) | Hợp đồng API Web | Dự thảo 18/12 · chưa chạy resolver |
 | [IAM-001](IAM-001.md) | Guest, đăng nhập và phân quyền | Có thiết kế và bảng IAM · chờ hợp đồng |
 | [FE-11](FE-11.md) | Tích hợp giao diện Web v0.12 | Bản xem trước ngoại tuyến · chưa nối API |
