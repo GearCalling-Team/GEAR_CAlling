@@ -14,7 +14,7 @@ Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứ
 - [x] Mở và đối chiếu gói riêng. Giữ thông số đề xuất tách khỏi bằng chứng.
 - [ ] Chia danh sách PSU và SSD. Ghi bằng chứng đúng mã sản phẩm và thống kê phần chưa rà.
 - [ ] Đối chiếu chéo, trình bảng tổng hợp, ghi kết quả và phần chưa thử. Mẫu giả ở F và G không xác nhận thuộc tính thật.
-- [x] [PR #11](https://github.com/GearCalling-Team/GEAR_CAlling/pull/11) · Nhánh `docs/db17-ops005-1783` cập nhật kết quả và bàn giao thiết kế. Tiếp theo là thử migration độc lập.
+- [x] [PR #11](https://github.com/GearCalling-Team/GEAR_CAlling/pull/11) · Nhánh `docs/db17-ops005-1783` cập nhật kết quả và bàn giao thiết kế. Kịch bản migration được giữ riêng.
 
 ## Mốc đã có trước buổi làm
 
@@ -26,7 +26,8 @@ Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứ
 
 - [x] 17.8.2E r4 · 1.381 bản nháp. F đạt hai lần chạy và hoàn tác. [G](../database/docs/reviews/17.8.2G_LAB.md) đạt khi khôi phục đủ 42 bảng trên Docker.
 - [x] 17.8.3 · Đã viết [thiết kế kho](../database/docs/reviews/17.8.3_OPS005.md) và hai mẫu phản hồi cho API-08.
-- [ ] 17.8.3A · Chạy migration và hoàn nguyên trên bản sao riêng. Kiểm tra chặn ghi trực tiếp trùng dòng chứng từ. Chưa chạy trên Dev.
+- [x] [17.8.3A](../database/docs/reviews/17.8.3A_LAB.md) · Thử UP, DOWN khi trống và UP lại. Đã chặn phiếu trùng trực tiếp trên bản sao. G07 và G09 còn giới hạn phạm vi.
+- [ ] Đề xuất 17.8.3B · Phục hồi đủ bảng, view, routine, quyền trên máy chủ thử thứ hai và kiểm tra đường ghi hợp lệ của dịch vụ. Chưa triển khai Dev.
 
 ## Việc giữ lại cho các buổi sau
 

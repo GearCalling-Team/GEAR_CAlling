@@ -5,7 +5,8 @@ Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh nà
 ## 20/12/2026
 
 - 17.8.2E r4 · Có 1.381 SKU nháp, chưa duyệt nhập. [F/G](reviews/17.8.2G_LAB.md) đã đạt trên Docker cách ly với 34 SKU giả lập.
-- [17.8.3](reviews/17.8.3_OPS005.md) · Dự thảo chống trùng theo yêu cầu và dòng chứng từ. Chờ kiểm thử 17.8.3A. Giữ nguyên database Dev, quyền và API.
+- [17.8.3](reviews/17.8.3_OPS005.md) · Dự thảo chống trùng theo yêu cầu và dòng chứng từ. Giữ nguyên database Dev, quyền và API.
+- [17.8.3A](reviews/17.8.3A_LAB.md) · Migration thử đạt trên MySQL 8.0.46. Sổ kho có 36 phiếu, 248 đơn vị. Khôi phục riêng 42 bảng. Chưa thử phục hồi toàn bộ đối tượng trên máy chủ thứ hai.
 
 | Ngày | Mốc | Kết quả và phạm vi |
 |---|---|---|

@@ -10,7 +10,7 @@ Phạm vi hiện tại là nhóm 01–11, hoãn 12. Điều kiện để chốt 
 
 ## 17.8.3 · Kho và API
 
-**17.8.3A** · Thử ràng buộc chống trùng, kiểm tra quyền, phục hồi và so mốc SP01 trên bản sao. Không dùng kết quả nguyên mẫu G thay cho kết quả migration.
+[17.8.3A](reviews/17.8.3A_LAB.md) · Đã chạy thử trên Docker. Đề xuất 17.8.3B phục hồi đủ đối tượng trên máy chủ thứ hai, rà đường ghi qua dịch vụ và mốc kiểm tra mới. Chưa áp dụng Dev.
 
 Đối chiếu [FR-OPS-005](../../handoff/OPS-005.md) với quyền hiệu lực, chứng từ, khóa yêu cầu và phiên bản. Quyền mặc định trong [SQL mẫu](../design/02_permissions.sql) chưa đủ để suy ra quyền của từng tài khoản. So sánh kết quả nhập cùng chứng từ hai lần, hoàn từng phần và thay đổi quyền giữa hai yêu cầu.
 

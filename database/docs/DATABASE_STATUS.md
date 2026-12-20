@@ -1,6 +1,6 @@
 # Trạng thái MySQL · cập nhật 20/12/2026
 
-**DB-17** · [Đã có kết quả F/G trên Docker riêng](reviews/17.8.2G_LAB.md). [17.8.3](reviews/17.8.3_OPS005.md) đang ở bước thiết kế. Các số liệu dưới đây lấy từ kết quả Workbench, mô hình EER và biên bản phục hồi. Đợt đồng bộ tài liệu này không chạy lệnh trên Dev.
+**DB-17** · [Đã có kết quả F/G trên Docker riêng](reviews/17.8.2G_LAB.md). [17.8.3A](reviews/17.8.3A_LAB.md) đã thử migration trên bản sao. Mốc 252 cột và 67 CHECK chỉ áp dụng cho lab. Các số liệu dưới đây lấy từ kết quả Workbench, mô hình EER và biên bản phục hồi. Đợt đồng bộ tài liệu này không chạy lệnh trên Dev.
 
 ## Đối chiếu cấu trúc
 

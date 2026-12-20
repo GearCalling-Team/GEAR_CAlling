@@ -7,7 +7,7 @@ Buổi 23/12 mở [kế hoạch 17.8.2E](PLAN-2026-12-23.md) và [CHECKLIST](CHE
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | E r4 đã phân loại · F/G đạt trên bản sao · 17.8.3 đang thiết kế |
+| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | E r4 đã phân loại · F/G và 17.8.3A đạt trên bản sao · chờ kiểm chứng phục hồi đầy đủ |
 | [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
 | [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · chưa có SKU nguồn |
 | [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Phương án B · [dự thảo 17.8.3](../database/docs/reviews/17.8.3_OPS005.md) |
