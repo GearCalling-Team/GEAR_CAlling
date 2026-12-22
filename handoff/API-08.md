@@ -1,7 +1,7 @@
 # API-08 · Hợp đồng API Web
 
-19/12/2026 · **Dự thảo 18/12 · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
-Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc đối chiếu `6fd0382`.
+22/12/2026 · **Dự thảo 18/12 · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
+Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git trước PR #11 là `f878766`.
 
 **Đọc trước** · [SDL Git](../docs/08-API/schema.graphql) và [danh sách thao tác](../docs/08-API/operations.csv). Đọc mục tương ứng trong bản rà API 18/12.
 
@@ -27,8 +27,11 @@ Product thiếu slug và description trong SDL. Sku.available chưa biểu diễ
 
 [Card mạng](CAT-02-11.md) đã duyệt hướng kiểm tra với máy sẵn có. Nếu dùng cấu hình đã lưu, kiểm tra chủ sở hữu. Chưa thêm thao tác mới, chưa lưu máy nhập nhanh hoặc đặt quy tắc chặn mua lẻ.
 
-**Bước tiếp theo** · So sáu thao tác đầu với SDL và chốt nguồn slug công khai với FE-11 trước khi dựng trang chi tiết.
+## Hợp đồng SQL cần đối chiếu · 22/12
 
-## Đầu vào 20/12 · OPS-005
+- [Nhập kho](OPS-005.md) · LAB bỏ phiên bản đầu vào riêng khi nhập cộng dồn. Hai mẫu phản hồi trong [dự thảo](../database/docs/reviews/17.8.3_OPS005.md) còn chờ duyệt. Không trả tồn hoặc giá vốn chỉ vì được phép nhập.
+- [Danh mục O](../database/docs/reviews/17.9.4O_LAB.md) · `catalog_draft` cần danh mục đã tồn tại, JSON dạng đối tượng và SKU duy nhất. Trùng SKU hay xung đột slug cần đối chiếu trước khi thử lại. Thủ tục chưa có khóa yêu cầu riêng.
+- `catalog_status` kiểm tra phiên bản và giá VND nguyên dương. Đọc lại sau `STALE_SKU`. Ẩn không xóa giá cũ. Khi mở lại phải duyệt giá. SQL ở O chưa hỗ trợ sửa nội dung sản phẩm hiện hữu.
+- Rà phiên, quyền, lỗi và rollback trong backend trước khi đổi tài khoản. Chưa sửa SDL hoặc chạy resolver. Sáu thao tác Web và nguồn slug vẫn chờ đối chiếu với FE-11.
 
-Rà [hai mẫu phản hồi và quy tắc phát lại](../database/docs/reviews/17.8.3_OPS005.md). Đề xuất bỏ expectedVersion riêng với nhập cộng dồn chưa được duyệt. Chưa sửa SDL hoặc chạy resolver.
+**Bước tiếp theo** · Ghi hiện trạng và ca kiểm tra cho ba thao tác ghi danh mục trong [kế hoạch 23/12](PLAN-2026-12-23.md).

@@ -51,3 +51,10 @@ Khi duyệt, ghi lựa chọn, lý do, người quyết định, ngày, phiên b
 ## Đối chiếu tài liệu 01–09 · 15/12/2026
 
 Theo [BRS và HLR v0.3](docs/01-BRS/versions.md), dùng âm thanh tắt mặc định cho Food, tách popup 15 giây khỏi hạn mời trực tiếp 5 phút và giữ gói máy mô phỏng theo buổi. Các bản nháp 07–09 dùng để rà soát. Gói MySQL BE v0.3 là phương án riêng, chưa thay DDL trong Git.
+
+## Đối chiếu 22/12/2026 · Giá và môi trường
+
+- **Giá nguồn** · PC_Picker lưu USD, gồm cả phần lẻ. Giữ nguyên bản gốc. Không chép số USD vào trường VND hoặc tự đặt tỷ giá.
+- **Giá thử** · [17.9.4O](database/docs/reviews/17.9.4O_LAB.md) dùng giá VND nguyên dương do Admin duyệt. Đây là quy ước của LAB, chưa phê duyệt nhập danh mục thật.
+- **Giao diện để sau SQL** · Yêu cầu hiển thị giá bán và giao dịch theo VI/VND, EN/USD. Chuyển ngôn ngữ không tự đổi số tiền ghi trên đơn. Nguồn tỷ giá, thời điểm, làm tròn và hỗ trợ thanh toán nhiều loại tiền còn mở.
+- **Dev HOLD** · Chưa triển khai bản 43 bảng hoặc R55. Phải đối chiếu thao tác ghi của backend và kế hoạch phục hồi trước khi đề xuất thay đổi Dev. Kết quả LAB không thay thế kiểm thử ứng dụng.

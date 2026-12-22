@@ -1,36 +1,27 @@
-# Kế hoạch tuần 52 · 21–27/12/2026
+# Tuần 52 · 21–27/12/2026
 
-Lập ngày 19/12 · Buổi kế tiếp **thứ Tư 23/12** · Chưa phân công.
+Cập nhật 22/12 từ mốc Git `f878766` và kết quả LAB 21/12. Chưa phân công. [Kế hoạch thứ Tư 23/12](PLAN-2026-12-23.md).
 
-## 23/12 · Rà tiếp 17.8.2E
+## Đã có bằng chứng
 
-Mở [kế hoạch chi tiết](PLAN-2026-12-23.md). Mục tiêu là kiểm chứng thông số theo đúng mã sản phẩm và ghi rõ phần còn thiếu.
+- [x] [CAT-02](SHOP-03.md) · E r4 có 1.381 nháp. F/G dùng mẫu giả trên bản sao. Giữ nguyên 38.968 ID nguồn.
+- [x] [OPS-005](OPS-005.md) · 17.8.3A–D đã thử ràng buộc, phát hiện và chặn hoàn vượt trong LAB, phục hồi hạn mức.
+- [x] [DB-17](DB-17.md) · 17.9.1–3 thử bảo vệ lịch sử. 17.9.4A–L đối chiếu Dev, thử kho, đơn, phòng, phân quyền, phục hồi và Compose cách ly.
+- [x] [M–O](../database/docs/reviews/17.9.4O_LAB.md) · Giỏ 23/23, nhập đầu 33/33, danh mục và đối soát O 45/45, ma trận 128/128. Chỉ LAB.
 
-| Việc | Kết quả cần có | Làm / duyệt | Trạng thái |
+## 23/12 · Đề xuất chia việc
+
+| Việc | Đầu ra | Làm / duyệt | Trạng thái |
 | --- | --- | --- | --- |
-| [DB-17](DB-17.md) | Đối chiếu 601 PSU và 780 SSD với báo cáo 17.8.2D | — / — | Đã phân loại, còn rà thông số |
-| [SHOP-03](SHOP-03.md) | Rà 14 SSD ghi PCIe ở trường kích thước, ghi câu hỏi còn mở | — / — | Đã có bản nháp, còn xác minh |
+| [DB-17](DB-17.md) và [API-08](API-08.md) | Bảng các thao tác ghi còn thiếu, quyền và cách thử | — / — | Ưu tiên SQL · 91 dòng chờ backend |
+| [SHOP-03](SHOP-03.md) | Bằng chứng theo đúng mã cho 13 SSD còn thiếu | — / — | Tiếp tục E r4 |
+| [QA-10](QA-10.md) | Ca thu hồi quyền, giá cũ, trùng và rollback theo từng lớp | — / — | Chưa chạy ứng dụng |
 
-- [x] Mở và đối chiếu gói riêng. Giữ thông số đề xuất tách khỏi bằng chứng.
-- [ ] Chia danh sách PSU và SSD. Ghi bằng chứng đúng mã sản phẩm và thống kê phần chưa rà.
-- [ ] Đối chiếu chéo, trình bảng tổng hợp, ghi kết quả và phần chưa thử. Mẫu giả ở F và G không xác nhận thuộc tính thật.
-- [x] [PR #11](https://github.com/GearCalling-Team/GEAR_CAlling/pull/11) · Nhánh `docs/db17-ops005-1783` cập nhật kết quả và bàn giao thiết kế. Kịch bản migration được giữ riêng.
+- [ ] Kiểm tra mốc Git và bằng chứng mới hơn O trước khi nhận việc. Giữ nguyên tệp chưa theo dõi.
+- [ ] Ghi kết quả thật, ca chưa thử, nhánh, người duyệt, PR và một bước tiếp theo vào bàn giao tương ứng. Dùng [mẫu](TEMPLATE.md) khi cần.
 
-## Mốc đã có trước buổi làm
+## Còn mở
 
-- [x] PR #4–7 cập nhật PCB, ROM, GAM và đồng bộ 01–09. [SYNC-01-09](SYNC-01-09.md) còn theo dõi khác biệt phiên bản.
-- [x] PR #8 cập nhật MySQL đến 17.8.1, gồm phục hồi SP01, EER Full v0.7 và 66 CHECK. Lần đọc 17.8.2 trên GEAR trả NO_CATEGORIES.
-- [x] PR #9 đã vào develop tại `b91f096` với bàn giao Web v0.7 và CAT-02 r2.
-- [x] 17.8.2B r3 duyệt nhóm 01–11, hoãn 12. 17.8.2C đã chuyển thử riêng, không nhập Dev.
-- [x] 17.8.2D phân loại 38.968 ID. Có 4.451 dòng đủ khóa nháp, chưa có dòng nào được duyệt bán.
-
-- [x] 17.8.2E r4 · 1.381 bản nháp. F đạt hai lần chạy và hoàn tác. [G](../database/docs/reviews/17.8.2G_LAB.md) đạt khi khôi phục đủ 42 bảng trên Docker.
-- [x] 17.8.3 · Đã viết [thiết kế kho](../database/docs/reviews/17.8.3_OPS005.md) và hai mẫu phản hồi cho API-08.
-- [x] [17.8.3A](../database/docs/reviews/17.8.3A_LAB.md) · Thử UP, DOWN khi trống và UP lại. Đã chặn phiếu trùng trực tiếp trên bản sao. G07 và G09 còn giới hạn phạm vi.
-- [ ] Đề xuất 17.8.3B · Phục hồi đủ bảng, view, routine, quyền trên máy chủ thử thứ hai và kiểm tra đường ghi hợp lệ của dịch vụ. Chưa triển khai Dev.
-
-## Việc giữ lại cho các buổi sau
-
-- [ ] [FE-11](FE-11.md) và [API-08](API-08.md) đối chiếu `/products/:slug` với `product(id)`, giá và khả dụng. [15 kiểm tra Web](WEB-Trace.csv) chưa chạy.
-- [ ] Duyệt từ điển trước SP02. [OPS-005](OPS-005.md) rà quyền nhập kho và chống trùng tại 17.8.3. Rà đề xuất trigger tại 17.9.
-- [ ] [QA-10](QA-10.md) trình khảo sát trước khi tạo dữ liệu mẫu. Chưa duyệt nhập hay phát hành SKU.
+- [ ] Dev HOLD. Rà chuyển quyền và phục hồi trước khi đề nghị triển khai. Chưa cấp lại quyền ghi trực tiếp.
+- [ ] Duyệt từ điển trước SP02. Trình khảo sát trước đợt dữ liệu mẫu mới. Chưa nhập PC_Picker.
+- [ ] [FE-11](FE-11.md) và API đối chiếu slug, khả dụng và hiển thị tiền sau phần SQL. [15 kiểm tra Web](WEB-Trace.csv) chưa chạy.

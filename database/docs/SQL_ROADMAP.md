@@ -1,6 +1,6 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
-**20/12/2026** · [DB-17](../../handoff/DB-17.md) đã ghi nhận [F/G](reviews/17.8.2G_LAB.md). Mốc Dev giữ nguyên. Xem [thiết kế kho](reviews/17.8.3_OPS005.md) và [nhật ký](CHANGELOG.md).
+**22/12/2026** · [17.9.4O LAB PASS](reviews/17.9.4O_LAB.md) · Dev HOLD. Bước đề xuất kế tiếp là [rà đường ghi của backend](../../handoff/PLAN-2026-12-23.md). [Nhật ký](CHANGELOG.md).
 
 ## 17.8.2 · Danh mục và PC Builder
 
@@ -10,7 +10,7 @@ Phạm vi hiện tại là nhóm 01–11, hoãn 12. Điều kiện để chốt 
 
 ## 17.8.3 · Kho và API
 
-[17.8.3A](reviews/17.8.3A_LAB.md) · Đã chạy thử trên Docker. Đề xuất 17.8.3B phục hồi đủ đối tượng trên máy chủ thứ hai, rà đường ghi qua dịch vụ và mốc kiểm tra mới. Chưa áp dụng Dev.
+Sau [17.8.3A](reviews/17.8.3A_LAB.md), B–D đã thử phục hồi và giới hạn hoàn. 17.9.4N đã thử nhập lần đầu đối với GEAR và FOOD. Bảng sau giữ các khoảng trống của **Dev 42 bảng** để đối chiếu với bản thử khi rà hợp đồng API.
 
 Đối chiếu [FR-OPS-005](../../handoff/OPS-005.md) với quyền hiệu lực, chứng từ, khóa yêu cầu và phiên bản. Quyền mặc định trong [SQL mẫu](../design/02_permissions.sql) chưa đủ để suy ra quyền của từng tài khoản. So sánh kết quả nhập cùng chứng từ hai lần, hoàn từng phần và thay đổi quyền giữa hai yêu cầu.
 
@@ -21,9 +21,9 @@ Phạm vi hiện tại là nhóm 01–11, hoãn 12. Điều kiện để chốt 
 | Phân quyền kho | Staff cần quyền cụ thể còn hiệu lực. Giá bán không thay thế giá vốn. | Đối chiếu inventory.receive, adjust, return, history, read và cost.read theo hợp đồng API. Chỉ Admin quản lý cấp quyền. |
 | Chốt đơn | Có inventory.version và checkout_attempts. | Kiểm thử tranh chấp SKU cuối, rollback toàn bộ khi một dòng lỗi và gửi lại không tạo giao dịch kép. |
 
-## 17.9 · Rà tám đề xuất trigger
+## 17.9 · Tám đề xuất ban đầu và bảy trigger thử nghiệm
 
-Dev ghi nhận 0 trigger ngày 18/12. Ưu tiên xác định quy tắc nào cần bảo vệ ở mức cơ sở dữ liệu, người có quyền ghi và cách kiểm tra. Số trigger sẽ triển khai còn chờ duyệt.
+Dev giữ 0 trigger. Bản LAB 43 bảng kiểm tra 7/7 trường hợp bị chặn tại 17.9.3. Bảng dưới là đề xuất ban đầu, chưa ánh xạ một đối một sang bảy trigger thực tế. Chưa duyệt triển khai trên Dev.
 
 | Đề xuất | Khuyến nghị khi rà thiết kế | Ca kiểm tra cần có |
 |---|---|---|
@@ -32,6 +32,8 @@ Dev ghi nhận 0 trigger ngày 18/12. Ưu tiên xác định quy tắc nào cầ
 | TRG05–08 · stock_moves và audit_events | Bản kiểm tra 17.6.3 tái lập SELECT và INSERT cho gear_dev trên hai bảng này. Cần xác định tài khoản nào khác được sửa hoặc xóa trước khi thêm Trigger. | Kiểm tra từ chối cập nhật hoặc xóa bằng tài khoản ứng dụng. Tách lỗi quyền khỏi lỗi Trigger. |
 
 ## Thứ tự dự kiến cho thủ tục và hàm
+
+Danh sách SP/FN là kế hoạch theo mã thiết kế. 16 thủ tục dịch vụ ở O gồm cả thủ tục hỗ trợ. Cần đối chiếu chức năng và ca thử trước khi đánh dấu từng mã hoàn thành.
 
 | Ưu tiên | Đối tượng | Bài kiểm tra đầu tiên |
 |---|---|---|
