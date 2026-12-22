@@ -2,6 +2,17 @@
 
 Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh này chỉ cập nhật tài liệu.
 
+## 22/12/2026 · Đồng bộ bằng chứng đến tối 21/12
+
+- [17.8.3B–17.9.4O](reviews/17.9.4O_LAB.md) · Thử giới hạn hoàn, bảo vệ lịch sử, IAM, phục hồi, quyền dịch vụ, giỏ, phiếu đầu và duyệt giá. O đạt 128/128 kiểm tra quyền và 45/45 đối soát.
+- K/L xác nhận Dev giữ 42 bảng. Giữ HOLD. [Kế hoạch 23/12](../../handoff/PLAN-2026-12-23.md) ghi việc còn lại trước khi đề xuất đổi quyền.
+
+## 20/12/2026
+
+- 17.8.2E r4 · Có 1.381 SKU nháp, chưa duyệt nhập. [F/G](reviews/17.8.2G_LAB.md) đã đạt trên Docker cách ly với 34 SKU giả lập.
+- [17.8.3](reviews/17.8.3_OPS005.md) · Dự thảo chống trùng theo yêu cầu và dòng chứng từ. Giữ nguyên database Dev, quyền và API.
+- [17.8.3A](reviews/17.8.3A_LAB.md) · Migration thử đạt trên MySQL 8.0.46. Sổ kho có 36 phiếu, 248 đơn vị. Khôi phục riêng 42 bảng. Ở bước A mới thử phục hồi bảng. Xem kết quả phục hồi toàn bộ ở H và L phía trên.
+
 | Ngày | Mốc | Kết quả và phạm vi |
 |---|---|---|
 | 18/12/2026 | [17.8.1](reviews/17.8.1_CHECK_REVIEW.md) | Đối chiếu 66 CHECK trên 31 bảng, 5 CHECK thuộc hai bảng IAM. Cùng máy chủ, root thấy SP01 khớp mốc 17.6.3, gear_dev không thấy. Phiên quản trị ghi nhận 0 trigger. |
