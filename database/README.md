@@ -1,6 +1,6 @@
 # MySQL · GEAR_CAlling
 
-**22/12/2026 · Dev HOLD** · MySQL 8.0.46. Dev tại K/L giữ 42 bảng, 18 view, SP01, 66 CHECK và 0 trigger. [17.9.4O đạt trên LAB](docs/reviews/17.9.4O_LAB.md) với 43 bảng, 7 trigger và 16 thủ tục dịch vụ. Chưa chuyển phiên bản hoặc đổi quyền Dev.
+**27/12/2026 · Dev HOLD · PAUSE** · [17.11E R1 đạt trên LAB](docs/reviews/17.11E_LAB.md). Dev tại K/L giữ 42 bảng, 18 view, SP01, 66 CHECK và 0 trigger. Chưa chuyển phiên bản hoặc đổi quyền Dev.
 
 | Cần tra cứu | Tài liệu |
 |---|---|

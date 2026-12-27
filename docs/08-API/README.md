@@ -1,5 +1,7 @@
 # 08 · GraphQL và sự kiện phòng
 
+**Rà soát 27/12/2026** · [Bảng 60 thao tác và đối chiếu SQL](../../handoff/API-SQL.csv) · [Sáu ví dụ, khoảng trống và quyết định cần duyệt](../../handoff/API-INTEGRATION.md). Host trực tiếp bổ nhiệm và thu hồi Co-host theo [quyết định mới](../../handoff/ROM-008.md). Phần mở rộng cũ chưa đồng bộ. SDL giữ nguyên.
+
 Dự thảo từ GraphQL Handoff v0.1. [Schema chính](schema.graphql) có [60 thao tác](operations.csv). [Phần mở rộng](review-extension.graphql) chỉ để rà soát, không tính vào 60 thao tác. Tất cả đều chưa triển khai. Đổi các trường trò chơi là thay đổi không tương thích với máy khách lật thẻ cũ.
 
 ## Reaction Time

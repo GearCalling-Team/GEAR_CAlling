@@ -1,7 +1,7 @@
 # API-08 · Hợp đồng API Web
 
-22/12/2026 · **Dự thảo 18/12 · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
-Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git trước PR #11 là `f878766`.
+27/12/2026 · **Đã lập bảng đối chiếu · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
+Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `5ebcf47`.
 
 **Đọc trước** · [SDL Git](../docs/08-API/schema.graphql) và [danh sách thao tác](../docs/08-API/operations.csv). Đọc mục tương ứng trong bản rà API 18/12.
 
@@ -13,7 +13,7 @@ Kiến trúc đề xuất dùng Node.js/Express chia module, mysql2, React/Vite,
 
 ## Phần sẽ làm theo thứ tự
 
-1. [ ] Ghi hợp đồng `me → products → product → ensureMyCart → setCartLine → myCart`. Guest xem được, ghi giỏ lấy chủ từ phiên. Định nghĩa ID, Version và VND nguyên dưới dạng chuỗi, giờ UTC, trường có thể null, lỗi GraphQL và lỗi nghiệp vụ.
+1. [ ] Duyệt dự thảo hợp đồng `me → products → product → ensureMyCart → setCartLine → myCart`. Guest xem được, ghi giỏ lấy chủ từ phiên. Định nghĩa ID, Version và VND nguyên dưới dạng chuỗi, giờ UTC, trường có thể null, lỗi GraphQL và lỗi nghiệp vụ.
 2. [ ] Viết yêu cầu và phản hồi cho Guest, Member, phiên hết hạn, giỏ người khác, SKU ẩn, tồn thiếu, phiên bản cũ. Đối chiếu với [IAM](IAM-001.md) và [FE](FE-11.md).
 3. [ ] Thêm luồng [thanh toán mô phỏng](ORD-001.md) và tra trạng thái khi mất phản hồi. Tách khóa checkout khỏi yêu cầu kho. Chốt [quyền kho](OPS-005.md) và duyệt giá phòng trước khi sửa SDL tương ứng.
 4. [ ] Nối Builder và Food vào giỏ, sau đó Room, Budget, lời mời và Gaming P1. Mỗi sự kiện ghi đối tượng được nhận, eventId, phiên bản, query tải lại và hành vi khi mất quyền.
@@ -34,4 +34,8 @@ Product thiếu slug và description trong SDL. Sku.available chưa biểu diễ
 - `catalog_status` kiểm tra phiên bản và giá VND nguyên dương. Đọc lại sau `STALE_SKU`. Ẩn không xóa giá cũ. Khi mở lại phải duyệt giá. SQL ở O chưa hỗ trợ sửa nội dung sản phẩm hiện hữu.
 - Rà phiên, quyền, lỗi và rollback trong backend trước khi đổi tài khoản. Chưa sửa SDL hoặc chạy resolver. Sáu thao tác Web và nguồn slug vẫn chờ đối chiếu với FE-11.
 
-**Bước tiếp theo** · Ghi hiện trạng và ca kiểm tra cho ba thao tác ghi danh mục trong [kế hoạch 23/12](PLAN-2026-12-23.md).
+## Rà soát 27/12 · Chưa triển khai Web
+
+[60 thao tác](API-SQL.csv) · [6 ví dụ và D1–D7](API-INTEGRATION.md). Chỉ dùng để rà thiết kế. Chờ dữ liệu được duyệt và trên 90% ca migration đạt trước khi đề nghị bàn giao chính thức.
+
+**Bước tiếp theo** · Ghi lựa chọn D2–D4 cùng DB và FE, đặc biệt giá đã xem cho 038 và đường đọc thuần cho 036.

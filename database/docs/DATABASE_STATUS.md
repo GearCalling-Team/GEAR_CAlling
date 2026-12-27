@@ -1,4 +1,6 @@
-# Trạng thái MySQL · cập nhật 22/12/2026
+# Trạng thái MySQL · cập nhật 27/12/2026
+
+**[17.11E R1 · LAB PASS](reviews/17.11E_LAB.md)** · Đã dừng sau E. Mốc 43 bảng chỉ thuộc LAB. Xem [đối chiếu API và FE](../../handoff/API-INTEGRATION.md). Các số liệu đến O bên dưới được giữ làm lịch sử.
 
 **Dev HOLD** · Đối chiếu chỉ đọc tại 17.9.4A/K và bản sao mới L giữ mốc 42 bảng. [Bảng so sánh Dev, J và O](reviews/17.9.4O_LAB.md) ghi kết quả phục hồi và kiểm thử dịch vụ đến 21/12. Mốc 252 cột và 67 CHECK ở [17.8.3A](reviews/17.8.3A_LAB.md) thuộc bản thử cũ. Lần cập nhật tài liệu này không chạy lệnh trên Dev.
 

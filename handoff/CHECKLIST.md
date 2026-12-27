@@ -1,27 +1,27 @@
-# Tuần 52 · 21–27/12/2026
+# Tuần 52 · Chốt 27/12/2026
 
-Cập nhật 22/12 từ mốc Git `f878766` và kết quả LAB 21/12. Chưa phân công. [Kế hoạch thứ Tư 23/12](PLAN-2026-12-23.md).
+Mốc Git trước cập nhật `5ebcf47` trên develop. [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử. **PAUSE sau E · Dev HOLD**. Chỉ rà tài liệu, chưa phân công triển khai. Chưa cấp quyền hay mở migration.
 
-## Đã có bằng chứng
+## Đã đối chiếu
 
-- [x] [CAT-02](SHOP-03.md) · E r4 có 1.381 nháp. F/G dùng mẫu giả trên bản sao. Giữ nguyên 38.968 ID nguồn.
-- [x] [OPS-005](OPS-005.md) · 17.8.3A–D đã thử ràng buộc, phát hiện và chặn hoàn vượt trong LAB, phục hồi hạn mức.
-- [x] [DB-17](DB-17.md) · 17.9.1–3 thử bảo vệ lịch sử. 17.9.4A–L đối chiếu Dev, thử kho, đơn, phòng, phân quyền, phục hồi và Compose cách ly.
-- [x] [M–O](../database/docs/reviews/17.9.4O_LAB.md) · Giỏ 23/23, nhập đầu 33/33, danh mục và đối soát O 45/45, ma trận 128/128. Chỉ LAB.
+- [x] [DB-17](DB-17.md) · Giữ mốc K/L Dev 42 bảng và [lịch sử đến O](../database/docs/reviews/17.9.4O_LAB.md). P–Z và 17.10 đã có kết quả trên LAB.
+- [x] [17.11B–E R1](../database/docs/reviews/17.11E_LAB.md) · 38 SKU mới, 32 lần nhập và gửi lại, kiểm tra sau hủy 38/38, SP01_43 đạt 41/41 và FK 73/73.
+- [x] [API-08](API-08.md) · Đã lập bảng 60 thao tác, 6 ví dụ và 7 điểm cần duyệt. Chưa chạy resolver.
+- [x] [FE-11](FE-11.md) và [QA-10](QA-10.md) · Đã ghi màn hình và kỳ vọng. Chưa chạy mock, Web hay E2E.
 
-## 23/12 · Đề xuất chia việc
+## Phiên đối chiếu tiếp theo · Chưa ấn định ngày
 
-| Việc | Đầu ra | Làm / duyệt | Trạng thái |
+| Việc | Đầu ra cần kiểm tra | Làm / duyệt | Trạng thái |
 | --- | --- | --- | --- |
-| [DB-17](DB-17.md) và [API-08](API-08.md) | Bảng các thao tác ghi còn thiếu, quyền và cách thử | — / — | Ưu tiên SQL · 91 dòng chờ backend |
-| [SHOP-03](SHOP-03.md) | Bằng chứng theo đúng mã cho 13 SSD còn thiếu | — / — | Tiếp tục E r4 |
-| [QA-10](QA-10.md) | Ca thu hồi quyền, giá cũ, trùng và rollback theo từng lớp | — / — | Chưa chạy ứng dụng |
+| [API-08](API-INTEGRATION.md) | D2–D4 về giá, tồn, quyền và version giỏ. D5 về phiên | — / — | Chờ rà |
+| [FE-11](FE-TASKS.md) | D1, D7 và trạng thái FE-A–E. Ghi rõ dữ liệu thiếu | — / — | Chờ rà |
+| [ORD-001](ORD-001.md) | D6 về phí, báo giá, gửi lại và kết quả theo chủ | — / — | Chờ rà |
+| [SHOP-03](SHOP-03.md) | Phân biệt E r4, 13 SSD cần căn cứ và mẫu 17.11. Trình khảo sát trước dữ liệu mới | — / — | Chưa duyệt nhập |
+| [QA-10](FE-ACCEPTANCE.md) | So W01–W14 với FR và quyền. Giữ riêng 15 ca Web trước đây | — / — | NOT_RUN |
+| [DB-17](DB-17.md) | Đủ dữ liệu, bộ ca có mẫu số và kế hoạch phục hồi. 91 dòng quyền ghi cũ chờ kiểm thử backend | — / — | HOLD |
 
-- [ ] Kiểm tra mốc Git và bằng chứng mới hơn O trước khi nhận việc. Giữ nguyên tệp chưa theo dõi.
-- [ ] Ghi kết quả thật, ca chưa thử, nhánh, người duyệt, PR và một bước tiếp theo vào bàn giao tương ứng. Dùng [mẫu](TEMPLATE.md) khi cần.
+## Khi được mở lại
 
-## Còn mở
-
-- [ ] Dev HOLD. Rà chuyển quyền và phục hồi trước khi đề nghị triển khai. Chưa cấp lại quyền ghi trực tiếp.
-- [ ] Duyệt từ điển trước SP02. Trình khảo sát trước đợt dữ liệu mẫu mới. Chưa nhập PC_Picker.
-- [ ] [FE-11](FE-11.md) và API đối chiếu slug, khả dụng và hiển thị tiền sau phần SQL. [15 kiểm tra Web](WEB-Trace.csv) chưa chạy.
+- [ ] Ghi người làm, người duyệt, ngày, nhánh từ develop và SHA. Giữ nguyên tệp cục bộ chưa theo dõi.
+- [ ] Chốt phạm vi và phiên bản trước khi tính tỷ lệ. Chỉ đề nghị bàn giao khi dữ liệu đủ và số ca migration đạt trên 90%. Không tự triển khai Dev.
+- [ ] Trả kết quả thật, phần chưa chạy, PR và một bước tiếp theo theo [mẫu](TEMPLATE.md).

@@ -2,6 +2,10 @@
 
 Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh này chỉ cập nhật tài liệu.
 
+## 27/12/2026 · Đối chiếu P–Z, 17.10 và 17.11B–E R1
+
+[LAB đạt và tạm dừng sau E](reviews/17.11E_LAB.md). Ghi nhận 38 SKU mới và 368 đơn vị trong thử nghiệm. Chưa có tỷ lệ migration. Chỉ bổ sung thông tin cho API và Web, không áp dụng SQL.
+
 ## 22/12/2026 · Đồng bộ bằng chứng đến tối 21/12
 
 - [17.8.3B–17.9.4O](reviews/17.9.4O_LAB.md) · Thử giới hạn hoàn, bảo vệ lịch sử, IAM, phục hồi, quyền dịch vụ, giỏ, phiếu đầu và duyệt giá. O đạt 128/128 kiểm tra quyền và 45/45 đối soát.
