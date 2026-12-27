@@ -1,0 +1,16 @@
+query ShopProducts($filter: ProductFilter, $page: PageInput) {
+  products(filter: $filter, page: $page) {
+    items {
+      id
+      name
+      imageUrl
+      category { id name }
+      brand { id name }
+      skus {
+        items { id variant status unitPrice available }
+        pageInfo { hasNextPage }
+      }
+    }
+    pageInfo { page pageSize totalCount totalPages hasNextPage hasPreviousPage }
+  }
+}

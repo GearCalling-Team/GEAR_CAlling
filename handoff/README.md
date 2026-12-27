@@ -1,23 +1,29 @@
 # Bàn giao cho nhóm hai người
 
-Buổi 23/12 mở [kế hoạch sau 17.9.4O](PLAN-2026-12-23.md) và [CHECKLIST](CHECKLIST.md) để nhận việc. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
+**27/12 · PAUSE sau 17.11E R1**. Mở [CHECKLIST](CHECKLIST.md). [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
 
-## Danh mục ngày 22/12/2026
+## Đối chiếu trước khi bàn giao chính thức
+
+- API đọc [sáu thao tác và D1–D7](API-INTEGRATION.md), tra [60 thao tác ↔ SQL](API-SQL.csv).
+- FE đọc [việc theo màn hình](FE-TASKS.md). QA tra [14 ca đề xuất](FE-ACCEPTANCE.md).
+- DB đọc [kết quả LAB và điều kiện mở lại](../database/docs/reviews/17.11E_LAB.md).
+
+## Danh mục ngày 27/12/2026
 
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | [17.9.4O LAB PASS](../database/docs/reviews/17.9.4O_LAB.md) · Dev HOLD |
+| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | [17.11E R1 LAB PASS](../database/docs/reviews/17.11E_LAB.md) · Dev HOLD |
 | [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
-| [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · chưa có SKU nguồn |
+| [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · mẫu LAB chưa xác minh SKU nguồn |
 | [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Nhập đầu N đạt trên LAB · API chờ kiểm thử |
-| [API-08](API-08.md) | Hợp đồng API Web | Dự thảo 18/12 · chưa chạy resolver |
-| [IAM-001](IAM-001.md) | Guest, đăng nhập và phân quyền | Có thiết kế và bảng IAM · chờ hợp đồng |
+| [API-08](API-08.md) | Hợp đồng API Web | Đã lập bảng đối chiếu · chưa chạy resolver |
+| [IAM-001](IAM-001.md) | Guest, đăng nhập và phân quyền | P/Q, U–X trên LAB · chưa có phiên Web thật |
 | [FE-11](FE-11.md) | Tích hợp giao diện Web v0.12 | Bản xem trước ngoại tuyến · chưa nối API |
-| [PCB-001](PCB-001.md) | Socket và kiểm tra cấu hình | Đã có đặc tả · chờ CAT-02 |
+| [PCB-001](PCB-001.md) | Socket và kiểm tra cấu hình | SP02 theo version · chờ đối chiếu items |
 | [PCB-002](PCB-002.md) | RAM, số khe và cảnh báo dung lượng | PR #4 đã merge · AC chưa chạy |
 | [SOC-001](SOC-001.md) | Lưu và chia sẻ cấu hình | Chờ hợp đồng phiên bản |
-| [FOD-001](FOD-001.md) | Thực đơn, giỏ và combo | N thử nhập và mua FOOD · chưa thử combo |
+| [FOD-001](FOD-001.md) | Thực đơn, giỏ và combo | 17.11E đã thử combo trong LAB |
 | [ROM-001](ROM-001.md) | Tham gia phòng, lời mời và đồng bộ | Đã có quy tắc · chờ hợp đồng |
 | [ROM-008](ROM-008.md) | Host, Co-host và ngân sách | Đã chốt quyền · Git còn quy tắc cũ |
 | [ORD-001](ORD-001.md) | Giỏ, giao hàng, chốt đơn và xử lý đơn | Checkout đã thử trên LAB · chưa chạy ứng dụng |

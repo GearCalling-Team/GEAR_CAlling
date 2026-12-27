@@ -1,0 +1,6 @@
+mutation SetCartLine($input: CartLineInput!) {
+  setCartLine(input: $input) {
+    cart { id version subtotal lines { id skuId quantity seenPrice } }
+    errors { code field messageKey retryable }
+  }
+}

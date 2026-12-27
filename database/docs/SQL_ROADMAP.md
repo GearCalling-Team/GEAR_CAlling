@@ -1,6 +1,6 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
-**22/12/2026** · [17.9.4O LAB PASS](reviews/17.9.4O_LAB.md) · Dev HOLD. Bước đề xuất kế tiếp là [rà đường ghi của backend](../../handoff/PLAN-2026-12-23.md). [Nhật ký](CHANGELOG.md).
+**27/12/2026 · [17.11E R1 LAB PASS](reviews/17.11E_LAB.md) · Dev HOLD**. Chưa bắt đầu 17.12. Xem [điều kiện bàn giao](reviews/17.11E_LAB.md) và [nhật ký](CHANGELOG.md). Các mục dưới lưu kế hoạch và mốc thử trước P. R đã có khung SP02–12 và 9 hàm trên LAB.
 
 ## 17.8.2 · Danh mục và PC Builder
 

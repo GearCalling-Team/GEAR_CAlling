@@ -1,0 +1,14 @@
+query MyCart {
+  myCart {
+    id
+    version
+    subtotal
+    lines {
+      id
+      skuId
+      quantity
+      seenPrice
+      sku { id variant status unitPrice available product { id name imageUrl } }
+    }
+  }
+}
