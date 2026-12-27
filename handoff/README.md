@@ -1,5 +1,7 @@
 # Bàn giao cho nhóm hai người
 
+[Toàn dự án theo 11 nhóm](PROJECT.md) · [Claude và mẫu giao việc](CLAUDE-FE.md) · [62 màn hình](FE-SCREENS.csv) · [Kế hoạch chuyển Dev](DB-3309.md).
+
 **27/12 · PAUSE sau 17.11E R1**. Mở [CHECKLIST](CHECKLIST.md). [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
 
 ## Đối chiếu trước khi bàn giao chính thức

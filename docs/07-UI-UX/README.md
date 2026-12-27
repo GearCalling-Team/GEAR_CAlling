@@ -1,5 +1,7 @@
 # 07 · Màn hình cần rà soát
 
+[Bảng so Git 07 với frontend v0.12](../../handoff/FE-SCREENS.csv) · [Các điểm chờ chốt](../../handoff/CLAUDE-FE.md). Giữ bản Git 07 bên dưới làm mốc truy vết.
+
 [Danh mục 52 màn hình](screen-inventory.csv) kế thừa Screen Inventory v0.1. Đường dẫn là đề xuất. Screen Specification v0.1 và Design Kit v0.7.1 còn hình ảnh hoặc mô tả của trò lật thẻ. Dùng bản này để chỉnh wireframe trước khi lập trình.
 
 ## SCR-GAM-002 · Trình tự hiển thị

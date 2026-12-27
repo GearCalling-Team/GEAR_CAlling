@@ -1,5 +1,7 @@
 # GEAR_CAlling · 27/12/2026
 
+**[Bàn giao toàn dự án](handoff/PROJECT.md)** · [Việc cho Claude](handoff/CLAUDE-FE.md) · [Quy ước frontend](CLAUDE.md) · [Lộ trình Dev 3309](handoff/DB-3309.md). PR #12 đã vào develop tại `81705b3`. Ưu tiên rà FE-B trước khi viết mã.
+
 **17.11E R1 đạt trên LAB · Dev HOLD · PAUSE.** Đã dừng sau E. Chưa chạy migration 17.12, chưa chuyển quyền Dev hoặc bàn giao chính thức cho API. Các tệp dưới đây phục vụ đối chiếu thiết kế.
 
 | Người đọc | Mở trước | Cần để lại |

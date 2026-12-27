@@ -1,5 +1,7 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
+[Đích Dev 3309 và thứ tự 17.11F–17.15](../../handoff/DB-3309.md) · Kế hoạch sau E, chưa thực thi.
+
 **27/12/2026 · [17.11E R1 LAB PASS](reviews/17.11E_LAB.md) · Dev HOLD**. Chưa bắt đầu 17.12. Xem [điều kiện bàn giao](reviews/17.11E_LAB.md) và [nhật ký](CHANGELOG.md). Các mục dưới lưu kế hoạch và mốc thử trước P. R đã có khung SP02–12 và 9 hàm trên LAB.
 
 ## 17.8.2 · Danh mục và PC Builder

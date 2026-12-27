@@ -4,12 +4,12 @@
 
 ## Đợt đầu · Shop và giỏ cá nhân
 
-Đường dẫn dưới đây là đề xuất. Mã API rút gọn theo [bảng tra](API-SQL.csv). Mỗi hàng là một phần việc có thể duyệt riêng. Tất cả đang API_PENDING.
+Đường dẫn dưới đây là đề xuất. FE-B dùng `/products` theo SCR-CAT-002 để rà. `/shop` là phương án cũ chưa chốt. [Bảng việc Claude](CLAUDE-FE.md) ghi các điểm lệch khác. Mã API rút gọn theo [bảng tra](API-SQL.csv). Mỗi hàng là một phần việc có thể duyệt riêng. Tất cả đang API_PENDING.
 
 | Việc, màn hình | Quyền và API | Đầu ra cần đối chiếu | Còn chờ |
 | --- | --- | --- | --- |
 | FE-A · Khung chung và đăng nhập | Guest, Member · IAM-001/003/004 | Chờ xác định phiên, điều hướng nội bộ sau login, xóa cache riêng khi logout hoặc đổi người dùng. Không nháy menu quản trị. | D5 |
-| FE-B · `/shop` | Public · CAT-007, CAT-006 cho danh mục | Tìm, lọc, sắp xếp, phân trang 9/12, giữ điều kiện khi quay lại. Tách đang tải, rỗng, lỗi và offline. Không đưa các mẫu PC DRAFT lên lưới. | D3, D7 |
+| FE-B · `/products` | Public · CAT-007, CAT-006 cho danh mục | Tìm, lọc, sắp xếp, phân trang 9/12, giữ điều kiện khi quay lại. Tách đang tải, rỗng, lỗi và offline. Không đưa các mẫu PC DRAFT lên lưới. | D3, D7 |
 | FE-C · `/products/:slug` | Public · CAT-008/009 | Ảnh dự phòng, chọn đúng SKU, cập nhật giá và trạng thái. Tắt thêm giỏ nếu chưa xác định giá hoặc không bán. Guest đăng nhập rồi xác nhận lại. | D1–D3 |
 | FE-D · Giỏ nhỏ | Chủ phiên · ORD-036/037/038 | Mở chỉ đọc 036. Khi người dùng xác nhận thêm, 037 nếu cần rồi 038. Tách trạng thái đang ghi, thay đổi giá và xung đột. | D2–D5 |
 | FE-E · `/cart` | Chủ phiên · ORD-036/038/039 | Chung cache với giỏ nhỏ. Số lượng đích, xóa theo lineId, giữ version do server trả. Tải lại khi xung đột. Không gộp giỏ phòng. | D2–D5 |
