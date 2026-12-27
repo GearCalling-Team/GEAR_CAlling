@@ -1,5 +1,13 @@
 # Quyết định của nhóm
 
+## Quy tắc áp dụng khi đối chiếu ngày 27/12/2026
+
+- **R01** · Theo lựa chọn của chủ dự án và [FR-ROM-008](handoff/ROM-008.md), khi phòng OPEN, Host trực tiếp chỉ định hoặc thu hồi tối đa một Co-host khác mình. Không cần Admin duyệt. Chuyển Host cho thành viên hợp lệ, giữ đúng một Host và thứ tự tham gia. Không tự kế nhiệm. Phần Admin duyệt ở mốc 15/12 đã được thay thế.
+- **GAM** · Theo [GAM-001](handoff/GAM-001.md), lấy kết quả tốt nhất mỗi người trong phòng, cùng điểm cùng hạng. [Chat và typing](handoff/GAM-006.md), chơi solo và cộng đồng cấu hình đã hoãn. Không triển khai theo mô tả chat cũ.
+- **Dev và FE** · [Dev 3309](handoff/DB-3309.md) là đích dự kiến sau khi duyệt. SQL dừng sau 17.11E R1. [Claude](CLAUDE.md) phụ trách frontend và ghép nối API trong phạm vi được giao. Ghi câu hỏi hợp đồng vào [API-08](handoff/API-08.md).
+
+Các mốc bên dưới ghi lịch sử. Tài liệu chi tiết cũ còn chờ đồng bộ theo [SYNC-01-09](handoff/SYNC-01-09.md).
+
 ## Mốc ngày 15/12/2026
 
 - Git · main là nhánh ổn định, develop tích hợp chung. Sáu nhánh feature ban đầu, docs/specification và test/automation đã được tạo. Hai người làm theo từng nhiệm vụ và rà soát thay đổi trước khi tích hợp.

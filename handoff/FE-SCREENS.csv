@@ -1,0 +1,63 @@
+﻿Screen ID,Màn hình,Việc Claude,Ưu tiên RTM v0.12,Route thiết kế v0.12,Route Git 07,Đối chiếu route,FR theo v0.12,API Git tham khảo,Trạng thái
+SCR-CAT-001,Trang chủ,FE-00,P0,/,/,SAME,"FR-IAM-001, FR-CAT-003, FR-FOD-002, FR-CAT-002, FR-CAT-031",API-CAT-006 API-CAT-007,NOT_RUN
+SCR-IAM-001,Đăng nhập,FE-A,P0,/login,/login,SAME,"FR-IAM-003, FR-IAM-006",API-IAM-003 API-IAM-001,NOT_RUN
+SCR-IAM-002,Đăng ký,FE-A,P0,/register,/register,SAME,FR-IAM-002,API-IAM-002,NOT_RUN
+SCR-IAM-003,Cổng đăng nhập / hết phiên,FE-A,P0,Global,Global,SAME,"FR-IAM-001, FR-IAM-003, FR-IAM-004, FR-IAM-006, FR-IAM-012",API-IAM-001 API-IAM-004,NOT_RUN
+SCR-CAT-002,Danh mục / tìm kiếm,FE-B,P0,/products,/products,SAME,"FR-CAT-003, FR-CAT-004, FR-CAT-005, FR-CAT-002, FR-CAT-031, FR-CAT-032, FR-CAT-033, FR-CAT-034, FR-CAT-036",API-CAT-006 API-CAT-007,NOT_RUN
+SCR-CAT-003,Chi tiết sản phẩm,FE-C,P0,/products/:slug,/products/:slug,SAME,"FR-IAM-006, FR-CAT-002, FR-CAT-004, FR-CAT-005, FR-CAT-006, FR-CAT-035, FR-CAT-036, FR-CAT-037, FR-OPS-031, FR-IAM-035, FR-PCB-031",API-CAT-008 API-CAT-009,NOT_RUN
+SCR-PCB-001,Tạo / sửa cấu hình,FE-H,P0,/build,/build,SAME,"FR-PCB-001, FR-PCB-002, FR-PCB-003, FR-PCB-004, FR-PCB-005, FR-PCB-006, FR-PCB-033",API-PCB-013 API-PCB-014 API-PCB-016,NOT_RUN
+SCR-PCB-002,Chọn linh kiện,FE-H,P0,/build (picker),/build (picker),SAME,"FR-PCB-001, FR-PCB-002, FR-PCB-003, FR-PCB-004, FR-PCB-031",API-CAT-007 API-CAT-008 API-CAT-009,NOT_RUN
+SCR-PCB-003,Kiểm tra cấu hình,FE-H,P0,/build (review),/build (review),SAME,"FR-PCB-002, FR-PCB-003, FR-PCB-004, FR-PCB-005, FR-PCB-006, FR-PCB-032, FR-PCB-033",API-PCB-015 API-PCB-017,NOT_RUN
+SCR-PCB-004,Cấu hình đã lưu,FE-H,P0,/account/builds,/account/builds,SAME,"FR-IAM-004, FR-PCB-005",API-PCB-013,NOT_RUN
+SCR-PCB-005,Phiên bản cấu hình,FE-H,P1,/account/builds/:id/versions,/account/builds/:id/versions,SAME,FR-PCB-007,API-PCB-014,NOT_RUN
+SCR-SOC-001,Quản lý chia sẻ,FE-I,P1,/build (share),/build (share),SAME,"FR-SOC-001, FR-SOC-002, FR-SOC-003",API-SOC-057 API-SOC-059,NOT_RUN
+SCR-SOC-002,Cấu hình chia sẻ,FE-I,P1,/share/:token,/share/:token,SAME,"FR-SOC-002, FR-SOC-003, FR-SOC-004",API-SOC-058 API-SOC-060,NOT_RUN
+SCR-SOC-003,Cộng đồng cấu hình,HOLD,P2,/community/builds,/community/builds,SAME,FR-SOC-005,-,HOLD
+SCR-FOD-001,Thực đơn,FE-J,P0,/food,/food,SAME,"FR-IAM-001, FR-FOD-002",API-FOD-018,NOT_RUN
+SCR-FOD-002,Chọn món và đích giỏ,FE-J,P0,/food (item),/food (item),SAME,"FR-FOD-003, FR-FOD-004",API-FOD-019,NOT_RUN
+SCR-FOD-003,Combo món,FE-J,P1,/food (combo),/food (combo),SAME,FR-FOD-005,API-FOD-018,NOT_RUN
+SCR-ORD-001,Giỏ cá nhân,FE-E,P0,/cart,/cart,SAME,"FR-IAM-004, FR-ORD-001, FR-ORD-002, FR-ORD-003, FR-PCB-006, FR-CAT-037, FR-OPS-038, FR-PCB-033",API-ORD-036 API-ORD-037 API-ORD-038 API-ORD-039,NOT_RUN
+SCR-DEL-001,Địa chỉ & phí giao,FE-F,P0,/checkout/address,/checkout/address,SAME,"FR-DEL-001, FR-DEL-002, FR-DEL-003",API-DEL-040,NOT_RUN
+SCR-DEL-002,Dự toán phí nâng cao,FE-F,P1,/checkout (fee),/checkout (fee),SAME,"FR-DEL-004, FR-DEL-005, FR-DEL-006",API-DEL-040,NOT_RUN
+SCR-ROM-001,Danh sách / tạo phòng,FE-K,P0,/rooms,/rooms,SAME,FR-ROM-001,API-ROM-026 API-ROM-027,NOT_RUN
+SCR-ROM-002,Tham gia phòng,FE-K,P0,/invite/:token,/invite/:token,SAME,"FR-IAM-006, FR-ROM-002, FR-ROM-003",API-ROM-030,NOT_RUN
+SCR-ROM-003,Phòng nhóm,FE-K,P0,/rooms/:id,/rooms/:id,SAME,"FR-ROM-002, FR-ROM-003, FR-ROM-004, FR-ROM-005, FR-ROM-008",API-ROM-025 API-ROM-028 API-ROM-029 API-ROM-031 API-ROM-032 API-ROM-033 API-ORD-038 API-ORD-039,NOT_RUN
+SCR-ROM-004,Gói thuê PC mô phỏng,FE-K,P0,/rooms/:id (package),/rooms/:id (package),SAME,FR-ROM-006,-,NOT_RUN
+SCR-ROM-005,Dự kiến thuê theo lịch,FE-K,P1,/rooms/:id (schedule),/rooms/:id (schedule),SAME,FR-ROM-007,-,NOT_RUN
+SCR-BUD-001,Ngân sách & chia tiền,FE-K,P0,/rooms/:id/budget,/rooms/:id/budget,SAME,"FR-BUD-001, FR-BUD-002, FR-BUD-003, FR-BUD-004, FR-BUD-005, FR-BUD-006",API-BUD-034 API-BUD-035,NOT_RUN
+SCR-FOD-004,Bình chọn món,FE-K,P1,/rooms/:id/poll,/rooms/:id/poll,SAME,FR-FOD-006,API-FOD-021 API-FOD-022 API-FOD-023 API-FOD-024,NOT_RUN
+SCR-ROM-006,Chuyển chủ / chủ phụ,FE-K,P0,/rooms/:id (roles),/rooms/:id (roles),SAME,FR-ROM-008,-,NOT_RUN
+SCR-ORD-002,Xác nhận đơn,FE-F,P0,/checkout/review,/checkout/review,SAME,"FR-CAT-006, FR-ORD-002, FR-ORD-003, FR-ORD-006, FR-OPS-035, FR-OPS-038",API-ORD-041,NOT_RUN
+SCR-ORD-003,Thanh toán mô phỏng,FE-F,P0,/checkout/payment,/checkout/payment,SAME,"FR-ORD-004, FR-ORD-005, FR-ORD-006, FR-OPS-035, FR-OPS-037, FR-OPS-038",API-ORD-042 API-ORD-043,NOT_RUN
+SCR-ORD-004,Chi tiết / theo dõi đơn,FE-N,P0,/orders/:id,/orders/:id,SAME,"FR-ORD-007, FR-OPS-003, FR-OPS-006, FR-DEL-003",API-ORD-045 API-OPS-046,NOT_RUN
+SCR-ORD-005,Lịch sử đơn,FE-N,P0,/account/orders,/account/orders,SAME,"FR-IAM-004, FR-ORD-007",API-ORD-044,NOT_RUN
+SCR-ORD-006,Ưu đãi / mã giảm,FE-F,P1,/checkout (coupon),/checkout (coupon),SAME,FR-ORD-008,API-ORD-041,NOT_RUN
+SCR-OPS-001,Hàng chờ xử lý,FE-M,P0,/management/orders,/management/orders,SAME,"FR-ROM-007, FR-OPS-001",API-OPS-047,NOT_RUN
+SCR-OPS-002,Xử lý đơn,FE-M,P0,/management/orders/:id,/management/orders/:id,SAME,"FR-OPS-002, FR-OPS-003, FR-OPS-004, FR-OPS-006, FR-OPS-034",API-ORD-045 API-OPS-046 API-OPS-048,NOT_RUN
+SCR-CAT-004,Quản lý sản phẩm,FE-M,P0,/management/products,/management/products,SAME,"FR-CAT-001, FR-CAT-002, FR-CAT-005, FR-CAT-032, FR-CAT-033, FR-CAT-034, FR-CAT-035, FR-CAT-037, FR-PCB-032",API-CAT-010 API-CAT-011 API-CAT-012,NOT_RUN
+SCR-FOD-005,Quản lý món,FE-M,P0,/management/food,/management/food,SAME,FR-FOD-001,API-FOD-020,NOT_RUN
+SCR-OPS-003,Nhập và điều chỉnh kho,FE-M,P0,/management/inventory,/management/inventory,SAME,"FR-OPS-005, FR-OPS-006, FR-IAM-005, FR-OPS-031, FR-OPS-032, FR-OPS-033, FR-OPS-034, FR-OPS-036, FR-OPS-037, FR-IAM-031, FR-IAM-032, FR-IAM-034, FR-IAM-035",API-OPS-049 API-OPS-050,NOT_RUN
+SCR-IAM-004,Quản lý quyền,FE-M,P0,/management/access,/management/access,SAME,"FR-IAM-005, FR-IAM-032, FR-IAM-033, FR-IAM-036",API-IAM-005,NOT_RUN
+SCR-OPS-004,Báo cáo vận hành,FE-M,P1,/management/reports,/management/reports,SAME,FR-OPS-007,API-OPS-053,NOT_RUN
+SCR-GAM-001,Reaction Time Zone của phòng,FE-L,P1,/rooms/:id/games,/rooms/:id/games,SAME,"FR-GAM-001, FR-GAM-005",API-ROM-025,NOT_RUN
+SCR-GAM-002,Reaction Time,FE-L,P1,/rooms/:id/games/reaction,/rooms/:id/games/reaction-time,DIFF,"FR-GAM-002, FR-GAM-003, FR-GAM-005",API-GAM-055 API-GAM-056,NOT_RUN
+SCR-GAM-003,Kết quả & Reaction Leaderboard,FE-L,P1,/rooms/:id/leaderboard,/rooms/:id/leaderboard,SAME,"FR-GAM-003, FR-GAM-004, FR-GAM-005",API-GAM-054,NOT_RUN
+SCR-GAM-004,Chat & đang nhập,HOLD,ON HOLD,/rooms/:id (chat),/rooms/:id (chat),SAME,,-,HOLD
+SCR-ACC-001,Account Center,FE-G,P0,/account,/account,SAME,FR-IAM-004,API-IAM-001,NOT_RUN
+SCR-ACC-002,Lịch sử món (bộ lọc đơn hàng),FE-N,P0,/account/orders (food filter; legacy /account/food-orders),/account/food-orders,DIFF,FR-ORD-007,API-ORD-044,NOT_RUN
+SCR-ACC-003,Saved builds – mở/sửa bản nháp,FE-H,P0,/account/builds (actions),/account/builds (actions),SAME,"FR-PCB-005, FR-PCB-007",API-PCB-013 API-PCB-014 API-PCB-016,NOT_RUN
+SCR-ACC-004,Lịch sử Reaction Time cá nhân,FE-L,P1,/account/game-history,/account/game-history,SAME,"FR-GAM-003, FR-GAM-004",-,NOT_RUN
+SCR-ACC-005,Hồ sơ cơ bản,FE-G,P1,/account/profile,/account/profile,SAME,FR-IAM-003,API-IAM-001,NOT_RUN
+SCR-ACC-006,Cài đặt cơ bản & bảo mật,FE-G,P1,/account/settings,/account/settings,SAME,"FR-IAM-003, FR-IAM-011, FR-IAM-012",API-IAM-004,NOT_RUN
+SCR-SYS-001,Loading / empty / error,FE-00,P0,Global,Global,SAME,,-,NOT_RUN
+SCR-SYS-002,FAQ & trợ giúp,FE-00,REVIEW,/help,/help,SAME,,-,NOT_RUN
+SCR-IAM-005,Gmail Verification,FE-G,P0,/verify-email (link + pending),,V012_ONLY,"FR-IAM-002, FR-IAM-007",-,NOT_RUN
+SCR-IAM-006,Forgot Password,FE-G,P0,/forgot-password,,V012_ONLY,"FR-IAM-003, FR-IAM-008",-,NOT_RUN
+SCR-IAM-007,Reset Password,FE-G,P0,/reset-password,,V012_ONLY,"FR-IAM-003, FR-IAM-008",-,NOT_RUN
+SCR-IAM-008,Social Login Callback & Recovery,FE-G,P0 (Google); P1 (Facebook),/auth/{provider}/callback (result surface),,V012_ONLY,"FR-IAM-003, FR-IAM-009, FR-IAM-010",-,NOT_RUN
+SCR-IAM-009,Linked Accounts,FE-G,"Google P0, Facebook P1",/account/linked-accounts,,V012_ONLY,"FR-IAM-003, FR-IAM-011",-,NOT_RUN
+SCR-ROM-007,Gửi lời mời trực tiếp,FE-K,P0,/rooms/:id (direct invite dialog),,V012_ONLY,"FR-ROM-002, FR-ROM-008",API-ROM-028,NOT_RUN
+SCR-ROM-008,Invitation Popup,FE-K,P0,Global (popup),,V012_ONLY,"FR-ROM-002, FR-ROM-003",-,NOT_RUN
+SCR-ROM-009,Notification Center,FE-K,P0,/notifications (drawer/page),,V012_ONLY,"FR-ROM-002, FR-ROM-003",-,NOT_RUN
+SCR-OPS-005,Lịch sử kho [REVIEW],FE-M,REVIEW,/management/inventory/history,,V012_ONLY,"FR-OPS-036, FR-IAM-034, FR-IAM-036",API-OPS-051,NOT_RUN
+SCR-SYS-003,Từ chối truy cập 403 [REVIEW],FE-00,REVIEW,/403,,V012_ONLY,"FR-IAM-005, FR-IAM-031, FR-IAM-033",-,NOT_RUN

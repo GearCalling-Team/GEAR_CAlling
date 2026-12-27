@@ -1,5 +1,7 @@
 # API-08 · Hợp đồng API Web
 
+[Đầu mối theo module](PROJECT.md) · [Claude cần đối chiếu](CLAUDE-FE.md) · [Ánh xạ màn hình và thao tác dự kiến](FE-SCREENS.csv). Với FE-B, rà danh mục và danh sách công khai trước.
+
 27/12/2026 · **Đã lập bảng đối chiếu · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
 Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `5ebcf47`.
 
