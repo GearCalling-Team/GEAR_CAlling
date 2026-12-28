@@ -1,6 +1,19 @@
 # Claude · Phiếu nhận việc frontend và tích hợp GraphQL
 
-27/12/2026 · **Nhiệm vụ đề xuất đầu tiên là FE-B, chỉ khảo sát.** Chưa chạy Claude Code, khởi tạo ứng dụng hoặc kết nối dịch vụ. [CLAUDE.md](../CLAUDE.md) giữ quy ước ổn định. Thay đổi nhiệm vụ ở đây và [CHECKLIST](CHECKLIST.md).
+28/12/2026 · **Nhiệm vụ đề xuất đầu tiên là FE-B, chỉ khảo sát.** Chưa chạy Claude Code, khởi tạo ứng dụng hoặc kết nối dịch vụ. [CLAUDE.md](../CLAUDE.md) giữ quy ước ổn định. Thay đổi nhiệm vụ ở đây và [CHECKLIST](CHECKLIST.md).
+
+## Việc bị ảnh hưởng bởi SQL và Docker
+
+[LAB E.7 R1](../database/docs/reviews/17.12E_LAB.md) đã đạt. E.8 hiện là kịch bản cần xác nhận. [API HOLD](DB-3309.md). Không tự bắt đầu code hoặc bật endpoint sau một lượt LAB.
+
+| Việc | Đối chiếu với người làm API | Kết quả mong đợi trên UI khi được giao triển khai |
+| --- | --- | --- |
+| FE-B/C · Shop | D1–D3, D7. Phân biệt SKU LIVE, DRAFT, nguồn MATCHED và báo giá tham khảo. | Có thể chọn đúng SKU công khai. Không lấy 49 SKU làm tổng kết quả, không dùng giá USD nguồn hoặc báo giá làm giá bán. |
+| FE-D/E · Giỏ | D2–D4. Kiểm giá đã xem, số lượng đích và version. | Nếu thiếu hàng, giữ lựa chọn còn hợp lệ, cho sửa lượng và đọc lại. Không tự gửi lại yêu cầu ghi. |
+| FE-F/N · Đơn | D6. Chốt mã hết hạn, số tiền giảm, xung đột tồn, tra requestKey và hủy. | Hiện tổng đã duyệt của server. Không báo đơn thành công khi mất phản hồi. Không tự cộng lại tồn hoặc suy ra chính sách trả hàng từ LAB. |
+| FE-A/G/M · Quyền | D5. Chốt khác biệt giữa phiên bị thu hồi và Staff mất quyền nhập. | Khi mất quyền, ngừng ghi và bỏ dữ liệu không được đọc. Không đăng xuất toàn bộ chỉ vì một thao tác bị cấm. |
+
+**Đầu ra phiên FE-B** · Một bảng ngắn gồm trường UI, trường SDL hiện có, nguồn giá, điều kiện hiển thị, dữ liệu thiếu và câu hỏi D1/D3/D7. Ví dụ cần làm rõ khi `unitPrice` trống hoặc không xác định được tồn. Không tạo mới trường SDL trong phiên khảo sát.
 
 ## Dùng ít tài liệu cho mỗi phiên
 
@@ -44,7 +57,7 @@ Dùng [FE-TASKS](FE-TASKS.md) cho chi tiết FE-A–F. Mã việc để tra cứ
 
 **Phiên đầu · Rà soát**
 
-> Đọc CLAUDE.md và phiếu FE-B. Chỉ khảo sát SCR-CAT-002 cho Guest, FR-IAM-001 và FR-CAT-003. Kiểm tra frontend, scripts đang có, API-CAT-006/007 và 02-ShopProducts.graphql. Trả bảng trường giao diện, trường API, trạng thái thiếu dữ liệu, câu hỏi cần chốt và một PR nhỏ đề xuất. Đối chiếu /products với /shop. Không sửa tệp, cài gói, gọi Dev hoặc tạo PR.
+> Đọc CLAUDE.md và phiếu FE-B. Chỉ khảo sát SCR-CAT-002 cho Guest, FR-IAM-001 và FR-CAT-003. Kiểm tra frontend, scripts đang có, API-CAT-006/007 và 02-ShopProducts.graphql. Trả bảng theo đầu ra FE-B ở trên, kiểm tra MATCHED nhưng DRAFT và đề xuất một PR nhỏ. Đối chiếu /products với /shop. Không sửa tệp, cài gói, gọi Dev hoặc tạo PR.
 
 **Sau khi giao code · Một màn hình**
 

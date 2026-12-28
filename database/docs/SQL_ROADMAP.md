@@ -1,8 +1,8 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
-[Đích Dev 3309 và thứ tự 17.11F–17.15](../../handoff/DB-3309.md) · Kế hoạch sau E, chưa thực thi.
+[12 nhóm và thứ tự chuyển Dev 3309](../../handoff/DB-3309.md) · Ưu tiên SQL và Docker trước API.
 
-**27/12/2026 · [17.11E R1 LAB PASS](reviews/17.11E_LAB.md) · Dev HOLD**. Chưa bắt đầu 17.12. Xem [điều kiện bàn giao](reviews/17.11E_LAB.md) và [nhật ký](CHANGELOG.md). Các mục dưới lưu kế hoạch và mốc thử trước P. R đã có khung SP02–12 và 9 hàm trên LAB.
+**28/12/2026** · [Từ 17.11F đến 17.12E.7 R1](reviews/17.12E_LAB.md) · E.8 chờ báo cáo. 17.13–15 chưa triển khai. [Nhật ký](CHANGELOG.md). Các mục dưới ghi kế hoạch và mốc thử lịch sử.
 
 ## 17.8.2 · Danh mục và PC Builder
 

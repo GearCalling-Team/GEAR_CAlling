@@ -2,8 +2,8 @@
 
 [Đầu mối theo module](PROJECT.md) · [Claude cần đối chiếu](CLAUDE-FE.md) · [Ánh xạ màn hình và thao tác dự kiến](FE-SCREENS.csv). Với FE-B, rà danh mục và danh sách công khai trước.
 
-27/12/2026 · **Đã lập bảng đối chiếu · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
-Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `5ebcf47`.
+28/12/2026 · **Đã lập bảng đối chiếu · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.
+Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `6eb46a6`.
 
 **Đọc trước** · [SDL Git](../docs/08-API/schema.graphql) và [danh sách thao tác](../docs/08-API/operations.csv). Đọc mục tương ứng trong bản rà API 18/12.
 
@@ -38,6 +38,6 @@ Product thiếu slug và description trong SDL. Sku.available chưa biểu diễ
 
 ## Rà soát 27/12 · Chưa triển khai Web
 
-[60 thao tác](API-SQL.csv) · [6 ví dụ và D1–D7](API-INTEGRATION.md). Chỉ dùng để rà thiết kế. Chờ dữ liệu được duyệt và trên 90% ca migration đạt trước khi đề nghị bàn giao chính thức.
+[60 thao tác](API-SQL.csv) · [6 ví dụ và D1–D7](API-INTEGRATION.md). Chỉ dùng để rà thiết kế. Chờ đủ [12 nhóm, bao gồm 100% migration Dev](DB-3309.md). Rà [bốn thủ tục mới và các ca dự kiến E.8](API-INTEGRATION.md) trước khi đề xuất thay đổi SDL.
 
 **Bước tiếp theo** · Ghi lựa chọn D2–D4 cùng DB và FE, đặc biệt giá đã xem cho 038 và đường đọc thuần cho 036.

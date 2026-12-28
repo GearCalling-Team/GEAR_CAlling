@@ -77,11 +77,11 @@ The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10
 
 ## Project status
 
-**Design review · 27 December 2026**
+**Design review · 28 December 2026**
 
 [Project handoff](handoff/PROJECT.md) · [Current checklist](handoff/CHECKLIST.md) · [Claude frontend tasks](handoff/CLAUDE-FE.md) · [API review](handoff/API-INTEGRATION.md)
 
-SQL rehearsal 17.11E R1 passed in an isolated lab. [Migration to Docker Dev](handoff/DB-3309.md) remains on hold. The team is reviewing the GraphQL contract and screen mapping. Application integration and end-to-end tests remain unverified.
+[SQL and Compose rehearsal 17.12E.7 R1](database/docs/reviews/17.12E_LAB.md) passed in isolation. E.8 is awaiting a run report. [Migration to Docker Dev](handoff/DB-3309.md) remains on hold. The team is reviewing the GraphQL contract and screen mapping. Application integration and end-to-end tests remain unverified.
 
 ## Legacy source strategy
 

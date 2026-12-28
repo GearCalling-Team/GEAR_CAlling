@@ -2,6 +2,10 @@
 
 Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh này chỉ cập nhật tài liệu.
 
+## 28/12/2026 · Cập nhật đến E.7 R1
+
+[Diễn tập SQL và Compose](reviews/17.12E_LAB.md) từ 17.11F–H, kiểm kê A, sao lưu B đến phục hồi tích hợp E.7 R1. E.8 chờ xác nhận. [Tiêu chí mới](../../handoff/DB-3309.md) được chấm riêng theo nhóm. Không áp dụng thay đổi Dev.
+
 ## 27/12/2026 · Đối chiếu P–Z, 17.10 và 17.11B–E R1
 
 [LAB đạt và tạm dừng sau E](reviews/17.11E_LAB.md). Ghi nhận 38 SKU mới và 368 đơn vị trong thử nghiệm. Chưa có tỷ lệ migration. Chỉ bổ sung thông tin cho API và Web, không áp dụng SQL.

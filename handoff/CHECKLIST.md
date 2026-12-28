@@ -1,8 +1,17 @@
-# Tuần 52 · Chốt 27/12/2026
+# Tuần 53 · 28/12/2026–03/01/2027
 
-Mốc Git trước cập nhật `81705b3` trên develop sau PR #12. [Bàn giao toàn dự án](PROJECT.md). [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử. **PAUSE sau E · Dev HOLD**. Chỉ rà tài liệu, chưa phân công triển khai. Chưa cấp quyền hay mở migration.
+Cập nhật 28/12 từ develop `6eb46a6`. [Bàn giao toàn dự án](PROJECT.md) · [Kế hoạch 23/12](PLAN-2026-12-23.md) đã lưu lịch sử. SQL và Docker tiếp tục trên LAB. **Dev và API HOLD**.
 
-## Đã đối chiếu
+## Ngày 28/12 · SQL trước khi bàn giao API
+
+- [x] Đã đối chiếu [17.11F–H, 17.12A–D và E.1–E.7 R1](../database/docs/reviews/17.12E_LAB.md). E.7 R1 đạt trên Compose cách ly.
+- [x] Đã ghi điều kiện của 12 nhóm và các điểm ảnh hưởng đến Claude. Chưa chấm tỷ lệ.
+- [ ] DB-17 · Đối chiếu báo cáo ngắn E.8. Nếu STOP, ghi bước lỗi và giữ bằng chứng riêng. Chưa dùng kỳ vọng làm kết quả.
+- [ ] QA-10 · Gắn yêu cầu bắt buộc và bằng chứng cho từng nhóm. Rà quyền sau thu hồi, tranh mua, mã giảm và hoàn một phần.
+- [ ] SHOP-03 · Chốt dữ liệu được nhập. Xử lý 15 mẫu nguồn chờ, gồm hai mẫu cần so hãng. Không nâng DRAFT chỉ vì đã ghép mã.
+- [ ] FE-B · Rà giá bán, báo giá, trạng thái SKU và tồn chưa biết. Chờ giao code và hợp đồng dịch vụ.
+
+## Bằng chứng tuần trước
 
 - [x] [DB-17](DB-17.md) · Giữ mốc K/L Dev 42 bảng và [lịch sử đến O](../database/docs/reviews/17.9.4O_LAB.md). P–Z và 17.10 đã có kết quả trên LAB.
 - [x] [17.11B–E R1](../database/docs/reviews/17.11E_LAB.md) · 38 SKU mới, 32 lần nhập và gửi lại, kiểm tra sau hủy 38/38, SP01_43 đạt 41/41 và FK 73/73.
@@ -20,10 +29,10 @@ Mốc Git trước cập nhật `81705b3` trên develop sau PR #12. [Bàn giao t
 | [ORD-001](ORD-001.md) | D6 về phí, báo giá, gửi lại và kết quả theo chủ | — / — | Chờ rà |
 | [SHOP-03](SHOP-03.md) | Phân biệt E r4, 13 SSD cần căn cứ và mẫu 17.11. Trình khảo sát trước dữ liệu mới | — / — | Chưa duyệt nhập |
 | [QA-10](FE-ACCEPTANCE.md) | So W01–W14 với FR và quyền. Giữ riêng 15 ca Web trước đây | — / — | NOT_RUN |
-| [DB-17](DB-3309.md) | 17.11F–H và 17.12–15 chỉ là kế hoạch. Đủ dữ liệu, bộ ca có mẫu số và kế hoạch phục hồi. 91 dòng quyền ghi cũ chờ kiểm thử backend | — / — | HOLD |
+| [DB-17](DB-3309.md) | E.8 chờ log. Duyệt danh mục đích, bản sao, phương án dừng ghi và quay lui trước 17.13 | — / — | Dev HOLD |
 
-## Khi được mở lại
+## Khi nhận và trả việc
 
 - [ ] Ghi người làm, người duyệt, ngày, nhánh từ develop và SHA. Giữ nguyên tệp cục bộ chưa theo dõi.
-- [ ] Chốt phạm vi và phiên bản trước khi tính tỷ lệ. Chỉ đề nghị bàn giao khi dữ liệu đủ và số ca migration đạt trên 90%. Không tự triển khai Dev.
+- [ ] Dùng [12 nhóm điều kiện](DB-3309.md). Migration Dev cần 100%. Không lấy điểm trung bình, không tự chuyển Dev.
 - [ ] Trả kết quả thật, phần chưa chạy, PR và một bước tiếp theo theo [mẫu](TEMPLATE.md).
