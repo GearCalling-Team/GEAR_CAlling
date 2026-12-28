@@ -1,7 +1,7 @@
 # SHOP-03 · Shop v0.3 và từ điển CAT-02
 
-27/12/2026 · **17.11B/D chỉ thử trên LAB** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
-Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `5ebcf47`.
+28/12/2026 · **17.11B/D chỉ thử trên LAB** · Nhánh đề xuất `docs/cat-02-dictionary` từ `develop` sau khi cập nhật.
+Người làm, người duyệt và PR theo [bảng tuần](CHECKLIST.md). Mốc Git đối chiếu `6eb46a6`.
 
 **Đọc trước** · [CAT](../docs/04-srs/CAT.md), FR-CAT-001–006, 031–037 và FR-PCB-031–033 theo Master v0.6 ngoài Git.
 
@@ -59,5 +59,9 @@ Bản E r4 có 10 SSD dùng thông tin mẫu để rà, chưa đủ căn cứ x�
 ## Rà soát 27/12 · Chưa triển khai Web
 
 [17.11B và D](../database/docs/reviews/17.11E_LAB.md) tách 22 mẫu PC DRAFT khỏi 8 SKU Shop LIVE. Bản rà E r4 trước đó giữ riêng. Y có category_save và brand_save. Chưa xác nhận sửa mọi trường của sản phẩm.
+
+## 28/12 · [SQL và Compose](../database/docs/reviews/17.12E_LAB.md)
+
+LAB có 49 SKU, gồm 22 DRAFT và 27 LIVE thử. 18 dòng nguồn USD có 3 ghép thử, 15 chờ. Không nhầm 15 dòng này với danh sách SSD ở E r4. Giá tham khảo không thay giá bán.
 
 **Bước tiếp theo** · Rà D1–D3 cùng FE. Giữ danh sách 13 SSD thiếu căn cứ và 138 dòng cần phân biệt danh tính của E r4, có thể giao nhau.

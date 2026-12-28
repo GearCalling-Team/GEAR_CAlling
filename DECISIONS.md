@@ -1,10 +1,14 @@
 # Quyết định của nhóm
 
+## 28/12/2026 · Điều kiện bàn giao SQL và Docker
+
+Áp dụng [12 nhóm điều kiện](handoff/DB-3309.md) thay tiêu chí chung trên 90% ca migration ngày 27/12. Sáu nhóm yêu cầu 100%, sáu nhóm yêu cầu trên 90%. Xét riêng từng nhóm, mọi mục bắt buộc phải đạt, lỗi nghiêm trọng còn mở chặn bàn giao. Ưu tiên hoàn thiện SQL và Docker trước khi chuyển sang API. Mỗi lần chuyển Dev phải được phê duyệt riêng.
+
 ## Quy tắc áp dụng khi đối chiếu ngày 27/12/2026
 
 - **R01** · Theo lựa chọn của chủ dự án và [FR-ROM-008](handoff/ROM-008.md), khi phòng OPEN, Host trực tiếp chỉ định hoặc thu hồi tối đa một Co-host khác mình. Không cần Admin duyệt. Chuyển Host cho thành viên hợp lệ, giữ đúng một Host và thứ tự tham gia. Không tự kế nhiệm. Phần Admin duyệt ở mốc 15/12 đã được thay thế.
 - **GAM** · Theo [GAM-001](handoff/GAM-001.md), lấy kết quả tốt nhất mỗi người trong phòng, cùng điểm cùng hạng. [Chat và typing](handoff/GAM-006.md), chơi solo và cộng đồng cấu hình đã hoãn. Không triển khai theo mô tả chat cũ.
-- **Dev và FE** · [Dev 3309](handoff/DB-3309.md) là đích dự kiến sau khi duyệt. SQL dừng sau 17.11E R1. [Claude](CLAUDE.md) phụ trách frontend và ghép nối API trong phạm vi được giao. Ghi câu hỏi hợp đồng vào [API-08](handoff/API-08.md).
+- **Dev và FE** · [Dev 3309](handoff/DB-3309.md) là đích dự kiến sau khi duyệt. Mốc 17.11E R1 đã được tiếp nối trên LAB, xem [DB-17](handoff/DB-17.md). [Claude](CLAUDE.md) phụ trách frontend và ghép nối API trong phạm vi được giao. Ghi câu hỏi hợp đồng vào [API-08](handoff/API-08.md).
 
 Các mốc bên dưới ghi lịch sử. Tài liệu chi tiết cũ còn chờ đồng bộ theo [SYNC-01-09](handoff/SYNC-01-09.md).
 

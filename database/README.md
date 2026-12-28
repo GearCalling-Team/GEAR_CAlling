@@ -1,6 +1,6 @@
 # MySQL · GEAR_CAlling
 
-**27/12/2026 · Dev HOLD · PAUSE** · [17.11E R1 đạt trên LAB](docs/reviews/17.11E_LAB.md). Dev tại K/L giữ 42 bảng, 18 view, SP01, 66 CHECK và 0 trigger. Chưa chuyển phiên bản hoặc đổi quyền Dev.
+**28/12/2026 · Dev 3309 và API HOLD** · [E.7 R1 đã đạt trên LAB](docs/reviews/17.12E_LAB.md), E.8 chờ log. Dev tại 17.12A giữ 42 bảng. Xem [điều kiện theo nhóm](../handoff/DB-3309.md).
 
 | Cần tra cứu | Tài liệu |
 |---|---|

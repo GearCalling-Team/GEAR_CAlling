@@ -1,6 +1,6 @@
-# API ↔ Web · Phiếu đối chiếu 27/12/2026
+# API ↔ Web · Phiếu đối chiếu 28/12/2026
 
-**REVIEW ONLY · API_PENDING**. Rà thiết kế trong lúc [Dev HOLD](../database/docs/reviews/17.11E_LAB.md). Chưa có resolver hoặc địa chỉ dịch vụ được kiểm chứng. Ví dụ chỉ dùng để đối chiếu.
+**REVIEW ONLY · API_PENDING**. Rà thiết kế trong lúc [Dev và API HOLD](DB-3309.md). Chưa có resolver hoặc địa chỉ dịch vụ được kiểm chứng. Ví dụ chỉ dùng để đối chiếu.
 
 ## Tra cứu theo ID
 
@@ -69,6 +69,18 @@ Hai phản hồi giả định cho cùng yêu cầu, tùy version tại thời �
 - Tách mất mạng hoặc HTTP lỗi, `errors[]` cấp GraphQL kể cả khi HTTP 200 và `data.<mutation>.errors[]`. Có dữ liệu một phần thì chỉ hiển thị phần an toàn. Chưa biết kết quả ghi thì đọc lại trước khi thử tiếp.
 - STALE_CART hoặc STALE_ROOM → VERSION_CONFLICT. Tải lại đúng giỏ hoặc phòng, không tự ghi đè. PRICE_CHANGED → hiển thị giá mới và yêu cầu xác nhận lại. UNAVAILABLE → khóa thao tác SKU, không suy ra số tồn.
 - DENIED cần phân biệt phiên mất hiệu lực với thiếu quyền, tránh tiết lộ tài nguyên người khác. Không trả lỗi SQL thô. `messageKey` dùng cho VI/EN, `field` xác định nơi báo lỗi. Không tự lặp mutation theo `retryable`.
+
+## Đối chiếu bổ sung từ E.4–E.8
+
+[Bằng chứng SQL](../database/docs/reviews/17.12E_LAB.md) chỉ dùng cho rà thiết kế. Bốn thủ tục mới thuộc LAB. Chưa có mutation quản trị tương ứng được chốt trong 60 thao tác.
+
+| Điểm liên quan | Việc cần ghi vào hợp đồng trước khi nối |
+| --- | --- |
+| CAT-007/008/009 · D3, D7 | `retailer_save` và `offer_save` quản lý nguồn tham khảo. Tách giá bán VND, báo giá có currency và thời điểm UTC. Không đổi Money chỉ vì định dạng audit thay đổi. |
+| Quản lý danh mục · D3 | `source_map_save` xét quan hệ dữ liệu nguồn. Không tự xuất bản, sửa giá hoặc nhập kho khi MATCH. Không đưa dữ liệu chờ xác minh ra API công khai. |
+| ORD-041/042/043 · D6 | `coupon_save` quản lý mã. Tách quyền Admin sửa mã theo revision khỏi quyền người mua áp mã. Kiểm lại hạn, tổng và giá tại server, không trừ hai lần khi gửi lại. |
+| Tranh mua · D4, D6 | Kỳ vọng E.8 có STOCK_RANGE. Cần chốt cách quy về lỗi tồn ở API, trạng thái giữ giỏ, đọc lại và điều kiện thử lại. Không trả nguyên văn lỗi SQL cho UI. |
+| OPS-049–052 · D5 | Chặn quyền ghi trực tiếp khác với quyền của Staff qua dịch vụ. Kiểm quyền theo thao tác và đối tượng ngay khi thực hiện, kể cả sau thu hồi. |
 
 ## Ngoài 60 thao tác
 

@@ -2,20 +2,20 @@
 
 [Toàn dự án theo 11 nhóm](PROJECT.md) · [Claude và mẫu giao việc](CLAUDE-FE.md) · [62 màn hình](FE-SCREENS.csv) · [Kế hoạch chuyển Dev](DB-3309.md).
 
-**27/12 · PAUSE sau 17.11E R1**. Mở [CHECKLIST](CHECKLIST.md). [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử. Khi đã có mã FR, tìm đúng dòng trong [FR-INDEX.csv](FR-INDEX.csv), mở tệp ở cột “Bàn giao” rồi đọc phần “Bước tiếp theo”. Một FR có một tệp chính để tránh hai người sửa hai bản. Mã việc có thể bao gồm nhiều FR.
+**28/12 · E.7 R1 đạt trên LAB, E.8 chờ log. Dev và API HOLD.** Mở [CHECKLIST](CHECKLIST.md), tra mã trong [FR-INDEX.csv](FR-INDEX.csv) và đọc đúng bàn giao theo việc. [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử.
 
 ## Đối chiếu trước khi bàn giao chính thức
 
 - API đọc [sáu thao tác và D1–D7](API-INTEGRATION.md), tra [60 thao tác ↔ SQL](API-SQL.csv).
 - FE đọc [việc theo màn hình](FE-TASKS.md). QA tra [14 ca đề xuất](FE-ACCEPTANCE.md).
-- DB đọc [kết quả LAB và điều kiện mở lại](../database/docs/reviews/17.11E_LAB.md).
+- DB đọc [kết quả LAB](../database/docs/reviews/17.12E_LAB.md) và [12 nhóm điều kiện](DB-3309.md).
 
-## Danh mục ngày 27/12/2026
+## Danh mục ngày 28/12/2026
 
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | MySQL, EER và thứ tự làm SQL | [17.11E R1 LAB PASS](../database/docs/reviews/17.11E_LAB.md) · Dev HOLD |
+| [DB-17](DB-17.md) | SQL, Docker, Workbench và EER | E.7 R1 đạt trên LAB · E.8 chờ log · Dev HOLD |
 | [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
 | [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · mẫu LAB chưa xác minh SKU nguồn |
 | [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Nhập đầu N đạt trên LAB · API chờ kiểm thử |

@@ -18,6 +18,14 @@
 3. Khi nối API, đọc `handoff/API-08.md`, dòng liên quan trong `docs/08-API/operations.csv` và kiểu tương ứng trong `docs/08-API/schema.graphql`. Tra D1–D7 và mẫu truy vấn ở `handoff/API-INTEGRATION.md`. Kiểm tra phiên bản backend được giao.
 4. Ghi mục tiêu, tiêu chí hoàn thành, tệp dự kiến sửa và chế độ MOCK hoặc API thật. Không đọc toàn bộ PDF, gói ZIP, log hay lịch sử chat mặc định.
 
+## SQL, Docker và quyền bắt đầu tích hợp
+
+- Đọc trạng thái trong [HANDOFF](HANDOFF.md). Khi [Dev 3309 và API](handoff/DB-3309.md) còn HOLD, chỉ làm đúng phần rà soát hoặc mock được giao. Không kết nối MySQL, chạy gói LAB, đổi volume hoặc dùng template Compose làm cấu hình frontend. Số lượt gọi SQL đạt không xác nhận API sẵn sàng.
+- Đọc [phiếu Claude](handoff/CLAUDE-FE.md) theo mã FE. Không lấy dữ liệu từ dump, bảng đối chiếu nguồn, audit hoặc tài khoản LAB làm fixture. Dùng mẫu giả được duyệt. Không ánh xạ trực tiếp tên thủ tục hoặc mã lỗi SQL thành GraphQL.
+- Shop chỉ hiển thị SKU được phép bán qua API công khai. MATCHED nói về nguồn, không thay thế LIVE. Tách giá nguồn, báo giá nhà bán và đơn giá bán. Không tự tính giảm giá hoặc trừ tồn ở trình duyệt.
+- Khi tranh mua, giữ giỏ theo phản hồi dịch vụ, tải lại giá và tồn, không tự tạo giao dịch khác. Khi mất quyền, xóa dữ liệu riêng liên quan và ngừng thao tác ghi. Tách hết phiên với thiếu quyền.
+- Khi gặp điểm thiếu, ghi mã SCR, FR, thao tác API, ví dụ đã lọc và quyết định cần chốt vào [API-08](handoff/API-08.md). Chỉ nối dịch vụ khi có môi trường, hợp đồng và phạm vi thử được giao.
+
 ## 3. Git và cách chạy
 
 - Kiểm tra `git status -sb`, `git branch --show-current` và `git log -1 --oneline` trước khi sửa. Giữ thay đổi và tệp chưa theo dõi của người khác.
