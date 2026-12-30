@@ -1,6 +1,6 @@
 # GEAR_CAlling
 
-> 2026-12-29 | [I5C SQL LAB and API review](handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+> 30/12/2026 · [API đợt 1](handoff/I7A/SPRINT-01.md) · Đã giao 5 truy vấn đọc và kiểm thử resolver cục bộ bằng dữ liệu giả. [SQL LAB](handoff/DB-I5C.md) dùng để đối chiếu. Chưa nối Dev43.
 
 
 **Hybrid PC Commerce · Smart PC Builder · Food & Party Rooms · Gaming Zone**

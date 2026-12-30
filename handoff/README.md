@@ -1,10 +1,12 @@
 # Bàn giao cho nhóm hai người
 
+30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
+
 30/12 · [Phiếu API và QA](I7A/API-QA.md) · [Bảng tiến độ](I7A/API_PROGRESS.csv) · [SQL LAB](DB-I5C.md) · [VIP/Rush nháp sau MVP](../specs/VIP-RUSH-DRAFT.md). Ưu tiên I6I cho ánh xạ và I7A cho đợt một. Các mốc cũ dùng để truy vết.
 
 [Toàn dự án theo 11 nhóm](PROJECT.md) · [Claude và mẫu giao việc](CLAUDE-FE.md) · [62 màn hình](FE-SCREENS.csv) · [Kế hoạch chuyển Dev](DB-3309.md).
 
-28/12 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Mở [CHECKLIST](CHECKLIST.md), tra mã trong [FR-INDEX.csv](FR-INDEX.csv) và đọc bàn giao theo việc.
+28/12 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · tích hợp Dev HOLD**. Mở [CHECKLIST](CHECKLIST.md), tra mã trong [FR-INDEX.csv](FR-INDEX.csv) và đọc bàn giao theo việc.
 
 ## Đối chiếu trước khi bàn giao chính thức
 

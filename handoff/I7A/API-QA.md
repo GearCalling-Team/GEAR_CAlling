@@ -1,6 +1,6 @@
 # Bàn giao cho người thiết kế và kiểm thử API · 30/12/2026
 
-**Bắt đầu với ShopFirstPage.** Nhánh gốc develop tại `7bf25a1` sau PR #17. Có thể rà hợp đồng và chạy mock độc lập. Chờ giao việc trước khi lập trình. Dev43 chỉ đọc, tích hợp API với Dev vẫn HOLD.
+**Bắt đầu với ShopFirstPage.** Nhánh gốc develop tại `7bf25a1` sau PR #17. [Đã giao API đợt 1](SPRINT-01.md) cho thành viên Backend. Có thể lập trình và thử resolver với kho giả cục bộ. Dev43 chỉ đọc, tích hợp API với Dev vẫn HOLD.
 
 ## Xác định đúng bằng chứng
 
@@ -24,7 +24,7 @@ node .\handoff\I7A\test.mjs
 
 Để kiểm tra thủ công, mở [hướng dẫn POST](README.md). Chỉ dùng tài liệu trong [contracts](contracts/) với mock 4017. Không gửi nguyên tệp nhiều truy vấn smoke.graphql. Mẫu mô phỏng so văn bản truy vấn và tên thao tác. Đừng để client tự thêm __typename. X-Mock-Mode chỉ chọn tình huống mẫu.
 
-**Thành viên API** đối chiếu [SDL](../../docs/08-API/schema.graphql) → [Operations60](../API-I6I/Operations60.csv) → [Routes](../API-I6I/Routes.csv). Trả bảng trường, kiểu, null, nguồn dữ liệu, nguồn xác thực, lỗi và điểm thiếu. Sau khi được giao, dùng [hướng dẫn backend](CLAUDE-BE.md) để chạy tài liệu qua server GraphQL với kho dữ liệu giả. Kiểm tra cả lỗi GraphQL trong HTTP 200.
+**Thành viên API** đối chiếu [SDL](../../docs/08-API/schema.graphql) → [Operations60](../API-I6I/Operations60.csv) → [Routes](../API-I6I/Routes.csv). Trả bảng trường, kiểu, null, nguồn dữ liệu, nguồn xác thực, lỗi và điểm thiếu. Dùng [hướng dẫn backend](CLAUDE-BE.md) để chạy tài liệu qua server GraphQL với kho dữ liệu giả. Kiểm tra cả lỗi GraphQL trong HTTP 200.
 
 | ID và tài liệu I7A | Nguồn LAB | Quan sát ở mock | Ca bổ sung qua resolver · NOT_RUN |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Mỗi người gửi một dòng cho mỗi ca. Ví dụ sau là mẫu chưa ch�
 
 | ID / ca | Lớp / nguồn | Commit / lệnh | Mong đợi | Thực tế / kết quả | Bằng chứng / người rà |
 | --- | --- | --- | --- | --- | --- |
-| API-ORD-036 / đọc lặp | Resolver / kho giả | Chờ giao | null cả hai lần, số giỏ không đổi | Chưa chạy / NOT_RUN | Chờ PR |
+| API-ORD-036 / đọc lặp | Resolver / kho giả | Chờ commit | null cả hai lần, số giỏ không đổi | Chưa chạy / NOT_RUN | Chờ PR |
 
 Đính kèm tên tài liệu, biến giả, mã lỗi và phản hồi rút gọn. Loại bỏ thông tin cá nhân, token và cookie. Một người cập nhật [API_PROGRESS](API_PROGRESS.csv) theo [quy ước nhóm](AI_COLLABORATION.md). Giữ FIXTURE, Backend, Frontend, Integrated và Test riêng. Chỉ ghi Integrated=YES khi FE gọi backend được duyệt và đã kiểm UI. Test=PASS cần kết quả cho đúng thao tác và lớp thử.
 

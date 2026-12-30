@@ -1,8 +1,10 @@
 # API-08 · Hợp đồng API Web
 
+30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
+
 30/12 · [Đợt một](I7A/API-QA.md) ưu tiên 5 truy vấn đọc theo I6I. Luồng 6 ví dụ bên dưới có cả thao tác ghi ở đợt sau. [VIP và Rush](../specs/VIP-RUSH-DRAFT.md) mới là đề xuất, giữ nguyên SDL.
 
-> [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. API HOLD, 0/60 resolver đã kiểm thử.
+> [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. Tích hợp Dev HOLD, 0/60 resolver đã kiểm thử.
 
 [Đầu mối theo module](PROJECT.md) · [Claude cần đối chiếu](CLAUDE-FE.md) · [Ánh xạ màn hình và thao tác dự kiến](FE-SCREENS.csv). Với FE-B, rà danh mục và danh sách công khai trước.
 

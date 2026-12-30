@@ -2,6 +2,10 @@
 
 ## 30/12 · Nhận bàn giao trên develop sau PR #17
 
+- [x] Chủ dự án chốt thiết kế SQL + Docker. [Giao API đợt 1](I7A/SPRINT-01.md) cho thành viên Backend với repository giả. Giữ Dev43 chỉ đọc.
+- [ ] Backend · PR danh mục API-CAT-007/008/009, kiểm thử T01–T04.
+- [ ] Backend · PR tài khoản và giỏ API-IAM-001, API-ORD-036, kiểm thử T05–T08.
+
 - [x] Đối chiếu [Dev43 H.6](DB-3309.md), [I5C LAB](DB-I5C.md) và [I6I](API-I6I/README.md). Dev chỉ đọc, API HOLD.
 - [x] [I7A](I7A/API-QA.md) · Đã chạy lại 14/14 ca mock và so 60 ID. 5 FIXTURE, 0/60 resolver có bằng chứng.
 - [ ] API · Bắt đầu API-CAT-007. Ghi trường thiếu, nguồn SQL, quyền và ca âm trước khi thiết kế tiếp product, sku, me, myCart.

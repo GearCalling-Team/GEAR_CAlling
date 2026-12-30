@@ -5,7 +5,7 @@
 ## Nhận việc theo đợt
 
 - Đợt I7A · [Phiếu API và QA](handoff/I7A/API-QA.md) và [prompt FE](handoff/I7A/CLAUDE-FE.md). Nếu được giao thử mock, dùng ShopFirstPage trước, lấy nguyên tài liệu từ contracts và không gửi cookie. Giữ X-Mock-Mode trong client giả lập. Không dùng 14 ca HTTP thay cho kết quả UI.
-- Thành viên Backend dùng [phiếu riêng](handoff/I7A/CLAUDE-BE.md). Giữ phạm vi FE của phiên này. [VIP/Rush](specs/VIP-RUSH-DRAFT.md) đang chờ duyệt, chưa thêm trường, màn hình hoặc dữ liệu mẫu.
+- Thành viên Backend dùng [phiếu riêng](handoff/I7A/CLAUDE-BE.md) cho [đợt 1 đã giao](handoff/I7A/SPRINT-01.md). Giữ phạm vi FE của phiên này. [VIP/Rush](specs/VIP-RUSH-DRAFT.md) đang chờ duyệt, chưa thêm trường, màn hình hoặc dữ liệu mẫu.
 
 ## 1. Vai trò và giới hạn
 
@@ -25,7 +25,7 @@
 
 ## SQL, Docker và quyền bắt đầu tích hợp
 
-- Đọc trạng thái trong [HANDOFF](HANDOFF.md). Khi [Dev43 chỉ đọc và API HOLD](handoff/DB-3309.md), chỉ làm đúng phần rà soát hoặc mock được giao. Không kết nối MySQL, chạy gói LAB, đổi volume hoặc dùng template Compose làm cấu hình frontend. Số lượt gọi SQL đạt không xác nhận API sẵn sàng.
+- Đọc trạng thái trong [HANDOFF](HANDOFF.md). Khi [Dev43 chỉ đọc và kết nối Dev HOLD](handoff/DB-3309.md), chỉ làm đúng phần rà soát hoặc mock được giao. Không kết nối MySQL, chạy gói LAB, đổi volume hoặc dùng template Compose làm cấu hình frontend. Số lượt gọi SQL đạt không xác nhận API sẵn sàng.
 - Đọc [phiếu Claude](handoff/CLAUDE-FE.md) theo mã FE. Không lấy dữ liệu từ dump, bảng đối chiếu nguồn, audit hoặc tài khoản LAB làm fixture. Dùng mẫu giả được duyệt. Không ánh xạ trực tiếp tên thủ tục hoặc mã lỗi SQL thành GraphQL.
 - Shop chỉ hiển thị SKU được phép bán qua API công khai. MATCHED nói về nguồn, không thay thế LIVE. Tách giá nguồn, báo giá nhà bán và đơn giá bán. Không tự tính giảm giá hoặc trừ tồn ở trình duyệt.
 - Khi tranh mua, giữ giỏ theo phản hồi dịch vụ, tải lại giá và tồn, không tự tạo giao dịch khác. Khi mất quyền, xóa dữ liệu riêng liên quan và ngừng thao tác ghi. Tách hết phiên với thiếu quyền.

@@ -1,8 +1,10 @@
 # API ↔ Web · Phiếu đối chiếu 28/12/2026
 
+30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
+
 **Cập nhật 30/12** · Dùng [I6I](API-I6I/README.md) và [phiếu I7A](I7A/API-QA.md) cho đợt một. 60 thao tác có chứng cứ SQL một phần. Bảng 47/13, 6 ví dụ và các khoảng trống dưới đây thuộc lần đối chiếu 28/12. Giữ D1–D7 để rà nghiệp vụ. Không dùng bảng cũ để chọn đường gọi mới.
 
-**REVIEW ONLY · API_PENDING**. Rà thiết kế trong lúc [Dev và API HOLD](DB-3309.md). Chưa có resolver hoặc địa chỉ dịch vụ được kiểm chứng. Ví dụ chỉ dùng để đối chiếu.
+**Ghi chú lịch sử ngày 28/12**. Rà thiết kế trong lúc [kết nối Dev HOLD](DB-3309.md). Chưa có resolver hoặc địa chỉ dịch vụ được kiểm chứng. Ví dụ chỉ dùng để đối chiếu.
 
 ## Tra cứu theo ID
 

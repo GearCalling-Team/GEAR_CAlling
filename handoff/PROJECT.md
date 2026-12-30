@@ -1,8 +1,10 @@
 # GEAR_CAlling · Bàn giao toàn dự án
 
+30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
+
 30/12 · [API và QA đợt một](I7A/API-QA.md) · [Tiến độ 60 thao tác](I7A/API_PROGRESS.csv). Tách [VIP và Rush](../specs/VIP-RUSH-DRAFT.md) khỏi 11 nhóm và số FR hiện tại.
 
-28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Ưu tiên đối chiếu SQL, EER và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
+28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · tích hợp Dev HOLD**. Ưu tiên đối chiếu SQL, EER và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
 
 ## Nhận việc trong một phiên
 
