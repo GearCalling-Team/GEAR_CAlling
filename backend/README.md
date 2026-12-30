@@ -2,6 +2,12 @@
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ ba truy vấn công khai của Shop. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
 
+## Chạy nhanh trên Windows
+
+Cài Node.js 24 kèm npm. Nhấp đúp **Run-Local.cmd** trong thư mục backend. Nếu thiếu Express, tệp này chạy npm ci --ignore-scripts với package-lock.json. Lần đầu cần mạng để tải các gói. Nếu đã cài gói, có thể dùng `npm --prefix backend run local` từ gốc dự án.
+
+Lệnh mở server trên 127.0.0.1 cổng 4018, kiểm tra /health, /ready và gửi ShopFirstPage bằng POST. Cửa sổ hiển thị 9 sản phẩm mẫu và PASS. Giữ cửa sổ mở để dùng API, nhấn Ctrl+C để dừng. Nếu đã có server chạy, lệnh chỉ kiểm tra rồi thoát và giữ server cũ. Nếu ứng dụng khác chiếm cổng, hãy đổi PORT. Mở /graphql bằng thanh địa chỉ gửi GET nên sẽ thấy 405.
+
 ## Chạy từ thư mục gốc
 
 Dùng Node 24 như trong .nvmrc và npm. Chạy trên nhánh feature/api-01-shop-read hoặc develop sau khi PR được hợp nhất.
@@ -25,10 +31,10 @@ Invoke-RestMethod -Uri "$base/health"
 Invoke-RestMethod -Uri "$base/ready"
 $body = @{
     operationName = 'ShopFirstPage'
-    query = Get-Content -LiteralPath '.\handoff\I7A\contracts\ShopFirstPage.graphql' -Raw
+    query = [IO.File]::ReadAllText((Resolve-Path '.\handoff\I7A\contracts\ShopFirstPage.graphql').Path)
     variables = @{}
 } | ConvertTo-Json -Depth 5
-$result = Invoke-RestMethod -Uri "$base/graphql" -Method Post -ContentType 'application/json' -Body $body
+$result = Invoke-RestMethod -Uri "$base/graphql" -Method Post -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 10
 if ($result.errors -or $result.data.products.items.Count -ne 9 -or $result.data.products.pageInfo.totalCount -ne 10) {
     throw 'ShopFirstPage failed'
 }

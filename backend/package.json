@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node src/server.js",
+    "local": "node src/server.js --shop",
     "dev": "node --watch src/server.js",
     "test": "node --test",
     "test:mock": "node ../handoff/I7A/test.mjs"
