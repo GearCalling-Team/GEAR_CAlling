@@ -1,10 +1,13 @@
 # Trạng thái MySQL · 28/12/2026
 
-**[E.7 R1 LAB PASS](reviews/17.12E_LAB.md)** · A kiểm kê Dev 42 bảng, B sao lưu và thử phục hồi. C–E chạy cách ly. LAB hiện có 43 bảng lõi, 267 cột lõi và 64 thủ tục. E.8 chờ log. [Dev và API HOLD](../../handoff/DB-3309.md). Các bảng bên dưới lưu lịch sử đến O.
+> 2026-12-29 | [I5C SQL LAB and API review](../../handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
 
-**Dev HOLD** · Đối chiếu chỉ đọc tại 17.9.4A/K và bản sao mới L giữ mốc 42 bảng. [Bảng so sánh Dev, J và O](reviews/17.9.4O_LAB.md) ghi kết quả phục hồi và kiểm thử dịch vụ đến 21/12. Mốc 252 cột và 67 CHECK ở [17.8.3A](reviews/17.8.3A_LAB.md) thuộc bản thử cũ. Lần cập nhật tài liệu này không chạy lệnh trên Dev.
 
-## Đối chiếu cấu trúc
+[H.6 đạt](reviews/17.12H_DEV43.md) · MySQL 8.0.46, 43 bảng lõi, 267 cột, 73 FK, 64 thủ tục và 9 hàm trên 6 schema. **Dev43 chỉ đọc · API HOLD**.
+
+## Lịch sử trước H.3 · Các bảng và tên container bên dưới thuộc các lần thử cũ
+
+### Đối chiếu cấu trúc cũ
 
 | Thành phần | DDL trong Git tại `f318a4b` | Dev và bằng chứng |
 |---|---:|---|
@@ -20,7 +23,7 @@ Dấu gạch ngang là hạng mục không so sánh với DDL trong bảng này.
 
 ## Kết nối và SP01
 
-Workbench trên Windows kết nối tới `127.0.0.1:3309`. Container `gear-calling-mysql` lắng nghe cổng 3306. Schema được kiểm tra là `gear_calling_dev`. Hai phiên có cùng UUID máy chủ. Nhóm chỉ lưu kết quả so sánh.
+Tại 17.8.1, Workbench dùng `gear-calling-mysql` trên cổng 3309. H.3 đã thay đích này bằng `gear-calling-mysql-dev43`.
 
 | Phiên MySQL | SP01 trong metadata 17.8.1 | Lần thử gọi trước đó |
 |---|---|---|

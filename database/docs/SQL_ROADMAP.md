@@ -1,8 +1,11 @@
 # Lộ trình SQL · Workbench và Docker Desktop
 
+> 2026-12-29 | [I5C SQL LAB and API review](../../handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
 [12 nhóm và thứ tự chuyển Dev 3309](../../handoff/DB-3309.md) · Ưu tiên SQL và Docker trước API.
 
-**28/12/2026** · [Từ 17.11F đến 17.12E.7 R1](reviews/17.12E_LAB.md) · E.8 chờ báo cáo. 17.13–15 chưa triển khai. [Nhật ký](CHANGELOG.md). Các mục dưới ghi kế hoạch và mốc thử lịch sử.
+**28/12/2026** · [Dev43 đã chuyển và thử phục hồi](reviews/17.12H_DEV43.md). Tiếp theo đối chiếu SQL, Workbench, EER và Compose. API HOLD. Các mục dưới lưu kế hoạch cũ.
 
 ## 17.8.2 · Danh mục và PC Builder
 

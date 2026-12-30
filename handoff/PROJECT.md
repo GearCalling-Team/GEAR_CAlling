@@ -1,6 +1,6 @@
 # GEAR_CAlling · Bàn giao toàn dự án
 
-28/12/2026 · Mốc [PR #13](https://github.com/GearCalling-Team/GEAR_CAlling/pull/13) tại `6eb46a6`. **[LAB E.7 R1 đạt](../database/docs/reviews/17.12E_LAB.md), E.8 chờ xác nhận. Dev và API HOLD.** Ưu tiên hoàn thiện SQL và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
+28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Ưu tiên đối chiếu SQL, EER và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
 
 ## Nhận việc trong một phiên
 

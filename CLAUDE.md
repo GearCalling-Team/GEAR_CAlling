@@ -20,7 +20,7 @@
 
 ## SQL, Docker và quyền bắt đầu tích hợp
 
-- Đọc trạng thái trong [HANDOFF](HANDOFF.md). Khi [Dev 3309 và API](handoff/DB-3309.md) còn HOLD, chỉ làm đúng phần rà soát hoặc mock được giao. Không kết nối MySQL, chạy gói LAB, đổi volume hoặc dùng template Compose làm cấu hình frontend. Số lượt gọi SQL đạt không xác nhận API sẵn sàng.
+- Đọc trạng thái trong [HANDOFF](HANDOFF.md). Khi [Dev43 chỉ đọc và API HOLD](handoff/DB-3309.md), chỉ làm đúng phần rà soát hoặc mock được giao. Không kết nối MySQL, chạy gói LAB, đổi volume hoặc dùng template Compose làm cấu hình frontend. Số lượt gọi SQL đạt không xác nhận API sẵn sàng.
 - Đọc [phiếu Claude](handoff/CLAUDE-FE.md) theo mã FE. Không lấy dữ liệu từ dump, bảng đối chiếu nguồn, audit hoặc tài khoản LAB làm fixture. Dùng mẫu giả được duyệt. Không ánh xạ trực tiếp tên thủ tục hoặc mã lỗi SQL thành GraphQL.
 - Shop chỉ hiển thị SKU được phép bán qua API công khai. MATCHED nói về nguồn, không thay thế LIVE. Tách giá nguồn, báo giá nhà bán và đơn giá bán. Không tự tính giảm giá hoặc trừ tồn ở trình duyệt.
 - Khi tranh mua, giữ giỏ theo phản hồi dịch vụ, tải lại giá và tồn, không tự tạo giao dịch khác. Khi mất quyền, xóa dữ liệu riêng liên quan và ngừng thao tác ghi. Tách hết phiên với thiếu quyền.

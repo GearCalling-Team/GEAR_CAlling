@@ -1,8 +1,11 @@
 # Bàn giao cho nhóm hai người
 
+> 2026-12-29 | [I5C SQL LAB and API review](DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
 [Toàn dự án theo 11 nhóm](PROJECT.md) · [Claude và mẫu giao việc](CLAUDE-FE.md) · [62 màn hình](FE-SCREENS.csv) · [Kế hoạch chuyển Dev](DB-3309.md).
 
-**28/12 · E.7 R1 đạt trên LAB, E.8 chờ log. Dev và API HOLD.** Mở [CHECKLIST](CHECKLIST.md), tra mã trong [FR-INDEX.csv](FR-INDEX.csv) và đọc đúng bàn giao theo việc. [Kế hoạch 23/12](PLAN-2026-12-23.md) là lịch sử.
+28/12 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Mở [CHECKLIST](CHECKLIST.md), tra mã trong [FR-INDEX.csv](FR-INDEX.csv) và đọc bàn giao theo việc.
 
 ## Đối chiếu trước khi bàn giao chính thức
 
@@ -15,7 +18,7 @@
 | Mã | Phạm vi | Điểm dừng |
 | --- | --- | --- |
 | [SYNC-01-09](SYNC-01-09.md) | Đồng bộ đặc tả và quyết định | PR #7 đã merge · còn chênh phiên bản |
-| [DB-17](DB-17.md) | SQL, Docker, Workbench và EER | E.7 R1 đạt trên LAB · E.8 chờ log · Dev HOLD |
+| [DB-17](DB-17.md) | SQL, Docker, Workbench và EER | E.8 LAB đạt · H.6 đạt · Dev43 chỉ đọc |
 | [SHOP-03](SHOP-03.md) | Shop v0.3 và từ điển CAT-02 | Đã duyệt 01–11 · 12 hoãn |
 | [CAT-02-11](CAT-02-11.md) | Card mạng bán lẻ và máy sẵn có | Đã duyệt hướng kiểm tra · mẫu LAB chưa xác minh SKU nguồn |
 | [OPS-005](OPS-005.md) | Nhập kho và đối soát theo SKU | Nhập đầu N đạt trên LAB · API chờ kiểm thử |

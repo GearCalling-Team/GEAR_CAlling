@@ -1,6 +1,9 @@
 # MySQL · GEAR_CAlling
 
-**28/12/2026 · Dev 3309 và API HOLD** · [E.7 R1 đã đạt trên LAB](docs/reviews/17.12E_LAB.md), E.8 chờ log. Dev tại 17.12A giữ 42 bảng. Xem [điều kiện theo nhóm](../handoff/DB-3309.md).
+> 2026-12-29 | [I5C SQL LAB and API review](../handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
+28/12/2026 · [Dev43 và phục hồi H.6](docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Xem [12 nhóm điều kiện](../handoff/DB-3309.md).
 
 | Cần tra cứu | Tài liệu |
 |---|---|

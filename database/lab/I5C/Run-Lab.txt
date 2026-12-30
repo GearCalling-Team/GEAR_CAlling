@@ -1,0 +1,51 @@
+param([string]$Root = (Get-Location).Path, [string]$OutputBase)
+$ErrorActionPreference = 'Stop'
+if (!$OutputBase) { $OutputBase = Join-Path $env:TEMP ('GEAR5C_' + [guid]::NewGuid().ToString('N')) }
+$lab = Join-Path $Root 'base'
+$tests = Join-Path $Root 'modules'
+$manifest = Join-Path $Root 'files.sha256'
+$entries = @(Get-Content -LiteralPath $manifest)
+if ($entries.Count -ne 142 -or @(Get-ChildItem -LiteralPath $Root -Recurse -Force -File).Count -ne 143) { throw 'Unexpected package count. Extract into a new directory.' }
+$seen = @{}
+foreach ($line in $entries) {
+    if ($line -cnotmatch '^([0-9a-f]{64})  ([a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*)$') { throw 'Bad manifest line' }
+    $digest=$Matches[1]
+    $name=$Matches[2]
+    if ($seen.ContainsKey($name) -or ($name -split '/') -contains '..' -or $name -eq 'files.sha256') { throw 'Unexpected manifest path' }
+    $seen[$name]=1
+    if ((Get-FileHash -LiteralPath (Join-Path $Root $name)).Hash -ne $digest) { throw "File mismatch $name" }
+}
+Write-Host 'Verified 143 files. Starting offline disposable MySQL LAB.'
+$endpoint = docker context inspect --format '{{.Endpoints.docker.Host}}'
+if ($LASTEXITCODE -ne 0 -or $endpoint -notmatch '^npipe:/' -or ($env:DOCKER_HOST -and $env:DOCKER_HOST -notmatch '^npipe:/')) { throw 'Use local Docker Desktop.' }
+$image = docker image inspect --format '{{.Id}}' mysql:8.0.46
+if ($LASTEXITCODE -ne 0 -or $image -cnotmatch '^sha256:[a-f0-9]{64}$') { throw 'Local MySQL image unavailable.' }
+$log = @(docker run --rm --init --pull=never --network none --tmpfs /var/lib/mysql:rw,size=1g --tmpfs /tmp:rw,mode=1777,size=256m --mount "type=bind,source=$lab,target=/i2,readonly" --mount "type=bind,source=$tests,target=/kit,readonly" --entrypoint /bin/bash $image /kit/workflow.sh)
+$rc = $LASTEXITCODE
+$log | Set-Content -LiteralPath "$OutputBase.full.txt" -Encoding utf8
+if ($rc -ne 0) {
+    $why = @($log -cmatch '^(FAIL|STOP |ERROR [0-9]+ )' | Select-Object -Last 4)
+    throw "LAB exit $rc $why"
+}
+$phase = 'Evidence'
+foreach ($mark in @((Get-Content -LiteralPath "$lab\expected.txt") -cnotmatch '^I2D ')) {
+    if ($log -cnotcontains $mark) { throw "Baseline mismatch $mark" }
+}
+foreach ($mark in @('I2I catalog PASS','I2I market PASS','I2I mapping PASS','E8 services PASS','E8 inventory PASS','E8 checkout PASS','E8 return PASS','E8_fk 73/73 PASS','E8_integrity 41/41 PASS','E8 final PASS','I2I workflow PASS','I4B isolation PASS','I4B shop PASS','I4B prepared PASS','I4B me PASS','I4B cart PASS','I4B_final 73/73 PASS','I4B_final 41/41 PASS','I4B final PASS','I4C isolation PASS','I4C room cart PASS','I4C polls PASS','I4C rollback PASS','I4C approval PASS','I4C_final 73/73 PASS','I4C_final 41/41 PASS','I4C final PASS','I4D isolation PASS','I4D status PASS','I4D_final 73/73 PASS','I4D_final 41/41 PASS','I4D final PASS','I4E pending PASS','I4E rollback PASS','I4E sale PASS','I4E_final 73/73 PASS','I4E_final 41/41 PASS','I4E final PASS','I4F roles PASS','I4F pages PASS','I4F_final 73/73 PASS','I4F_final 41/41 PASS','I4F final PASS','I4G access PASS','I4G rollback PASS','I4G progression PASS','I4G sales PASS','I4G_final 73/73 PASS','I4G_final 41/41 PASS','I4G final PASS','I4H access PASS','I4H preview PASS','I4H versions PASS','I4H clone PASS','I4H_final 73/73 PASS','I4H_final 41/41 PASS','I4H final PASS','I4I access PASS','I4I validation PASS','I4I finish PASS','I4I board PASS','I4I_final 73/73 PASS','I4I_final 41/41 PASS','I4I final PASS','I4J access PASS','I4J guards PASS','I4J rollback PASS','I4J cart PASS','I4J_final 73/73 PASS','I4J_final 41/41 PASS','I4J final PASS','I4K access PASS','I4K catalog PASS','I4K cases PASS','I4K_final 73/73 PASS','I4K_final 41/41 PASS','I4K final PASS','I4L access PASS','I4L rollback PASS','I4L race PASS','I4L revoke PASS','I4L_final 73/73 PASS','I4L_final 41/41 PASS','I4L final PASS','I4M access PASS','I4M address PASS','I4M fees PASS','I4M_final 73/73 PASS','I4M_final 41/41 PASS','I4M final PASS','I4N access PASS','I4N totals PASS','I4N binding PASS','I4N changes PASS','I4N_final 73/73 PASS','I4N_final 41/41 PASS','I4N final PASS','I5A access PASS','I5A rollback PASS','I5A declined PASS','I5A races PASS','I5A_final 73/73 PASS','I5A_final 41/41 PASS','I5A final PASS','I5B empty PASS','I5B before PASS','I5B after PASS','I5B stable PASS','I5B final PASS')) {
+    if (@($log -ceq $mark).Count -ne 1) { throw "Missing or duplicate $mark" }
+}
+if (@($log -ceq 'TRIGGER_SHA 756bf60c3e21918d00b0f8374c984a307506c4e91d28d96b111b8af3a104889d').Count -ne 15) { throw 'Trigger proof differs.' }
+$params = @($log -cmatch "^I5BSIG`t")
+$objects = @($params | ForEach-Object { ($_ -split "`t")[1,2] -join '.' } | Sort-Object -Unique)
+if ($objects.Count -ne 81) { throw 'Missing parameter inventory.' }
+(@("schema`tprocedure`tposition`tmode`tparameter`ttype") + @($params | ForEach-Object { $_.Substring(7) })) | Set-Content -LiteralPath "$OutputBase.signatures.tsv" -Encoding utf8
+$expected = @(Get-Content -LiteralPath (Join-Path $Root 'reference.tsv') -Encoding UTF8)
+$actual = @(Get-Content -LiteralPath "$OutputBase.signatures.tsv" -Encoding UTF8)
+if ($actual.Count -ne $expected.Count) { throw 'Signature row count changed' }
+for ($i=0; $i -lt $expected.Count; $i++) {
+    if (![string]::Equals($expected[$i],$actual[$i],[StringComparison]::Ordinal)) { throw "Procedure signature mismatch at row $($i+1)" }
+}
+Write-Host "I5C signatures MATCH 81/81 | $($actual.Count-1) rows"
+Write-Host "Local $OutputBase.signatures.tsv"
+Write-Host 'GEAR_DB_1712I5C_REPLAY_PASS'
+return 'I5C_OK'

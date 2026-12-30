@@ -1,0 +1,16 @@
+CREATE USER 'receipt_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'movement_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'order_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'checkout_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'party_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'cart_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'catalog_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'session_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'iam_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 's_social_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 's_play_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'u_member_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'u_auth_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'w_login_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'w_link_owner'@'localhost' ACCOUNT LOCK;
+CREATE USER 'y_catalog_owner'@'localhost' ACCOUNT LOCK;

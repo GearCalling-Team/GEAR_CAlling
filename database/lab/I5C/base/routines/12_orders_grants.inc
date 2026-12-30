@@ -1,0 +1,20 @@
+-- The new service account has only the public entry point.
+GRANT SELECT (account_id,token_hash,created_at,expires_at,revoked_at) ON gear_calling_dev.sessions TO 'order_owner'@'localhost';
+GRANT SELECT (id,status,email_verified_at) ON gear_calling_dev.accounts TO 'order_owner'@'localhost';
+GRANT SELECT (account_id,role_id) ON gear_calling_dev.account_roles TO 'order_owner'@'localhost';
+GRANT SELECT (id,code) ON gear_calling_dev.roles TO 'order_owner'@'localhost';
+GRANT SELECT (id,code) ON gear_calling_dev.permissions TO 'order_owner'@'localhost';
+GRANT SELECT (permission_id,role_id) ON gear_calling_dev.role_permissions TO 'order_owner'@'localhost';
+GRANT SELECT (account_id,permission_id,effect) ON gear_calling_dev.account_permissions TO 'order_owner'@'localhost';
+GRANT SELECT, UPDATE(version,state,sim_voided_at) ON gear_calling_dev.orders TO 'order_owner'@'localhost';
+GRANT SELECT(id,buyer_id,state,sim_result) ON gear_calling_dev.checkout_attempts TO 'order_owner'@'localhost';
+GRANT SELECT ON gear_calling_dev.order_lines TO 'order_owner'@'localhost';
+GRANT SELECT ON gear_calling_dev.combo_parts TO 'order_owner'@'localhost';
+GRANT SELECT(id,status,product_id) ON gear_calling_dev.skus TO 'order_owner'@'localhost';
+GRANT SELECT(id,kind) ON gear_calling_dev.products TO 'order_owner'@'localhost';
+GRANT SELECT ON gear_calling_dev.stock_sale_allocations TO 'order_owner'@'localhost';
+GRANT SELECT,UPDATE(version) ON gear_calling_dev.inventory TO 'order_owner'@'localhost';
+GRANT INSERT ON gear_calling_dev.order_history TO 'order_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.post_move TO 'order_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.order_stock TO 'order_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.order_stock TO 'order_api'@'%';

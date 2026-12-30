@@ -1,5 +1,8 @@
 # GEAR_CAlling
 
+> 2026-12-29 | [I5C SQL LAB and API review](handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
 **Hybrid PC Commerce · Smart PC Builder · Food & Party Rooms · Gaming Zone**
 
 GEAR_CAlling is a hybrid web platform that connects technology shopping, custom PC building, group food ordering and casual gaming in one experience.
@@ -81,7 +84,7 @@ The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10
 
 [Project handoff](handoff/PROJECT.md) · [Current checklist](handoff/CHECKLIST.md) · [Claude frontend tasks](handoff/CLAUDE-FE.md) · [API review](handoff/API-INTEGRATION.md)
 
-[SQL and Compose rehearsal 17.12E.7 R1](database/docs/reviews/17.12E_LAB.md) passed in isolation. E.8 is awaiting a run report. [Migration to Docker Dev](handoff/DB-3309.md) remains on hold. The team is reviewing the GraphQL contract and screen mapping. Application integration and end-to-end tests remain unverified.
+[Dev43 backup and isolated restore](database/docs/reviews/17.12H_DEV43.md) passed on 28 December 2026. Local MySQL on port 3309 now serves 43 core tables in read-only mode. [API handoff](handoff/DB-3309.md) remains on hold. Web integration and end-to-end tests remain unverified.
 
 ## Legacy source strategy
 

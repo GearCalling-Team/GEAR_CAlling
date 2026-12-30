@@ -1,12 +1,15 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-Cập nhật 28/12 từ develop `6eb46a6`. [Bàn giao toàn dự án](PROJECT.md) · [Kế hoạch 23/12](PLAN-2026-12-23.md) đã lưu lịch sử. SQL và Docker tiếp tục trên LAB. **Dev và API HOLD**.
+> 2026-12-29 | [I5C SQL LAB and API review](DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
+28/12 · [Bàn giao toàn dự án](PROJECT.md) · **Dev43 chỉ đọc · API HOLD**.
 
 ## Ngày 28/12 · SQL trước khi bàn giao API
 
 - [x] Đã đối chiếu [17.11F–H, 17.12A–D và E.1–E.7 R1](../database/docs/reviews/17.12E_LAB.md). E.7 R1 đạt trên Compose cách ly.
 - [x] Đã ghi điều kiện của 12 nhóm và các điểm ảnh hưởng đến Claude. Chưa chấm tỷ lệ.
-- [ ] DB-17 · Đối chiếu báo cáo ngắn E.8. Nếu STOP, ghi bước lỗi và giữ bằng chứng riêng. Chưa dùng kỳ vọng làm kết quả.
+- [x] DB-17 · Đã đối chiếu log E.8 và các mốc chuyển cổng, restart, phục hồi đến [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md).
 - [ ] QA-10 · Gắn yêu cầu bắt buộc và bằng chứng cho từng nhóm. Rà quyền sau thu hồi, tranh mua, mã giảm và hoàn một phần.
 - [ ] SHOP-03 · Chốt dữ liệu được nhập. Xử lý 15 mẫu nguồn chờ, gồm hai mẫu cần so hãng. Không nâng DRAFT chỉ vì đã ghép mã.
 - [ ] FE-B · Rà giá bán, báo giá, trạng thái SKU và tồn chưa biết. Chờ giao code và hợp đồng dịch vụ.
@@ -29,7 +32,7 @@ Cập nhật 28/12 từ develop `6eb46a6`. [Bàn giao toàn dự án](PROJECT.md
 | [ORD-001](ORD-001.md) | D6 về phí, báo giá, gửi lại và kết quả theo chủ | — / — | Chờ rà |
 | [SHOP-03](SHOP-03.md) | Phân biệt E r4, 13 SSD cần căn cứ và mẫu 17.11. Trình khảo sát trước dữ liệu mới | — / — | Chưa duyệt nhập |
 | [QA-10](FE-ACCEPTANCE.md) | So W01–W14 với FR và quyền. Giữ riêng 15 ca Web trước đây | — / — | NOT_RUN |
-| [DB-17](DB-3309.md) | E.8 chờ log. Duyệt danh mục đích, bản sao, phương án dừng ghi và quay lui trước 17.13 | — / — | Dev HOLD |
+| [DB-17](DB-3309.md) | Rà chênh lệch Git 37 bảng, EER 42 bảng và Dev43. Kiểm tra khả năng dựng mới từ mã nguồn. | — / — | Chờ đối chiếu |
 
 ## Khi nhận và trả việc
 
