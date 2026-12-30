@@ -1,14 +1,22 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
+**31/12 · BE-01** · [Kế hoạch Backend 3 tuần](I7A/BACKEND-PLAN.md) · [Checklist từng ngày](I7A/BACKEND-CHECKLIST.md) · [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) đã có 7/7 bài kiểm thử cho server và 3 truy vấn Shop trên nguồn giả. Chờ rà PR, giữ Dev43 chỉ đọc. Các ghi chú bên dưới là mốc trước BE-01.
+
+## 31/12 · Rà server và danh mục
+
+- [x] Đưa lịch 04–22/01 lên Git, gồm 9 ngày triển khai và 3 thứ Sáu kiểm thử.
+- [x] Làm trước BE-01 trên feature/api-01-shop-read. Đã chạy T01–T04 với kho dữ liệu giả, chưa tích hợp SQL hay Web.
+- [ ] Rà [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) trên máy nhóm và ghi kết quả vào [checklist](I7A/BACKEND-CHECKLIST.md).
+
 ## 30/12 · Nhận bàn giao trên develop sau PR #17
 
 - [x] Chủ dự án chốt thiết kế SQL + Docker. [Giao API đợt 1](I7A/SPRINT-01.md) cho thành viên Backend với repository giả. Giữ Dev43 chỉ đọc.
-- [ ] Backend · PR danh mục API-CAT-007/008/009, kiểm thử T01–T04.
+- [x] Backend · Mở PR danh mục API-CAT-007/008/009, kiểm thử T01–T04.
 - [ ] Backend · PR tài khoản và giỏ API-IAM-001, API-ORD-036, kiểm thử T05–T08.
 
 - [x] Đối chiếu [Dev43 H.6](DB-3309.md), [I5C LAB](DB-I5C.md) và [I6I](API-I6I/README.md). Dev chỉ đọc, API HOLD.
 - [x] [I7A](I7A/API-QA.md) · Đã chạy lại 14/14 ca mock và so 60 ID. 5 FIXTURE, 0/60 resolver có bằng chứng.
-- [ ] API · Bắt đầu API-CAT-007. Ghi trường thiếu, nguồn SQL, quyền và ca âm trước khi thiết kế tiếp product, sku, me, myCart.
+- [ ] API · Rà API-CAT-007. Ghi trường thiếu, nguồn SQL, quyền và ca âm trước khi thiết kế tiếp product, sku, me, myCart.
 - [ ] FE · Rà ShopFirstPage cùng người làm API. Khi được giao, thử client mock theo [hướng dẫn FE](I7A/CLAUDE-FE.md).
 - [ ] QA · Ghi ca theo lớp, SHA và bằng chứng. Chủ dự án hợp nhất [bảng tiến độ](I7A/API_PROGRESS.csv).
 - [ ] DB · Rà chênh lệch Dev và LAB, quyền đọc còn thiếu, EER và phục hồi. Không mở ghi Dev.
