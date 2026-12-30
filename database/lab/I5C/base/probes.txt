@@ -1,0 +1,4 @@
+e4.cnf|CALL gear_service.coupon_save(NULL,NULL,NULL,NULL,NULL,NULL)
+e5.cnf|CALL gear_service.retailer_save(NULL,NULL,NULL,NULL,NULL)
+e5.cnf|CALL gear_service.offer_save(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+e6.cnf|CALL gear_service.source_map_save(NULL,NULL,NULL,NULL,NULL,NULL,NULL)

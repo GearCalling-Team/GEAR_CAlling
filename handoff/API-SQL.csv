@@ -1,0 +1,61 @@
+﻿API ID,Root,Field,Luồng đầu,Quyền dự thảo Git,FR rút gọn từ Git,Tham chiếu LAB,Cần đối chiếu,Resolver
+API-IAM-001,Q,me,1,Authenticated self,"IAM-003,004,005",-,"Guest null, phiên lỗi bị từ chối. session_list không trả hồ sơ.",NOT_RUN
+API-IAM-002,M,register,,Guest,IAM-002,enroll_member,LAB giới hạn Gmail và chưa cấp phiên. Xác định bước xác minh.,NOT_RUN
+API-IAM-003,M,login,,Guest,"IAM-003,006",credential_snapshot open_session,Backend xác thực mật khẩu trước khi cấp phiên. Chốt cookie và thời hạn.,NOT_RUN
+API-IAM-004,M,logout,,Authenticated self,IAM-003,session_logout,Phân biệt CURRENT và ALL. Xóa cache riêng của phiên.,NOT_RUN
+API-IAM-005,M,setAccountRole,,Admin,IAM-005,-,Thay quyền kho từng người không tương đương gán vai trò.,NOT_RUN
+API-CAT-006,Q,categories,,Public,"CAT-001,003",-,"Cần truy vấn đọc công khai, không gọi thủ tục ghi.",NOT_RUN
+API-CAT-007,Q,products,2,Public,"CAT-002,003,004,005;IAM-001",vw_product_catalog,"Lọc LIVE trước đếm, tách Shop khỏi Food, chốt khả dụng và phân trang SKU.",NOT_RUN
+API-CAT-008,Q,product,3,Public,"CAT-002,004,005",vw_product_catalog vw_sku_detail,"Thiếu slug, description. Giới hạn trường công khai và SKU LIVE.",NOT_RUN
+API-CAT-009,Q,sku,,Public,"CAT-002,004,005",vw_sku_detail,Che giá vốn và tồn chi tiết. Xử lý ẩn và giá chưa duyệt.,NOT_RUN
+API-CAT-010,M,saveProduct,,Admin,CAT-001,catalog_draft,"Tạo đồng thời mẫu và SKU. Chốt sửa mẫu có sẵn, xung đột slug.",NOT_RUN
+API-CAT-011,M,saveSku,,Admin,"CAT-001,002,005",catalog_draft,Thiếu đường rõ ràng để thêm biến thể cho mẫu cũ hoặc sửa specs.,NOT_RUN
+API-CAT-012,M,publishSku,,Admin,"CAT-001,005,006",catalog_status combo_status,"Rẽ theo loại SKU. HIDDEN không gửi giá mới, LIVE phải duyệt giá và phiên bản.",NOT_RUN
+API-PCB-013,Q,myBuilds,,Member own,"PCB-005,007;IAM-004",vw_build_summary,Lọc chủ từ phiên trước khi đếm.,NOT_RUN
+API-PCB-014,Q,build,,Member own,"PCB-005,007;IAM-004",sp_get_build_details,Đọc theo phiên bản và chủ. Chốt ánh xạ từ buildId.,NOT_RUN
+API-PCB-015,Q,checkBuild,,Member,"PCB-001,002,003,004,006",sp_validate_build_data,"SDL nhận items, LAB nhận phiên bản. Cần kiểm tra cấu hình chưa lưu.",NOT_RUN
+API-PCB-016,M,saveBuild,,Member own,"PCB-005,007",build_save,Phân biệt bản mới và nối phiên bản. Chuyển baseVersionId sang điều kiện SQL phù hợp.,NOT_RUN
+API-PCB-017,M,addBuildToCart,,Member own,PCB-006;CAT-006;ORD-001,build_to_cart,"Giỏ cá nhân trước. Kiểm tra giá, tồn, tương thích và giỏ phòng riêng.",NOT_RUN
+API-FOD-018,Q,foodMenu,,Public,FOD-002;IAM-001,vw_food_menu vw_food_combo_details,Chốt cách hiển thị giới hạn theo nguyên liệu dùng chung.,NOT_RUN
+API-FOD-019,M,setFoodLine,,Member own or room member,"FOD-003,004;ORD-001",cart_set_line room_item,Chọn đúng giỏ và giá đã xem. Không giữ hàng.,NOT_RUN
+API-FOD-020,M,saveCombo,,Admin,"FOD-001,005",combo_draft combo_status,ComboInput thiếu thuộc tính tạo mới. Tách sửa công thức và duyệt bán.,NOT_RUN
+API-FOD-021,Q,foodPolls,,Room member,FOD-006,-,Cần truy vấn đọc phiếu theo phòng và thành viên.,NOT_RUN
+API-FOD-022,M,createFoodPoll,,Primary host,FOD-006,food_poll,OPEN do Host. Chỉ một phiếu mở mỗi phòng.,NOT_RUN
+API-FOD-023,M,voteFood,,Room member,FOD-006,food_poll,VOTE và UNVOTE. Chốt thay lựa chọn và phiên bản phòng.,NOT_RUN
+API-FOD-024,M,approveFoodPoll,,Primary host,FOD-006,food_poll,"Cần CLOSE trước APPROVE. LAB thêm một phần, SDL có quantity.",NOT_RUN
+API-ROM-025,Q,room,,Room member,"ROM-001,003,004,005;IAM-004",vw_room_members vw_room_cart_details,Kiểm tra thành viên trước khi trả dữ liệu. Làm rõ Co-host và phiên bản.,NOT_RUN
+API-ROM-026,Q,myRooms,,Member own,"ROM-001,003",vw_room_members,"Lọc theo người dùng rồi phân trang, không lộ phòng khác.",NOT_RUN
+API-ROM-027,M,createRoom,,Member,"ROM-001,006,007",room_create,"Kiểm tra người tạo là Host, giỏ phòng tách khỏi giỏ riêng.",NOT_RUN
+API-ROM-028,M,createInvite,,Primary host,ROM-002,room_invite,"Phân biệt DIRECT và LINK, hết hạn và người nhận.",NOT_RUN
+API-ROM-029,M,revokeInvite,,Primary host,ROM-002,invite_reply,REVOKE do Host. Chốt điều kiện thu hồi từng kiểu lời mời.,NOT_RUN
+API-ROM-030,M,joinRoom,,Member,"ROM-002,003;IAM-006",invite_reply,"JOIN kiểm tra người nhận, hạn và phòng mở. Phân biệt từ chối.",NOT_RUN
+API-ROM-031,M,leaveRoom,,Room member except primary host,ROM-004,room_manage,LEAVE thu dọn dòng và phiếu. Host cần chuyển quyền trước.,NOT_RUN
+API-ROM-032,M,setRoomState,,Primary host,ROM-005;BUD-003,room_lock room_manage,OPEN và LOCKED khác CANCEL. Đối chiếu enum và quyền.,NOT_RUN
+API-ROM-033,M,removeRoomLine,,Primary host,ROM-004,-,room_item chỉ xóa dòng của chính người gọi. Chưa chứng minh Host xóa dòng người khác.,NOT_RUN
+API-BUD-034,Q,roomBudget,,Room member,"BUD-001,002,003,004,005",vw_room_budget_summary,Thành viên cùng phòng. Chốt làm tròn và thứ tự chia.,NOT_RUN
+API-BUD-035,M,setRoomBudget,,Primary host,"BUD-001,003",room_manage,BUDGET do Host khi OPEN và đúng phiên bản.,NOT_RUN
+API-ORD-036,Q,myCart,6,Member own,ORD-001;IAM-004,-,Đọc theo chủ không tạo. Không dùng cart_open trong query.,NOT_RUN
+API-ORD-037,M,ensureMyCart,4,Member own,ORD-001;IAM-004,cart_open,"Tách hai tập kết quả, bổ sung lineId và subtotal bằng đường đọc được phép.",NOT_RUN
+API-ORD-038,M,setCartLine,5,Member own or room member,"ORD-001;CAT-005,006",cart_set_line room_item,Thiếu giá đã xem. Tách version giỏ riêng và phòng. Xác định chính sách hết hàng.,NOT_RUN
+API-ORD-039,M,removeCartLine,,Member own line or primary host,ORD-001;ROM-004,cart_set_line room_item,Ánh xạ lineId sang SKU đúng chủ. Xóa giỏ cá nhân bằng lượng 0 và giá NULL.,NOT_RUN
+API-DEL-040,Q,deliveryQuote,,Buyer or primary host,"DEL-001,002,004,005,006",-,"Chốt phí, địa chỉ và hạn báo giá. Không ghi khi chỉ báo phí.",NOT_RUN
+API-ORD-041,Q,checkoutPreview,,Buyer or primary host,"ORD-002,003,008;BUD-002,003,005;DEL-002;CAT-006",-,"Cần tính lại giá, tồn, phí, discount, chia tiền và tạo quoteToken.",NOT_RUN
+API-ORD-042,M,checkout,,Buyer or primary host,"ORD-002,003,004,005,006;BUD-006;FOD-004;DEL-002",checkout_order checkout_room,"Chốt binding báo giá và địa chỉ, khóa chống lặp, xác nhận số tiền, mô phỏng thanh toán.",NOT_RUN
+API-ORD-043,Q,checkoutStatus,,Buyer own,"ORD-004,005",-,Cần đọc theo người mua và requestKey. Mất phản hồi không tạo khóa mới.,NOT_RUN
+API-ORD-044,Q,myOrders,,Member own,ORD-007;OPS-006,vw_order_history,Lọc đúng chủ trước đếm và phân trang.,NOT_RUN
+API-ORD-045,Q,order,,Buyer own or processing staff/admin,"ORD-007;DEL-003;OPS-001,006",vw_order_details vw_order_history,Giới hạn địa chỉ theo chủ đơn hoặc nhân sự được phép.,NOT_RUN
+API-OPS-046,M,cancelOrder,,Buyer own PENDING or staff/admin permitted,"OPS-003,004;ORD-007",order_stock,"CANCEL kiểm tra trạng thái, lý do và hoàn một lần.",NOT_RUN
+API-OPS-047,Q,orderQueue,,Staff/Admin,OPS-001,vw_order_history,Xác thực quyền xử lý và bộ lọc trạng thái. Giới hạn dữ liệu cá nhân.,NOT_RUN
+API-OPS-048,M,advanceOrder,,Staff/Admin,"OPS-002,006",-,"SALE chỉ xử lý nghiệp vụ kho, chưa đủ vòng đời đơn.",NOT_RUN
+API-OPS-049,Q,inventory,,Admin,OPS-005,vw_product_inventory inventory_access,Đối chiếu SDL Admin và quyền đọc kho từng tài khoản.,NOT_RUN
+API-OPS-050,M,adjustStock,,Admin,"OPS-005,006",stock_change,Tách ADJUST và RETURN khỏi nhập hàng. Chốt khóa gửi lại và lý do.,NOT_RUN
+API-OPS-051,Q,stockMoves,,Admin,"OPS-005,006",sp_reconcile_inventory,Đối soát khác lịch sử phân trang. Cần đường đọc và quyền riêng.,NOT_RUN
+API-OPS-052,Q,auditEvents,,Admin,OPS-006;IAM-005,-,Cần đường đọc theo quyền và lọc trường nhạy cảm.,NOT_RUN
+API-OPS-053,Q,salesSummary,,Admin,OPS-007,sp_get_sales_report vw_daily_sales_summary,"Đối chiếu UTC, COMPLETED và định nghĩa doanh thu.",NOT_RUN
+API-GAM-054,Q,leaderboard,,Room member; P1,"GAM-001,004",sp_get_room_leaderboard,Hạng tốt nhất từng người và đồng hạng. Chốt giới hạn và phân trang.,NOT_RUN
+API-GAM-055,M,startGame,,Room member; P1,"GAM-001,002",-,Cần cấp gameId theo phòng và người chơi. Chốt tên theo đề xuất Reaction Time.,NOT_RUN
+API-GAM-056,M,finishGame,,Room member; P1,"GAM-003,005",finish_round,"Giữ đúng thứ tự 5 lượt hợp lệ, kiểm tra replay và tên trường.",NOT_RUN
+API-SOC-057,M,shareBuild,,Member own; P1,"SOC-001,003",build_share,Bật chia sẻ đúng phiên bản. Không ghi mã chia sẻ vào log.,NOT_RUN
+API-SOC-058,Q,sharedBuild,,Public with valid token; P1,"SOC-002,003",shared_build,"Chỉ dòng LIVE, ẩn danh tính chủ, xử lý liên kết đã thu hồi.",NOT_RUN
+API-SOC-059,M,revokeShare,,Member own; P1,SOC-001,build_share,Tắt đúng phiên bản. Kiểm tra chủ và đọc lại link cũ.,NOT_RUN
+API-SOC-060,M,cloneSharedBuild,,Member; P1,SOC-004,-,"Chốt sao chép sang chủ mới, SKU ẩn và kiểm tra lại tương thích.",NOT_RUN

@@ -1,5 +1,8 @@
 # GEAR_CAlling
 
+> 2026-12-29 | [I5C SQL LAB and API review](handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
 **Hybrid PC Commerce · Smart PC Builder · Food & Party Rooms · Gaming Zone**
 
 GEAR_CAlling is a hybrid web platform that connects technology shopping, custom PC building, group food ordering and casual gaming in one experience.
@@ -24,7 +27,7 @@ The retail experience draws inspiration from Phong Vũ, GearVN, HACOM, Newegg an
 | BUD | Smart Budget & Split Bill | Set a group budget, calculate individual shares, display remaining budget and warn about overspending | P0 |
 | ORD | Hybrid Cart & Orders | Combine eligible technology and food items, review totals, confirm orders and track status | P0 |
 | OPS | Store Operations & Inventory | Manage orders, products, menus, prices, stock and staff permissions; support warranty workflows where applicable | P0 |
-| GAM | Gaming Zone & Leaderboard | Casual mini-games, initially a memory card-matching game, score recording and leaderboards | P1 |
+| GAM | Gaming Zone & Leaderboard | Reaction Time and room leaderboards in milliseconds | P1 |
 | DEL | Delivery & Fee Estimation | Delivery details and estimated delivery costs; fuel or distance-based estimates may be evaluated as an extension | P1 |
 | SOC | Social & Sharing | Share and copy PC configurations; broader community features may follow | P1 / P2 |
 
@@ -54,7 +57,7 @@ Split Bill is an expense calculation feature, not a promise of multi-party payme
 
 ### Gaming Zone
 
-A dedicated entertainment area for casual mini-games and leaderboard activities. The initial planned game is memory card matching. Games are separate from financial transactions and are not required to complete a purchase. Additional games and community features are subject to later review.
+The proposed web MVP includes one room game, [Reaction Time](docs/03-flows/BP-10.md). Each attempt starts with an independent random wait of 2–5 seconds. Players respond to a green CLICK NOW cue. Early input or loss of focus restarts only that attempt. The room leaderboard ranks completed games by the mean of five valid reactions in milliseconds, lowest first. Room chat and typing indicators are deferred beyond the MVP. Shopping and checkout work independently of gaming. Game and game-key sales are outside the MVP.
 
 ## User roles
 
@@ -63,6 +66,7 @@ A dedicated entertainment area for casual mini-games and leaderboard activities.
 | Guest | Browse and search products, menus, prices, specifications and publicly shared builds. Sign in to save builds, use the cart, place orders or join rooms. |
 | Member | Manage personal builds, cart, orders and profile; create or join permitted rooms; use enabled gaming features. |
 | Host | A member with additional permissions in their own room: manage participants and selections, set the room budget, lock and confirm the shared order. |
+| Co-host | The Host may appoint or remove one Co-host while the room is open. The Host retains budget and checkout authority. |
 | Staff | Process store orders and perform authorized inventory and operational tasks. |
 | Admin | Inherits Member and Staff capabilities and manages system settings, catalog, prices, inventory and staff permissions. All actions remain subject to business rules and object-level authorization. |
 
@@ -76,9 +80,11 @@ A dedicated entertainment area for casual mini-games and leaderboard activities.
 
 ## Project status
 
-**Phase 0 — Project initialization**
+**Design review · 28 December 2026**
 
-This README describes planned capabilities, not implemented or tested features. The project is guided by the existing BRS v0.1, HLR v0.1, Business Process Flow v0.2 and SRS v0.2 drafts. Detailed architecture, API contracts, repository boundaries, schedules and responsibilities are subject to team review.
+[Project handoff](handoff/PROJECT.md) · [Current checklist](handoff/CHECKLIST.md) · [Claude frontend tasks](handoff/CLAUDE-FE.md) · [API review](handoff/API-INTEGRATION.md)
+
+[Dev43 backup and isolated restore](database/docs/reviews/17.12H_DEV43.md) passed on 28 December 2026. Local MySQL on port 3309 now serves 43 core tables in read-only mode. [API handoff](handoff/DB-3309.md) remains on hold. Web integration and end-to-end tests remain unverified.
 
 ## Legacy source strategy
 
@@ -92,7 +98,7 @@ Existing PC Picker and PC Store Management System projects will provide reusable
 ## Development workflow
 
 - `main` is the shared project baseline.
-- Feature branches and pull requests will be introduced when implementation begins.
+- Start task branches from an updated `develop` and open pull requests back to `develop`.
 - Requirements, business rules, source mapping and test evidence will be maintained alongside development.
 - No production application or deployment is included in this initial baseline.
 

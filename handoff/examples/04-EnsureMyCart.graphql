@@ -1,0 +1,6 @@
+mutation EnsureMyCart {
+  ensureMyCart {
+    cart { id version subtotal lines { id skuId quantity seenPrice } }
+    errors { code field messageKey retryable }
+  }
+}

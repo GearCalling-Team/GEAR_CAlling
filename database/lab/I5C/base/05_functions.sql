@@ -1,0 +1,43 @@
+-- LAB R. Install only on a clean Q R1 candidate. No grants to application logins.
+CREATE DATABASE gear_frame CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE gear_frame;
+DELIMITER $$
+CREATE FUNCTION fn_line_total(p_price DECIMAL(18,0),p_qty BIGINT) RETURNS DECIMAL(40,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(p_price>=0 AND p_qty>0,p_price*p_qty,NULL)$$
+
+CREATE FUNCTION fn_budget_remaining(p_budget DECIMAL(30,0),p_spend DECIMAL(30,0)) RETURNS DECIMAL(31,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(p_budget>=0 AND p_spend>=0,p_budget-p_spend,NULL)$$
+
+CREATE FUNCTION fn_split_amount(p_total DECIMAL(18,0),p_n BIGINT,p_pos BIGINT) RETURNS DECIMAL(18,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN CASE WHEN p_total>=0 AND p_n>0 AND p_pos BETWEEN 1 AND p_n
+  THEN (p_total DIV p_n)+IF(p_pos<=MOD(p_total,p_n),1,0) END$$
+
+CREATE FUNCTION fn_ram_module_count(p_sticks BIGINT,p_kits BIGINT,p_loose BIGINT) RETURNS DECIMAL(40,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(p_sticks>0 AND p_kits>=0 AND p_loose>=0,CAST(p_sticks AS DECIMAL(20,0))*p_kits+p_loose,NULL)$$
+
+CREATE FUNCTION fn_ram_slot_remaining(p_slots BIGINT,p_used DECIMAL(40,0)) RETURNS DECIMAL(41,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(p_slots>=0 AND p_used>=0,p_slots-p_used,NULL)$$
+
+CREATE FUNCTION fn_invite_effective_status(p_state VARCHAR(20),p_end DATETIME(6),p_rev DATETIME(6),p_at DATETIME(6)) RETURNS VARCHAR(20)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN CASE WHEN p_state IN ('ACCEPTED','DECLINED','EXPIRED','REVOKED') THEN UPPER(p_state)
+ WHEN p_state='PENDING' AND p_at IS NOT NULL THEN
+ CASE WHEN p_rev<=p_at THEN 'REVOKED' WHEN p_end<=p_at THEN 'EXPIRED' ELSE 'PENDING' END END$$
+
+CREATE FUNCTION fn_reaction_average(a BIGINT,b BIGINT,c BIGINT,d BIGINT,e BIGINT) RETURNS DECIMAL(12,1)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(LEAST(a,b,c,d,e)>0 AND GREATEST(a,b,c,d,e)<=4294967295,(a+b+c+d+e)/5.0,NULL)$$
+
+CREATE FUNCTION fn_sku_price_delta(p_old DECIMAL(18,0),p_new DECIMAL(18,0),p_qty BIGINT) RETURNS DECIMAL(40,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(p_old>=0 AND p_new>=0 AND p_qty>0,(p_new-p_old)*p_qty,NULL)$$
+
+CREATE FUNCTION fn_order_total_delta(p_lines DECIMAL(50,0),p_fee DECIMAL(18,0),p_discount DECIMAL(18,0),p_total DECIMAL(18,0)) RETURNS DECIMAL(52,0)
+DETERMINISTIC NO SQL SQL SECURITY INVOKER
+RETURN IF(LEAST(p_lines,p_fee,p_discount,p_total)>=0,p_total-(p_lines+p_fee-p_discount),NULL)$$
+DELIMITER ;

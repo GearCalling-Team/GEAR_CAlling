@@ -1,0 +1,16 @@
+GRANT SELECT(id) ON gear_calling_dev.accounts TO 'iam_owner'@'localhost';
+GRANT SELECT(id,code) ON gear_calling_dev.roles TO 'iam_owner'@'localhost';
+GRANT SELECT(id,code) ON gear_calling_dev.permissions TO 'iam_owner'@'localhost';
+GRANT SELECT(account_id,role_id) ON gear_calling_dev.account_roles TO 'iam_owner'@'localhost';
+GRANT SELECT(role_id,permission_id) ON gear_calling_dev.role_permissions TO 'iam_owner'@'localhost';
+GRANT SELECT(account_id,permission_id,effect),INSERT(account_id,permission_id,effect,actor_id,reason),UPDATE(effect,actor_id,reason,changed_at) ON gear_calling_dev.account_permissions TO 'iam_owner'@'localhost';
+GRANT INSERT(actor_id,action_code,resource_key,before_data,after_data) ON gear_calling_dev.audit_events TO 'iam_owner'@'localhost';
+GRANT SELECT,INSERT ON gear_service.inventory_grant_requests TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_actor TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_right TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.inventory_access TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.inventory_grant_state TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.set_inventory_grant TO 'iam_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.inventory_access TO 'iam_api'@'%';
+GRANT EXECUTE ON PROCEDURE gear_service.inventory_grant_state TO 'iam_api'@'%';
+GRANT EXECUTE ON PROCEDURE gear_service.set_inventory_grant TO 'iam_api'@'%';

@@ -1,0 +1,379 @@
+﻿schema	procedure	position	mode	parameter	type
+gear_calling_dev	sp_check_database_integrity	1	IN	p_baseline	varchar(64)
+gear_calling_dev	sp_check_database_integrity_43	1	IN	p_profile	varchar(32)
+gear_delivery_lab	checkout_preview	1	IN	p_session	varbinary(128)
+gear_delivery_lab	checkout_preview	2	IN	p_cart	bigint unsigned
+gear_delivery_lab	checkout_preview	3	IN	p_recipient	text
+gear_delivery_lab	checkout_preview	4	IN	p_phone	text
+gear_delivery_lab	checkout_preview	5	IN	p_address	text
+gear_delivery_lab	checkout_preview	6	IN	p_cv	bigint unsigned
+gear_delivery_lab	checkout_preview	7	IN	p_rv	bigint unsigned
+gear_delivery_lab	checkout_preview	8	IN	p_coupon	varchar(80)
+gear_delivery_lab	checkout_preview	9	IN	p_mode	varchar(12)
+gear_delivery_lab	checkout_preview	10	IN	p_token	varbinary(128)
+gear_delivery_lab	checkout_preview	11	IN	p_total	varchar(64)
+gear_delivery_lab	checkout_preview	12	IN	p_fee	varchar(64)
+gear_delivery_lab	claim_quote	1	IN	p_session	varbinary(128)
+gear_delivery_lab	claim_quote	2	IN	p_cart	bigint unsigned
+gear_delivery_lab	claim_quote	3	IN	p_recipient	text
+gear_delivery_lab	claim_quote	4	IN	p_phone	text
+gear_delivery_lab	claim_quote	5	IN	p_address	text
+gear_delivery_lab	claim_quote	6	IN	p_cv	bigint unsigned
+gear_delivery_lab	claim_quote	7	IN	p_rv	bigint unsigned
+gear_delivery_lab	claim_quote	8	IN	p_coupon	varchar(80)
+gear_delivery_lab	claim_quote	9	IN	p_mode	varchar(12)
+gear_delivery_lab	claim_quote	10	IN	p_token	varbinary(128)
+gear_delivery_lab	claim_quote	11	IN	p_total	varchar(64)
+gear_delivery_lab	claim_quote	12	IN	p_fee	varchar(64)
+gear_delivery_lab	claim_quote	13	OUT	p_deadline	datetime(6)
+gear_delivery_lab	delivery_quote	1	IN	p_session	varbinary(128)
+gear_delivery_lab	delivery_quote	2	IN	p_cart	bigint unsigned
+gear_delivery_lab	delivery_quote	3	IN	p_recipient	text
+gear_delivery_lab	delivery_quote	4	IN	p_phone	text
+gear_delivery_lab	delivery_quote	5	IN	p_address	text
+gear_frame	catalog_draft_review	1	IN	p_code	varchar(96)
+gear_frame	catalog_draft_review	2	IN	p_slug	varchar(255)
+gear_frame	catalog_draft_review	3	IN	p_category	bigint unsigned
+gear_frame	catalog_draft_review	4	IN	p_brand	bigint unsigned
+gear_frame	catalog_draft_review	5	IN	p_kind	varchar(32)
+gear_frame	catalog_draft_review	6	IN	p_name	varchar(255)
+gear_frame	catalog_draft_review	7	IN	p_variant	varchar(180)
+gear_frame	catalog_draft_review	8	IN	p_specs	json
+gear_frame	catalog_name_change	1	IN	p_session	varbinary(128)
+gear_frame	catalog_name_change	2	IN	p_type	varchar(24)
+gear_frame	catalog_name_change	3	IN	p_slug	text
+gear_frame	catalog_name_change	4	IN	p_expected	text
+gear_frame	catalog_name_change	5	IN	p_new	text
+gear_frame	sp_check_order_integrity	1	IN	p_order	bigint unsigned
+gear_frame	sp_check_order_line_integrity	1	IN	p_order	bigint unsigned
+gear_frame	sp_check_order_line_integrity	2	IN	p_line	bigint unsigned
+gear_frame	sp_check_room_integrity	1	IN	p_room	bigint unsigned
+gear_frame	sp_expire_room_invites	1	IN	p_at	datetime(6)
+gear_frame	sp_expire_room_invites	2	IN	p_preview	int
+gear_frame	sp_get_build_details	1	IN	p_version	bigint unsigned
+gear_frame	sp_get_build_details	2	IN	p_session	varbinary(128)
+gear_frame	sp_get_product_statistics	1	IN	p_product	bigint unsigned
+gear_frame	sp_get_product_statistics	2	IN	p_start	datetime(6)
+gear_frame	sp_get_product_statistics	3	IN	p_end	datetime(6)
+gear_frame	sp_get_room_leaderboard	1	IN	p_room	bigint unsigned
+gear_frame	sp_get_room_leaderboard	2	IN	p_rank	int
+gear_frame	sp_get_sales_report	1	IN	p_start	datetime(6)
+gear_frame	sp_get_sales_report	2	IN	p_end	datetime(6)
+gear_frame	sp_preview_sku_purchase	1	IN	p_sku	bigint unsigned
+gear_frame	sp_preview_sku_purchase	2	IN	p_qty	bigint
+gear_frame	sp_reconcile_inventory	1	IN	p_sku	bigint unsigned
+gear_frame	sp_validate_build_data	1	IN	p_version	bigint unsigned
+gear_game_lab	play	1	IN	p_session	varbinary(128)
+gear_game_lab	play	2	IN	p_room	bigint unsigned
+gear_game_lab	play	3	IN	p_op	varchar(16)
+gear_game_lab	play	4	IN	p_game	varchar(64)
+gear_game_lab	play	5	IN	p_ms	json
+gear_game_lab	play	6	IN	p_page	int
+gear_game_lab	play	7	IN	p_size	int
+gear_iam_lab	role_action	1	IN	p_session	varbinary(128)
+gear_iam_lab	role_action	2	IN	p_target	bigint unsigned
+gear_iam_lab	role_action	3	IN	p_action	varchar(16)
+gear_iam_lab	role_action	4	IN	p_code	varchar(40)
+gear_iam_lab	role_action	5	IN	p_expected	bigint unsigned
+gear_identity	credential_snapshot	1	IN	p_email	text
+gear_identity	enroll_member	1	IN	p_email	text
+gear_identity	enroll_member	2	IN	p_name	text
+gear_identity	enroll_member	3	IN	p_phc	text
+gear_identity	enroll_member	4	IN	p_token	varbinary(128)
+gear_identity	open_session	1	IN	p_id	bigint unsigned
+gear_identity	open_session	2	IN	p_version	bigint unsigned
+gear_identity	open_session	3	IN	p_session	varbinary(128)
+gear_identity	redeem_link	1	IN	p_email	text
+gear_identity	redeem_link	2	IN	p_purpose	varchar(32)
+gear_identity	redeem_link	3	IN	p_token	varbinary(128)
+gear_identity	redeem_link	4	IN	p_phc	text
+gear_identity	request_link	1	IN	p_email	text
+gear_identity	request_link	2	IN	p_purpose	varchar(32)
+gear_identity	request_link	3	IN	p_token	varbinary(128)
+gear_identity	social_change	1	IN	p_session	varbinary(128)
+gear_identity	social_change	2	IN	p_action	text
+gear_identity	social_change	3	IN	p_provider	text
+gear_identity	social_change	4	IN	p_subject	text
+gear_identity	social_change	5	IN	p_verified_gmail	text
+gear_identity	social_change	6	IN	p_callback	varbinary(128)
+gear_identity	social_change	7	IN	p_reauth	datetime(6)
+gear_identity	social_change	8	IN	p_actor	bigint unsigned
+gear_identity	social_change	9	IN	p_version	bigint unsigned
+gear_identity	social_login	1	IN	p_provider	text
+gear_identity	social_login	2	IN	p_subject	text
+gear_identity	social_login	3	IN	p_gmail	text
+gear_identity	social_login	4	IN	p_verified	int
+gear_identity	social_login	5	IN	p_checked	datetime(6)
+gear_identity	social_login	6	IN	p_callback	varbinary(128)
+gear_identity	social_login	7	IN	p_new	varbinary(128)
+gear_identity	social_methods	1	IN	p_session	varbinary(128)
+gear_ops_lab	advance_order	1	IN	p_session	varbinary(128)
+gear_ops_lab	advance_order	2	IN	p_id	bigint unsigned
+gear_ops_lab	advance_order	3	IN	p_version	bigint unsigned
+gear_ops_lab	advance_order	4	IN	p_target	varchar(24)
+gear_ops_lab	sales_summary	1	IN	p_session	varbinary(128)
+gear_ops_lab	sales_summary	2	IN	p_start	datetime(6)
+gear_ops_lab	sales_summary	3	IN	p_end	datetime(6)
+gear_pc_lab	clone_draft	1	IN	p_session	varbinary(128)
+gear_pc_lab	clone_draft	2	IN	p_token	varbinary(128)
+gear_pc_lab	clone_draft	3	IN	p_key	varbinary(128)
+gear_pc_lab	inspect_build	1	IN	p_session	varbinary(128)
+gear_pc_lab	inspect_build	2	IN	p_bid	bigint unsigned
+gear_pc_lab	inspect_build	3	IN	p_vid	bigint unsigned
+gear_pc_lab	inspect_build	4	IN	p_lines	json
+gear_read_lab	me_read	1	IN	p_session	varbinary(128)
+gear_read_lab	my_cart_read	1	IN	p_session	varbinary(128)
+gear_reports_lab	admin_page	1	IN	p_session	varbinary(128)
+gear_reports_lab	admin_page	2	IN	p_mode	varchar(12)
+gear_reports_lab	admin_page	3	IN	p_sku	bigint unsigned
+gear_reports_lab	admin_page	4	IN	p_page	int
+gear_reports_lab	admin_page	5	IN	p_size	int
+gear_room_lab	room_change	1	IN	p_session	varbinary(128)
+gear_room_lab	room_change	2	IN	p_action	varchar(20)
+gear_room_lab	room_change	3	IN	p_room	bigint unsigned
+gear_room_lab	room_change	4	IN	p_cart	bigint unsigned
+gear_room_lab	room_change	5	IN	p_rv	bigint unsigned
+gear_room_lab	room_change	6	IN	p_cv	bigint unsigned
+gear_room_lab	room_change	7	IN	p_line	bigint unsigned
+gear_room_lab	room_change	8	IN	p_poll	bigint unsigned
+gear_room_lab	room_change	9	IN	p_sku	bigint unsigned
+gear_room_lab	room_change	10	IN	p_qty	varchar(32)
+gear_room_lab	room_change	11	IN	p_price	varchar(64)
+gear_room_lab	room_read	1	IN	p_session	varbinary(128)
+gear_room_lab	room_read	2	IN	p_room	bigint unsigned
+gear_room_lab	room_read	3	IN	p_mode	varchar(16)
+gear_room_lab	room_read	4	IN	p_page	int
+gear_room_lab	room_read	5	IN	p_size	int
+gear_service	brand_save	1	IN	p_session	varbinary(128)
+gear_service	brand_save	2	IN	p_id	bigint unsigned
+gear_service	brand_save	3	IN	p_expected	text
+gear_service	brand_save	4	IN	p_name	text
+gear_service	cart_open	1	IN	p_session	varbinary(128)
+gear_service	cart_set_line	1	IN	p_session	varbinary(128)
+gear_service	cart_set_line	2	IN	p_cart	bigint unsigned
+gear_service	cart_set_line	3	IN	p_version	bigint unsigned
+gear_service	cart_set_line	4	IN	p_sku	bigint unsigned
+gear_service	cart_set_line	5	IN	p_qty	varchar(64)
+gear_service	cart_set_line	6	IN	p_expected_price	varchar(64)
+gear_service	catalog_draft	1	IN	p_session	varbinary(128)
+gear_service	catalog_draft	2	IN	p_category	bigint unsigned
+gear_service	catalog_draft	3	IN	p_brand	bigint unsigned
+gear_service	catalog_draft	4	IN	p_kind	varchar(32)
+gear_service	catalog_draft	5	IN	p_slug	text
+gear_service	catalog_draft	6	IN	p_name	text
+gear_service	catalog_draft	7	IN	p_code	text
+gear_service	catalog_draft	8	IN	p_variant	text
+gear_service	catalog_draft	9	IN	p_specs	longtext
+gear_service	catalog_status	1	IN	p_session	varbinary(128)
+gear_service	catalog_status	2	IN	p_sku	bigint unsigned
+gear_service	catalog_status	3	IN	p_version	bigint unsigned
+gear_service	catalog_status	4	IN	p_target	varchar(32)
+gear_service	catalog_status	5	IN	p_vnd	varchar(128)
+gear_service	category_save	1	IN	p_session	varbinary(128)
+gear_service	category_save	2	IN	p_slug	text
+gear_service	category_save	3	IN	p_expected	text
+gear_service	category_save	4	IN	p_name	text
+gear_service	checkout_order	1	IN	p_session	varbinary(128)
+gear_service	checkout_order	2	IN	p_cart	bigint unsigned
+gear_service	checkout_order	3	IN	p_version	bigint unsigned
+gear_service	checkout_order	4	IN	p_request	varbinary(128)
+gear_service	checkout_order	5	IN	p_coupon	varchar(80)
+gear_service	checkout_order	6	IN	p_total	decimal(22,2)
+gear_service	checkout_order	7	IN	p_sim	varchar(16)
+gear_service	checkout_room	1	IN	p_session	varbinary(128)
+gear_service	checkout_room	2	IN	p_room	bigint unsigned
+gear_service	checkout_room	3	IN	p_rv	bigint unsigned
+gear_service	checkout_room	4	IN	p_cart	bigint unsigned
+gear_service	checkout_room	5	IN	p_version	bigint unsigned
+gear_service	checkout_room	6	IN	p_request	varbinary(128)
+gear_service	checkout_room	7	IN	p_coupon	varchar(80)
+gear_service	checkout_room	8	IN	p_total	decimal(22,2)
+gear_service	checkout_room	9	IN	p_sim	varchar(16)
+gear_service	checkout_room	10	IN	p_recipient	varchar(180)
+gear_service	checkout_room	11	IN	p_phone	varchar(48)
+gear_service	checkout_room	12	IN	p_address	varchar(600)
+gear_service	checkout_room	13	IN	p_fee	decimal(22,2)
+gear_service	checkout_sale	1	IN	p_buyer	bigint unsigned
+gear_service	checkout_sale	2	IN	p_order	bigint unsigned
+gear_service	combo_draft	1	IN	p_session	varbinary(128)
+gear_service	combo_draft	2	IN	p_category	bigint unsigned
+gear_service	combo_draft	3	IN	p_slug	text
+gear_service	combo_draft	4	IN	p_name	text
+gear_service	combo_draft	5	IN	p_code	text
+gear_service	combo_draft	6	IN	p_version	bigint unsigned
+gear_service	combo_draft	7	IN	p_parts	longtext
+gear_service	combo_status	1	IN	p_session	varbinary(128)
+gear_service	combo_status	2	IN	p_sku	bigint unsigned
+gear_service	combo_status	3	IN	p_version	bigint unsigned
+gear_service	combo_status	4	IN	p_target	text
+gear_service	combo_status	5	IN	p_vnd	text
+gear_service	coupon_save	1	IN	p_session	varbinary(128)
+gear_service	coupon_save	2	IN	p_code	text
+gear_service	coupon_save	3	IN	p_rev	bigint
+gear_service	coupon_save	4	IN	p_vnd	text
+gear_service	coupon_save	5	IN	p_start	datetime(6)
+gear_service	coupon_save	6	IN	p_end	datetime(6)
+gear_service	inventory_access	1	IN	p_session	varbinary(128)
+gear_service	inventory_grant_state	1	IN	p_session	varbinary(128)
+gear_service	inventory_grant_state	2	IN	p_target	bigint unsigned
+gear_service	offer_save	1	IN	p_session	varbinary(128)
+gear_service	offer_save	2	IN	p_rev	bigint
+gear_service	offer_save	3	IN	p_shop	bigint
+gear_service	offer_save	4	IN	p_sku	bigint
+gear_service	offer_save	5	IN	p_seen	datetime(6)
+gear_service	offer_save	6	IN	p_ccy	text
+gear_service	offer_save	7	IN	p_amount	text
+gear_service	offer_save	8	IN	p_url	text
+gear_service	order_stock	1	IN	p_session	varbinary(128)
+gear_service	order_stock	2	IN	p_action	varchar(16)
+gear_service	order_stock	3	IN	p_order	bigint unsigned
+gear_service	order_stock	4	IN	p_version	bigint unsigned
+gear_service	order_stock	5	IN	p_note	varchar(300)
+gear_service	party_actor	1	IN	p_session	varbinary(128)
+gear_service	party_actor	2	OUT	v_actor	bigint unsigned
+gear_service	party_actor	3	OUT	v_expiry	datetime(6)
+gear_service	party_right	1	IN	p_who	bigint unsigned
+gear_service	party_right	2	IN	p_code	varchar(64)
+gear_service	party_right	3	OUT	p_ok	int
+gear_service	post_move	1	IN	a	bigint unsigned
+gear_service	post_move	2	IN	k	varchar(12)
+gear_service	post_move	3	IN	s	bigint unsigned
+gear_service	post_move	4	IN	o	bigint unsigned
+gear_service	post_move	5	IN	l	bigint unsigned
+gear_service	post_move	6	IN	d	bigint
+gear_service	post_move	7	IN	ver	bigint unsigned
+gear_service	post_move	8	IN	req	varbinary(64)
+gear_service	post_move	9	IN	src	varbinary(96)
+gear_service	post_move	10	IN	rc	varbinary(24)
+gear_service	post_move	11	IN	detail	varchar(255)
+gear_service	post_move	12	OUT	move_id	bigint unsigned
+gear_service	quoted_order	1	IN	p_session	varbinary(128)
+gear_service	quoted_order	2	IN	p_cart	bigint unsigned
+gear_service	quoted_order	3	IN	p_version	bigint unsigned
+gear_service	quoted_order	4	IN	p_request	varbinary(128)
+gear_service	quoted_order	5	IN	p_coupon	varchar(80)
+gear_service	quoted_order	6	IN	p_total	decimal(22,2)
+gear_service	quoted_order	7	IN	p_sim	varchar(16)
+gear_service	quoted_order	8	IN	p_recipient	varchar(180)
+gear_service	quoted_order	9	IN	p_phone	varchar(48)
+gear_service	quoted_order	10	IN	p_address	varchar(600)
+gear_service	quoted_order	11	IN	p_fee	decimal(22,2)
+gear_service	quoted_order	12	IN	p_token	varbinary(128)
+gear_service	quoted_room	1	IN	p_session	varbinary(128)
+gear_service	quoted_room	2	IN	p_room	bigint unsigned
+gear_service	quoted_room	3	IN	p_rv	bigint unsigned
+gear_service	quoted_room	4	IN	p_cart	bigint unsigned
+gear_service	quoted_room	5	IN	p_version	bigint unsigned
+gear_service	quoted_room	6	IN	p_request	varbinary(128)
+gear_service	quoted_room	7	IN	p_coupon	varchar(80)
+gear_service	quoted_room	8	IN	p_total	decimal(22,2)
+gear_service	quoted_room	9	IN	p_sim	varchar(16)
+gear_service	quoted_room	10	IN	p_recipient	varchar(180)
+gear_service	quoted_room	11	IN	p_phone	varchar(48)
+gear_service	quoted_room	12	IN	p_address	varchar(600)
+gear_service	quoted_room	13	IN	p_fee	decimal(22,2)
+gear_service	quoted_room	14	IN	p_token	varbinary(128)
+gear_service	receive_stock	1	IN	p_session	varbinary(128)
+gear_service	receive_stock	2	IN	p_sku	bigint unsigned
+gear_service	receive_stock	3	IN	p_req	varchar(128)
+gear_service	receive_stock	4	IN	p_source	varchar(100)
+gear_service	receive_stock	5	IN	p_doc	varchar(150)
+gear_service	receive_stock	6	IN	p_line	varchar(80)
+gear_service	receive_stock	7	IN	p_quantity	varchar(64)
+gear_service	receive_stock	8	IN	p_note	varchar(300)
+gear_service	retailer_save	1	IN	p_session	varbinary(128)
+gear_service	retailer_save	2	IN	p_rev	bigint
+gear_service	retailer_save	3	IN	p_id	bigint
+gear_service	retailer_save	4	IN	p_name	text
+gear_service	retailer_save	5	IN	p_url	text
+gear_service	room_delivery	1	IN	p_session	varbinary(128)
+gear_service	room_delivery	2	IN	p_order	bigint unsigned
+gear_service	room_lock	1	IN	p_session	varbinary(128)
+gear_service	room_lock	2	IN	p_room	bigint unsigned
+gear_service	room_lock	3	IN	p_rv	bigint unsigned
+gear_service	room_lock	4	IN	p_target	varchar(20)
+gear_service	room_sale	1	IN	p_buyer	bigint unsigned
+gear_service	room_sale	2	IN	p_order	bigint unsigned
+gear_service	session_list	1	IN	p_session	varbinary(128)
+gear_service	session_logout	1	IN	p_session	varbinary(128)
+gear_service	session_logout	2	IN	p_scope	varchar(32)
+gear_service	set_inventory_grant	1	IN	p_session	varbinary(128)
+gear_service	set_inventory_grant	2	IN	p_target	bigint unsigned
+gear_service	set_inventory_grant	3	IN	p_code	varchar(96)
+gear_service	set_inventory_grant	4	IN	p_effect	varchar(16)
+gear_service	set_inventory_grant	5	IN	p_reason	text
+gear_service	set_inventory_grant	6	IN	p_version	bigint unsigned
+gear_service	set_inventory_grant	7	IN	p_key	varbinary(256)
+gear_service	source_map_save	1	IN	p_session	varbinary(128)
+gear_service	source_map_save	2	IN	p_action	text
+gear_service	source_map_save	3	IN	p_source	text
+gear_service	source_map_save	4	IN	p_ext	text
+gear_service	source_map_save	5	IN	p_price	text
+gear_service	source_map_save	6	IN	p_ccy	text
+gear_service	source_map_save	7	IN	p_code	text
+gear_service	stock_change	1	IN	p_session	varbinary(128)
+gear_service	stock_change	2	IN	p_kind	varchar(16)
+gear_service	stock_change	3	IN	p_sku	bigint unsigned
+gear_service	stock_change	4	IN	p_order	bigint unsigned
+gear_service	stock_change	5	IN	p_line	bigint unsigned
+gear_service	stock_change	6	IN	p_quantity	varchar(64)
+gear_service	stock_change	7	IN	p_version	bigint unsigned
+gear_service	stock_change	8	IN	p_key	varchar(128)
+gear_service	stock_change	9	IN	p_ref	varchar(150)
+gear_service	stock_change	10	IN	p_code	varchar(48)
+gear_service	stock_change	11	IN	p_note	varchar(300)
+gear_status_lab	checkout_status	1	IN	p_session	varbinary(128)
+gear_status_lab	checkout_status	2	IN	p_key	blob
+gear_write	build_save	1	IN	p_session	varbinary(128)
+gear_write	build_save	2	IN	p_build	bigint unsigned
+gear_write	build_save	3	IN	p_prev	bigint unsigned
+gear_write	build_save	4	IN	p_title	text
+gear_write	build_save	5	IN	p_items	json
+gear_write	build_save	6	IN	p_key	varbinary(128)
+gear_write	build_share	1	IN	p_session	varbinary(128)
+gear_write	build_share	2	IN	p_ver	bigint unsigned
+gear_write	build_share	3	IN	p_token	varbinary(128)
+gear_write	build_share	4	IN	p_enable	int
+gear_write	build_to_cart	1	IN	p_session	varbinary(128)
+gear_write	build_to_cart	2	IN	p_ver	bigint unsigned
+gear_write	build_to_cart	3	IN	p_cart	bigint unsigned
+gear_write	build_to_cart	4	IN	p_cv	bigint unsigned
+gear_write	finish_round	1	IN	p_session	varbinary(128)
+gear_write	finish_round	2	IN	p_room	bigint unsigned
+gear_write	finish_round	3	IN	p_round	varchar(128)
+gear_write	finish_round	4	IN	p_ms	json
+gear_write	food_poll	1	IN	p_session	varbinary(128)
+gear_write	food_poll	2	IN	p_room	bigint unsigned
+gear_write	food_poll	3	IN	p_rv	bigint unsigned
+gear_write	food_poll	4	IN	p_action	varchar(24)
+gear_write	food_poll	5	IN	p_poll	bigint unsigned
+gear_write	food_poll	6	IN	p_sku	bigint unsigned
+gear_write	food_poll	7	IN	p_price	varchar(64)
+gear_write	invite_reply	1	IN	p_session	varbinary(128)
+gear_write	invite_reply	2	IN	p_room	bigint unsigned
+gear_write	invite_reply	3	IN	p_inv	bigint unsigned
+gear_write	invite_reply	4	IN	p_token	varbinary(128)
+gear_write	invite_reply	5	IN	p_action	varchar(24)
+gear_write	notification_read	1	IN	p_session	varbinary(128)
+gear_write	notification_read	2	IN	p_id	bigint unsigned
+gear_write	room_create	1	IN	p_session	varbinary(128)
+gear_write	room_create	2	IN	p_title	text
+gear_write	room_create	3	IN	p_start	datetime
+gear_write	room_create	4	IN	p_budget	varchar(64)
+gear_write	room_create	5	IN	p_key	varbinary(128)
+gear_write	room_invite	1	IN	p_session	varbinary(128)
+gear_write	room_invite	2	IN	p_room	bigint unsigned
+gear_write	room_invite	3	IN	p_to	bigint unsigned
+gear_write	room_invite	4	IN	p_token	varbinary(128)
+gear_write	room_item	1	IN	p_session	varbinary(128)
+gear_write	room_item	2	IN	p_room	bigint unsigned
+gear_write	room_item	3	IN	p_rv	bigint unsigned
+gear_write	room_item	4	IN	p_sku	bigint unsigned
+gear_write	room_item	5	IN	p_qty	varchar(32)
+gear_write	room_item	6	IN	p_price	varchar(64)
+gear_write	room_manage	1	IN	p_session	varbinary(128)
+gear_write	room_manage	2	IN	p_room	bigint unsigned
+gear_write	room_manage	3	IN	p_rv	bigint unsigned
+gear_write	room_manage	4	IN	p_action	varchar(24)
+gear_write	room_manage	5	IN	p_arg	varchar(64)
+gear_write	shared_build	1	IN	p_token	varbinary(128)

@@ -1,0 +1,177 @@
+# GEAR_CAlling 08 · review based on v0.1 — draft, no implementation
+scalar DateTime
+"""VND integer encoded as decimal string (0..18 digits), never float."""
+scalar Money
+"""BIGINT UNSIGNED version serialized as positive decimal string."""
+scalar Version
+scalar JSON
+scalar Decimal
+
+enum SkuStatus { DRAFT LIVE HIDDEN }
+enum RoomState { OPEN LOCKED PLACED CANCELLED }
+enum OrderState { PENDING PREPARING SHIPPING COMPLETED CANCELLED }
+enum AttemptState { PENDING FAILED COMMITTED }
+enum CompatibilityState { COMPATIBLE INCOMPATIBLE UNKNOWN }
+enum Sort { NEWEST PRICE_ASC PRICE_DESC NAME_ASC }
+input PageInput { number: Int! = 1 size: Int! = 12 }
+input ProductFilter { search: String categoryId: ID brandId: ID minPrice: Money maxPrice: Money sort: Sort = NEWEST inStock: Boolean }
+input OrderFilter { state: OrderState from: DateTime to: DateTime foodOnly: Boolean }
+type PageInfo { page: Int! pageSize: Int! totalCount: Int! totalPages: Int! hasNextPage: Boolean! hasPreviousPage: Boolean! }
+type UserError { code: String! messageKey: String! field: String retryable: Boolean! details: JSON }
+type ActionPayload { ok: Boolean! errors: [UserError!]! }
+type AccountSummary { id: ID! displayName: String }
+type MyAccount { id: ID! email: String! displayName: String roles: [String!]! }
+type Category { id: ID! slug: String! name: String! }
+type Brand { id: ID! name: String! }
+type Product { id: ID! name: String! category: Category! brand: Brand imageUrl: String skus(page: PageInput = {number: 1, size: 12}): SkuPage! }
+type Sku { id: ID! code: String! variant: String! product: Product! specs: JSON! unitPrice: Money status: SkuStatus! available: Boolean! version: Version! }
+type Build { id: ID! name: String! owner: AccountSummary! versions(page: PageInput = {number: 1, size: 12}): BuildVersionPage! }
+type BuildVersion { id: ID! items: [BuildItem!]! compatibility: CompatibilityReport! createdAt: DateTime! }
+type BuildItem { sku: Sku quantity: Int! skuId: ID! }
+type CompatibilityIssue { rule: String! state: CompatibilityState! skuIds: [ID!]! missingFields: [String!]! messageKey: String! blocking: Boolean! }
+type CompatibilityReport { state: CompatibilityState! canAddToCart: Boolean! issues: [CompatibilityIssue!]! ramSlotsUsed: Int ramSlotsTotal: Int ramSlotsFree: Int ramTotalGb: Int }
+type Cart { id: ID! version: Version! lines: [CartLine!]! subtotal: Money! }
+type CartLine { id: ID! skuId: ID! sku: Sku quantity: Int! seenPrice: Money! addedBy: AccountSummary! }
+type Room { id: ID! name: String! state: RoomState! version: Version! host: AccountSummary! members: [RoomMember!]! cart: Cart budget: Budget }
+type RoomMember { account: AccountSummary! joinSeq: Int! isHost: Boolean! }
+type Invite { id: ID! token: String! expiresAt: DateTime! }
+type FoodPoll { id: ID! closedAt: DateTime approvedSkuId: ID votes: [FoodVote!]! }
+type FoodVote { account: AccountSummary! skuId: ID! }
+type Budget { limit: Money! subtotal: Money! deliveryFee: Money! discount: Money! total: Money! exceeded: Boolean! shares: [ShareAmount!]! }
+type ShareAmount { account: AccountSummary! amount: Money! }
+type DeliveryQuote { fee: Money! mode: String! requiresApproval: Boolean! }
+type DeliverySnapshot { recipient: String! phone: String! address: String! fee: Money! }
+type CheckoutPreview { quoteToken: String cartId: ID! cartVersion: Version! roomVersion: Version subtotal: Money! deliveryFee: Money! discount: Money! total: Money! issues: [UserError!]! shares: [ShareAmount!]! }
+type CheckoutAttempt { state: AttemptState! orderId: ID failureCode: String }
+type Order { id: ID! state: OrderState! version: Version! placedAt: DateTime! completedAt: DateTime subtotal: Money! deliveryFee: Money! discount: Money! total: Money! lines: [OrderLine!]! delivery: DeliverySnapshot shares: [ShareAmount!]! history(page: PageInput = {number: 1, size: 12}): OrderHistoryPage! }
+type OrderLine { skuId: ID! label: String! quantity: Int! unitPrice: Money! }
+type OrderHistory { version: Version! state: OrderState! at: DateTime! }
+type Inventory { skuId: ID! onHand: Int! }
+type StockMove { id: ID! skuId: ID! orderId: ID before: Int! after: Int! reason: String! at: DateTime! }
+type AuditEvent { id: ID! action: String! at: DateTime! correlationId: String }
+type SalesSummary { completedCount: Int! total: Money! }
+type GameResult { id: ID! player: AccountSummary! averageMs: Float! finishedAt: DateTime! }
+type GameStart { gameId: ID! requiredAttempts: Int! }
+type SharedBuild { name: String! items: [SharedBuildItem!]! }
+type SharedBuildItem { label: String! quantity: Int! indicativePrice: Money }
+type BuildShare { id: ID! token: String! }
+input RegisterInput { email: String! password: String! displayName: String }
+input LoginInput { email: String! password: String! }
+input RoleInput { accountId: ID! role: String! grant: Boolean! }
+input ProductInput { id: ID name: String! categoryId: ID! brandId: ID imageUrl: String }
+input SkuInput { id: ID productId: ID! code: String! variant: String! specs: JSON! expectedVersion: Version }
+input PublishSkuInput { skuId: ID! status: SkuStatus! unitPrice: Money expectedVersion: Version! }
+input BuildItemInput { skuId: ID! quantity: Int! }
+input SaveBuildInput { buildId: ID baseVersionId: ID name: String! items: [BuildItemInput!]! }
+input AddBuildInput { versionId: ID! cartId: ID! expectedCartVersion: Version! expectedRoomVersion: Version }
+input CartLineInput { cartId: ID! skuId: ID! quantity: Int! expectedCartVersion: Version! expectedRoomVersion: Version }
+input RemoveLineInput { cartId: ID! lineId: ID! expectedCartVersion: Version! expectedRoomVersion: Version }
+input ComboPartInput { skuId: ID! quantity: Int! }
+input ComboInput { comboId: ID! parts: [ComboPartInput!]! expectedVersion: Version! }
+input RoomVersionInput { roomId: ID! expectedVersion: Version! }
+input VoteInput { roomId: ID! pollId: ID! skuId: ID! expectedVersion: Version! }
+input ApprovePollInput { roomId: ID! pollId: ID! skuId: ID! quantity: Int! expectedVersion: Version! expectedCartVersion: Version! }
+input CreateRoomInput { name: String! budget: Money! scheduledAt: DateTime! }
+input RevokeInviteInput { roomId: ID! inviteId: ID! expectedVersion: Version! }
+input RoomStateInput { roomId: ID! state: RoomState! expectedVersion: Version! }
+input BudgetInput { roomId: ID! limit: Money! expectedVersion: Version! }
+input DeliveryAddressInput { recipient: String! phone: String! address: String! }
+input DeliveryQuoteInput { cartId: ID! address: DeliveryAddressInput! }
+input CheckoutPreviewInput { cartId: ID! expectedCartVersion: Version! expectedRoomVersion: Version address: DeliveryAddressInput! couponCode: String }
+input CheckoutInput { cartId: ID! expectedCartVersion: Version! expectedRoomVersion: Version address: DeliveryAddressInput! approvedTotal: Money! approvedDeliveryFee: Money! quoteToken: String! approveFallback: Boolean = false couponCode: String requestKey: String! }
+input OrderActionInput { orderId: ID! expectedVersion: Version! reason: String! }
+input OrderStateInput { orderId: ID! expectedVersion: Version! state: OrderState! }
+input StockInput { skuId: ID! delta: Int! reason: String! }
+input FinishGameInput { roomId: ID! gameId: ID! attemptsMs: [Int!]! }
+input ShareInput { versionId: ID! }
+type ProductPage { items: [Product!]! pageInfo: PageInfo! }
+type SkuPage { items: [Sku!]! pageInfo: PageInfo! }
+type BuildPage { items: [Build!]! pageInfo: PageInfo! }
+type BuildVersionPage { items: [BuildVersion!]! pageInfo: PageInfo! }
+type FoodPollPage { items: [FoodPoll!]! pageInfo: PageInfo! }
+type RoomPage { items: [Room!]! pageInfo: PageInfo! }
+type OrderPage { items: [Order!]! pageInfo: PageInfo! }
+type OrderHistoryPage { items: [OrderHistory!]! pageInfo: PageInfo! }
+type InventoryPage { items: [Inventory!]! pageInfo: PageInfo! }
+type StockMovePage { items: [StockMove!]! pageInfo: PageInfo! }
+type AuditPage { items: [AuditEvent!]! pageInfo: PageInfo! }
+type GameResultPage { items: [GameResult!]! pageInfo: PageInfo! }
+type AuthPayload { account: MyAccount errors: [UserError!]! }
+type ProductPayload { product: Product errors: [UserError!]! }
+type SkuPayload { sku: Sku errors: [UserError!]! }
+type BuildPayload { build: Build errors: [UserError!]! }
+type CartPayload { cart: Cart errors: [UserError!]! }
+type RoomPayload { room: Room errors: [UserError!]! }
+type InvitePayload { invite: Invite errors: [UserError!]! }
+type PollPayload { poll: FoodPoll errors: [UserError!]! }
+type CheckoutPayload { order: Order attempt: CheckoutAttempt errors: [UserError!]! }
+type OrderPayload { order: Order errors: [UserError!]! }
+type GameStartPayload { game: GameStart errors: [UserError!]! }
+type GameResultPayload { result: GameResult errors: [UserError!]! }
+type SharePayload { share: BuildShare errors: [UserError!]! }
+
+type Query {
+  me: MyAccount
+  categories: [Category!]!
+  products(filter: ProductFilter, page: PageInput = {number: 1, size: 12}): ProductPage!
+  product(id: ID!): Product
+  sku(id: ID!): Sku
+  myBuilds(page: PageInput = {number: 1, size: 12}): BuildPage!
+  build(id: ID!): Build
+  checkBuild(items: [BuildItemInput!]!): CompatibilityReport!
+  foodMenu(filter: ProductFilter, page: PageInput = {number: 1, size: 12}): ProductPage!
+  foodPolls(roomId: ID!, page: PageInput = {number: 1, size: 12}): FoodPollPage!
+  room(id: ID!): Room
+  myRooms(page: PageInput = {number: 1, size: 12}): RoomPage!
+  roomBudget(roomId: ID!): Budget
+  myCart: Cart
+  deliveryQuote(input: DeliveryQuoteInput!): DeliveryQuote!
+  checkoutPreview(input: CheckoutPreviewInput!): CheckoutPreview!
+  checkoutStatus(requestKey: String!): CheckoutAttempt
+  myOrders(filter: OrderFilter, page: PageInput = {number: 1, size: 12}): OrderPage!
+  order(id: ID!): Order
+  orderQueue(filter: OrderFilter, page: PageInput = {number: 1, size: 12}): OrderPage!
+  inventory(page: PageInput = {number: 1, size: 12}): InventoryPage!
+  stockMoves(skuId: ID!, page: PageInput = {number: 1, size: 12}): StockMovePage!
+  auditEvents(page: PageInput = {number: 1, size: 12}): AuditPage!
+  salesSummary(from: DateTime!, to: DateTime!): SalesSummary!
+  leaderboard(roomId: ID!, page: PageInput = {number: 1, size: 12}): GameResultPage!
+  sharedBuild(token: String!): SharedBuild
+}
+
+type Mutation {
+  register(input: RegisterInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  logout: ActionPayload!
+  setAccountRole(input: RoleInput!): ActionPayload!
+  saveProduct(input: ProductInput!): ProductPayload!
+  saveSku(input: SkuInput!): SkuPayload!
+  publishSku(input: PublishSkuInput!): SkuPayload!
+  saveBuild(input: SaveBuildInput!): BuildPayload!
+  addBuildToCart(input: AddBuildInput!): CartPayload!
+  setFoodLine(input: CartLineInput!): CartPayload!
+  saveCombo(input: ComboInput!): ActionPayload!
+  createFoodPoll(input: RoomVersionInput!): PollPayload!
+  voteFood(input: VoteInput!): PollPayload!
+  approveFoodPoll(input: ApprovePollInput!): CartPayload!
+  createRoom(input: CreateRoomInput!): RoomPayload!
+  createInvite(input: RoomVersionInput!): InvitePayload!
+  revokeInvite(input: RevokeInviteInput!): RoomPayload!
+  joinRoom(token: String!): RoomPayload!
+  leaveRoom(input: RoomVersionInput!): RoomPayload!
+  setRoomState(input: RoomStateInput!): RoomPayload!
+  removeRoomLine(input: RemoveLineInput!): CartPayload!
+  setRoomBudget(input: BudgetInput!): RoomPayload!
+  ensureMyCart: CartPayload!
+  setCartLine(input: CartLineInput!): CartPayload!
+  removeCartLine(input: RemoveLineInput!): CartPayload!
+  checkout(input: CheckoutInput!): CheckoutPayload!
+  cancelOrder(input: OrderActionInput!): OrderPayload!
+  advanceOrder(input: OrderStateInput!): OrderPayload!
+  adjustStock(input: StockInput!): ActionPayload!
+  startGame(roomId: ID!): GameStartPayload!
+  finishGame(input: FinishGameInput!): GameResultPayload!
+  shareBuild(input: ShareInput!): SharePayload!
+  revokeShare(id: ID!): ActionPayload!
+  cloneSharedBuild(token: String!): BuildPayload!
+}

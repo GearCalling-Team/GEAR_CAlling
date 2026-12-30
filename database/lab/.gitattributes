@@ -1,0 +1,2 @@
+# Exact bytes are verified by files.sha256, including shell scripts on Windows.
+I5C/** -text -filter -ident -working-tree-encoding

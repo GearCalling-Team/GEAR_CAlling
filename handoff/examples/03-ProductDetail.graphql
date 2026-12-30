@@ -1,0 +1,13 @@
+query ProductDetail($id: ID!, $page: PageInput) {
+  product(id: $id) {
+    id
+    name
+    imageUrl
+    category { id name }
+    brand { id name }
+    skus(page: $page) {
+      items { id code variant specs unitPrice available status version }
+      pageInfo { page totalPages hasNextPage }
+    }
+  }
+}

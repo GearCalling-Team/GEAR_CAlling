@@ -1,0 +1,34 @@
+# NOT active. Combine with schema.graphql for review only.
+enum ThemePreference { SYSTEM LIGHT DARK HIGH_CONTRAST }
+type Profile { displayName: String bio: String avatarUrl: String }
+type Preferences { theme: ThemePreference! locale: String! accent: String! reducedMotion: Boolean! fontScale: Int! }
+input ProfileInput { displayName: String bio: String avatarAssetId: ID }
+input PreferencesInput { theme: ThemePreference locale: String accent: String reducedMotion: Boolean fontScale: Int }
+type ProfilePayload { profile: Profile errors: [UserError!]! }
+type PreferencesPayload { preferences: Preferences errors: [UserError!]! }
+input TransferHostInput { roomId: ID! targetAccountId: ID! expectedVersion: Version! }
+input CoHostDecisionInput { roomId: ID! targetAccountId: ID! approved: Boolean! expectedVersion: Version! }
+extend type MyAccount { profile: Profile preferences: Preferences }
+extend type Room { coHost: AccountSummary }
+extend type Mutation { updateProfile(input: ProfileInput!): ProfilePayload! updatePreferences(input: PreferencesInput!): PreferencesPayload! transferHost(input: TransferHostInput!): RoomPayload! nominateCoHost(input: TransferHostInput!): RoomPayload! decideCoHost(input: CoHostDecisionInput!): RoomPayload! }
+# GAM chat uses separate WebSocket contract; no GraphQL Subscription assumed.
+
+# D-06 proposal. Keep QR/link separate. Do not expose a reusable invitation token.
+enum DirectInviteState { PENDING ACCEPTED DECLINED EXPIRED REVOKED }
+enum DirectInviteAnswer { ACCEPT DECLINE }
+type DirectInvite {
+  id: ID!
+  roomId: ID!
+  state: DirectInviteState!
+  createdAt: DateTime!
+  expiresAt: DateTime!
+}
+type DirectInvitePage { items: [DirectInvite!]! pageInfo: PageInfo! }
+type DirectInvitePayload { invite: DirectInvite errors: [UserError!]! }
+extend type Query {
+  myDirectInvites(page: PageInput = {number: 1, size: 12}): DirectInvitePage!
+}
+extend type Mutation {
+  sendDirectInvite(roomId: ID!, recipientId: ID!, expectedVersion: Version!): DirectInvitePayload!
+  answerDirectInvite(inviteId: ID!, answer: DirectInviteAnswer!): DirectInvitePayload!
+}

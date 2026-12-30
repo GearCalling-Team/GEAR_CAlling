@@ -1,0 +1,9 @@
+SELECT gear_frame.fn_line_total(12000,3);
+SELECT gear_frame.fn_budget_remaining(100,60);
+SELECT gear_frame.fn_split_amount(10,3,1);
+SELECT gear_frame.fn_ram_module_count(2,2,1);
+SELECT gear_frame.fn_ram_slot_remaining(4,2);
+SELECT gear_frame.fn_invite_effective_status('PENDING','2026-01-02',NULL,'2026-01-01');
+SELECT gear_frame.fn_reaction_average(100,101,102,103,105);
+SELECT gear_frame.fn_sku_price_delta(10,12,3);
+SELECT gear_frame.fn_order_total_delta(100,10,5,105);

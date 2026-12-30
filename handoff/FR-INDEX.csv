@@ -1,0 +1,101 @@
+﻿FR,Bàn giao,Ưu tiên Master,Thiết kế Master,Yêu cầu theo v0.6,Mã AC,Số AC,Thực thi AC v0.6
+FR-BUD-001,ROM-008.md,P0,Full,Chấp nhận hạn mức nguyên dương; chỉ Host sửa khi phòng mở.,FR-BUD-001-A | FR-BUD-001-B,2,Not Run
+FR-BUD-002,ROM-008.md,P0,Full,"Tách tiền thiết bị, gói mẫu, đồ ăn, phí giao và giảm giá. Cộng đúng từng khoản một lần.",FR-BUD-002-A | FR-BUD-002-B,2,Not Run
+FR-BUD-003,ROM-008.md,P0,Full,Hiển thị mức dư hoặc vượt sau thay đổi. Chặn chốt nếu tổng cao hơn hạn mức.,FR-BUD-003-A | FR-BUD-003-B,2,Not Run
+FR-BUD-004,ROM-008.md,P0,Full,"Chia theo danh sách người đang tham gia, tính cả chủ phòng. Xử lý trường hợp không có người.",FR-BUD-004-A | FR-BUD-004-B,2,Not Run
+FR-BUD-005,ROM-008.md,P0,Full,"Phân bổ phần dư theo join_seq tăng dần của thành viên hiện tại, độc lập với vai trò Host.",FR-BUD-005-A | FR-BUD-005-B,2,Not Run
+FR-BUD-006,ROM-008.md,P0,Full,Lưu bảng chia cùng phiên bản đã chốt. Không tạo giao dịch thu tiền từng người.,FR-BUD-006-A | FR-BUD-006-B,2,Not Run
+FR-CAT-001,SHOP-03.md,P0,Full,"Quản trị viên tạo, sửa, ẩn sản phẩm và gán danh mục, hãng, SKU duy nhất.",FR-CAT-001-A | FR-CAT-001-B,2,Not Run
+FR-CAT-002,SHOP-03.md,P0,Shop v0.3 • REVIEW,"Phân biệt PC, linh kiện, smartphone và từng biến thể dung lượng hoặc bộ nhớ. Chỉ hiển thị năm danh mục được duyệt",FR-CAT-002-A | FR-CAT-002-B | AC-SH-CAT-002,3,Not Run
+FR-CAT-003,SHOP-03.md,P0,Full,"Tìm theo tên, lọc theo loại, hãng, khoảng giá và phân trang. Giữ điều kiện khi quay lại.",FR-CAT-003-A | FR-CAT-003-B,2,Not Run
+FR-CAT-004,SHOP-03.md,P0,Full,"Hiện ảnh, thông số, giá bằng VND và trạng thái còn hàng trong trang chi tiết.",FR-CAT-004-A | FR-CAT-004-B,2,Not Run
+FR-CAT-005,SHOP-03.md,P0,Full,Thông báo khi thiết bị đã ẩn hoặc hết hàng. Không cho chốt dòng bị ảnh hưởng.,FR-CAT-005-A | FR-CAT-005-B,2,Not Run
+FR-CAT-006,SHOP-03.md,P0,Full,"Đối chiếu tồn và đơn giá khi chuyển sang bước xác nhận, kể cả khi giỏ đã lưu.",FR-CAT-006-A | FR-CAT-006-B,2,Not Run
+FR-CAT-031,SHOP-03.md,Chưa chốt,Shop v0.3 • REVIEW,Chỉ hiển thị năm danh mục được duyệt,AC-SH-CAT-031,1,Not Run
+FR-CAT-032,SHOP-03.md,Theo nhóm,Shop v0.3 • REVIEW,Gắn đúng nhóm công nghệ,AC-SH-CAT-032,1,Not Run
+FR-CAT-033,SHOP-03.md,Theo nhóm,Shop v0.3 • REVIEW,Gắn đúng nhóm gaming,AC-SH-CAT-033,1,Not Run
+FR-CAT-034,SHOP-03.md,Chưa chốt,Shop v0.3 • REVIEW,"Một danh mục chính, thẻ phụ tùy chọn",AC-SH-CAT-034,1,Not Run
+FR-CAT-035,SHOP-03.md,Chưa chốt,Shop v0.3 • REVIEW,"SKU duy nhất, bất biến sau khi cấp",AC-SH-CAT-035,1,Not Run
+FR-CAT-036,SHOP-03.md,Chưa chốt,Shop v0.3 • REVIEW,Đổi lựa chọn phải nạp đúng biến thể,AC-SH-CAT-036,1,Not Run
+FR-CAT-037,SHOP-03.md,Chưa chốt,Shop v0.3 • REVIEW,Bán lẻ theo SKU cả năm loại,AC-SH-CAT-037,1,Not Run
+FR-DEL-001,ORD-001.md,P0,Full,"Yêu cầu tên, số liên hệ và địa chỉ còn nội dung sau khi bỏ khoảng trắng. Kiểm tra định dạng số liên hệ.",FR-DEL-001-A | FR-DEL-001-B,2,Not Run
+FR-DEL-002,ORD-001.md,P0,Full,Hiện phí trước chốt; cho chủ đơn sửa địa chỉ trước Checkout; lưu địa chỉ và phí đã duyệt.,FR-DEL-002-A | FR-DEL-002-B,2,Not Run
+FR-DEL-003,ORD-001.md,P0,Full,Chỉ chủ đơn và nhân sự xử lý đọc thông tin giao; không sửa địa chỉ đơn đã tạo.,FR-DEL-003-A | FR-DEL-003-B,2,Not Run
+FR-DEL-004,ORD-001.md,P1,Full,Dùng quãng đường mẫu và bảng giá để báo phí. Không cộng chồng với mức cố định.,FR-DEL-004-A | FR-DEL-004-B,2,Not Run
+FR-DEL-005,ORD-001.md,P1,Full,Tính lít và chi phí nội bộ cho nhân sự xử lý đơn. Thiếu cấu hình trả null. Không cộng vào phí khách.,FR-DEL-005-A | FR-DEL-005-B,2,Not Run
+FR-DEL-006,ORD-001.md,P1,Full,"Khi dữ liệu quãng đường lỗi, thông báo và yêu cầu duyệt mức phí dự phòng trước khi đặt.",FR-DEL-006-A | FR-DEL-006-B,2,Not Run
+FR-FOD-001,FOD-001.md,P0,Full,"Tạo, sửa, ẩn món theo nhóm, đặt đơn giá và số phần còn bán.",FR-FOD-001-A | FR-FOD-001-B,2,Not Run
+FR-FOD-002,FOD-001.md,P0,Full,"Hiển thị tên, ảnh, mô tả, đơn vị và trạng thái của từng món trên điện thoại.",FR-FOD-002-A | FR-FOD-002-B,2,Not Run
+FR-FOD-003,FOD-001.md,P0,Full,"Thêm, đổi hoặc bỏ món trong đúng giỏ theo quyền; âm thanh thêm/bớt tắt mặc định trên Web.",FR-FOD-003-A | FR-FOD-003-B,2,Not Run
+FR-FOD-004,FOD-001.md,P0,Full,Đối chiếu lượng món khả dụng ngay trước khi đặt và báo từng dòng vượt tồn.,FR-FOD-004-A | FR-FOD-004-B,2,Not Run
+FR-FOD-005,FOD-001.md,P1,Full,Tính số phần cần cho combo và món lẻ cùng lúc. Khóa combo khi thiếu thành phần.,FR-FOD-005-A | FR-FOD-005-B,2,Not Run
+FR-FOD-006,FOD-001.md,P1,Full,Ghi một lựa chọn hiện hành của mỗi người cho mỗi lượt bình chọn. Chỉ thêm sau khi chủ phòng duyệt.,FR-FOD-006-A | FR-FOD-006-B,2,Not Run
+FR-GAM-001,GAM-001.md,P1,Full,"Mở Reaction Time từ phòng trên Web, kiểm tra quyền từng phòng.",FR-GAM-001-A | FR-GAM-001-B,2,Not Run
+FR-GAM-002,GAM-001.md,P1,Full,"Mỗi lượt chờ ngẫu nhiên độc lập 2–5 giây, không countdown hoặc âm báo trước; tín hiệu xanh bất ngờ.",FR-GAM-002-A | FR-GAM-002-B,2,Not Run
+FR-GAM-003,GAM-001.md,P1,Full,"Đo tại trình duyệt bằng ms, không tính mạng; 5 lượt hợp lệ, trung bình và một kết quả/ván.",FR-GAM-003-A | FR-GAM-003-B,2,Not Run
+FR-GAM-004,GAM-001.md,P1,Full,"Bảng điểm mỗi phòng: mỗi người thành tích tốt nhất, trung bình ms tăng dần, bằng điểm đồng hạng.",FR-GAM-004-A | FR-GAM-004-B,2,Not Run
+FR-GAM-005,GAM-001.md,P1,Full,"Cho quay về phòng khi trò chơi lỗi. Giữ nguyên tổng tiền, hạn mức và lựa chọn của nhóm.",FR-GAM-005-A | FR-GAM-005-B,2,Not Run
+FR-IAM-001,IAM-001.md,P0,Full,"Cho phép khách xem hàng, tìm kiếm và xem món mà không cần đăng nhập.",FR-IAM-001-A | FR-IAM-001-B,2,Not Run
+FR-IAM-002,IAM-001.md,P0,Full,"Đăng ký Gmail duy nhất. Báo lỗi định dạng và dữ liệu thiếu. Phản hồi chung nếu Gmail hợp lệ, kể cả khi đã đăng ký.",FR-IAM-002-A | FR-IAM-002-B,2,Not Run
+FR-IAM-003,IAM-001.md,P0,Full,"Đăng nhập, đăng xuất và từ chối phiên hết hạn hoặc tài khoản đã khóa.",FR-IAM-003-A | FR-IAM-003-B,2,Not Run
+FR-IAM-004,IAM-001.md,P0,Full,"Kiểm tra chủ sở hữu trước khi trả cấu hình, giỏ hoặc đơn cá nhân.",FR-IAM-004-A | FR-IAM-004-B,2,Not Run
+FR-IAM-005,IAM-001.md,P0,Shop v0.3 • REVIEW,"Phân quyền Member, Staff, Admin và quyền riêng theo phòng ở UI/API. Backend mặc định từ chối quyền kho",FR-IAM-005-A | FR-IAM-005-B | AC-SH-IAM-005,3,Not Run
+FR-IAM-006,IAM-001.md,P0,Full,Giữ trang đích sau đăng nhập và xác minh quyền tham gia phòng trước khi mở.,FR-IAM-006-A | FR-IAM-006-B,2,Not Run
+FR-IAM-007,IAM-001.md,P0,Full,Xác minh Gmail bằng liên kết một lần.,FR-IAM-007-A | FR-IAM-007-B,2,Not Run
+FR-IAM-008,IAM-001.md,P0,Full,Khôi phục mật khẩu bằng liên kết dùng một lần.,FR-IAM-008-A | FR-IAM-008-B,2,Not Run
+FR-IAM-009,IAM-001.md,P0,Full,Đăng nhập Google với Gmail đã xác minh.,FR-IAM-009-A | FR-IAM-009-B,2,Not Run
+FR-IAM-010,IAM-001.md,P1,Full,Đăng nhập Facebook sau khi xác nhận Gmail.,FR-IAM-010-A | FR-IAM-010-B,2,Not Run
+FR-IAM-011,IAM-001.md,P0,Full,"Quản lý liên kết sau khi xác thực lại. Google P0, Facebook P1.",FR-IAM-011-A | FR-IAM-011-B,2,Not Run
+FR-IAM-012,IAM-001.md,P1,Full,Cho chủ tài khoản thu hồi tất cả phiên trên các thiết bị.,FR-IAM-012-A | FR-IAM-012-B,2,Not Run
+FR-IAM-031,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Backend mặc định từ chối quyền kho,AC-SH-IAM-031,1,Not Run
+FR-IAM-032,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Admin cấp và thu hồi từng quyền,AC-SH-IAM-032,1,Not Run
+FR-IAM-033,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Staff không tự cấp quyền,AC-SH-IAM-033,1,Not Run
+FR-IAM-034,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Phân biệt từng thao tác kho,AC-SH-IAM-034,1,Not Run
+FR-IAM-035,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Giới hạn giá nhập,AC-SH-IAM-035,1,Not Run
+FR-IAM-036,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Kiểm toán cấp quyền và hành vi kho,AC-SH-IAM-036,1,Not Run
+FR-OPS-001,ORD-001.md,P0,Full,"Cho nhân viên lọc đơn, xem chi tiết, địa chỉ và ghi nhận từng bước xử lý.",FR-OPS-001-A | FR-OPS-001-B,2,Not Run
+FR-OPS-002,ORD-001.md,P0,Full,Kiểm tra trạng thái và phiên bản khi cập nhật. Chặn chuyển ngược hoặc bỏ bước.,FR-OPS-002-A | FR-OPS-002-B,2,Not Run
+FR-OPS-003,ORD-001.md,P0,Full,Khách hủy đơn mình khi PENDING; Staff/Admin vận hành hủy PENDING hoặc PREPARING và ghi lý do.,FR-OPS-003-A | FR-OPS-003-B,2,Not Run
+FR-OPS-004,ORD-001.md,P0,Full,"Khi hủy, hoàn tồn đúng SKU và số phần đã trừ một lần. Bỏ qua gói thuê mô phỏng.",FR-OPS-004-A | FR-OPS-004-B,2,Not Run
+FR-OPS-005,OPS-005.md,P0,Shop v0.3 • REVIEW,[MODIFIED] Admin hoặc Staff có quyền nhập được bổ sung tồn SKU kèm lý do. Tra lịch sử cần quyền đọc riêng.,FR-OPS-005-A | FR-OPS-005-B | AC-SH-OPS-005,3,Not Run
+FR-OPS-006,OPS-005.md,P0,Full,"Ghi người thao tác, thời điểm và giá trị trước, sau. Khách theo dõi được trạng thái mới.",FR-OPS-006-A | FR-OPS-006-B,2,Not Run
+FR-OPS-007,ORD-001.md,P1,Full,Tổng hợp số đơn hoàn tất và tổng giá trị mô phỏng theo khoảng ngày hoàn tất.,FR-OPS-007-A | FR-OPS-007-B,2,Not Run
+FR-OPS-031,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Theo dõi tồn khả dụng theo SKU,AC-SH-OPS-031,1,Not Run
+FR-OPS-032,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Nhập dương có nguồn và lý do,AC-SH-OPS-032,1,Not Run
+FR-OPS-033,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Điều chỉnh có lý do và giới hạn,AC-SH-OPS-033,1,Not Run
+FR-OPS-034,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Hoàn theo dòng bán gốc,AC-SH-OPS-034,1,Not Run
+FR-OPS-035,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Chốt bán nguyên tử theo SKU,AC-SH-OPS-035,1,Not Run
+FR-OPS-036,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Lưu vết bốn loại biến động,AC-SH-OPS-036,1,Not Run
+FR-OPS-037,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Chống gửi lặp cả khi mất phản hồi,AC-SH-OPS-037,1,Not Run
+FR-OPS-038,OPS-005.md,Chưa chốt,Shop v0.3 • REVIEW,Kiểm tra lại trước khi chốt,AC-SH-OPS-038,1,Not Run
+FR-ORD-001,ORD-001.md,P0,Full,"Quản lý nhiều dòng hàng, món và gói mẫu trong giỏ. Tách giỏ cá nhân khỏi giỏ phòng.",FR-ORD-001-A | FR-ORD-001-B,2,Not Run
+FR-ORD-002,ORD-001.md,P0,Full,"Kiểm tra địa chỉ, người đặt, trạng thái khóa phòng và số lượng trước khi tiếp nhận.",FR-ORD-002-A | FR-ORD-002-B,2,Not Run
+FR-ORD-003,ORD-001.md,P0,Full,Báo chênh giá/tồn/ phí theo dòng. Yêu cầu duyệt lại phiên bản mới.,FR-ORD-003-A | FR-ORD-003-B,2,Not Run
+FR-ORD-004,ORD-001.md,P0,Full,Khóa theo người đặt và nội dung; giữ kết quả tối thiểu 24h; chống trùng cả sau hạn lưu.,FR-ORD-004-A | FR-ORD-004-B,2,Not Run
+FR-ORD-005,ORD-001.md,P0,Full,Cho kiểm thử hai kết quả thanh toán mô phỏng. Thất bại không tạo đơn hoặc trừ tồn.,FR-ORD-005-A | FR-ORD-005-B,2,Not Run
+FR-ORD-006,ORD-001.md,P0,Shop v0.3 • REVIEW,"Ghi đơn, chi tiết, kho và dữ liệu chốt trong một giao dịch; lỗi phải rollback. Chốt bán nguyên tử theo SKU",FR-ORD-006-A | FR-ORD-006-B | AC-SH-ORD-006,3,Not Run
+FR-ORD-007,ORD-001.md,P0,Full,"Hiện mã đơn, tổng, trạng thái và lịch sử đúng chủ sở hữu. Giữ giá cũ sau khi giá bán thay đổi.",FR-ORD-007-A | FR-ORD-007-B,2,Not Run
+FR-ORD-008,ORD-001.md,P1,Full,Áp dụng tối đa một mã giảm giá hợp lệ và hiển thị khoản giảm trước khi chốt.,FR-ORD-008-A | FR-ORD-008-B,2,Not Run
+FR-PCB-001,PCB-001.md,P0,Full,"Cho chọn linh kiện theo nhóm và lọc CPU, bo mạch theo socket tương ứng.",FR-PCB-001-A | FR-PCB-001-B,2,Not Run
+FR-PCB-002,PCB-002.md,P0,Full,"Đối chiếu chuẩn DDR, tổng số thanh vật lý (kit × lượng), số khe và dung lượng hỗ trợ nếu có.",FR-PCB-002-A | FR-PCB-002-B,2,Not Run
+FR-PCB-003,PCB-001.md,P0,Full,Kiểm tra chuẩn vỏ máy và yêu cầu GPU rời nếu CPU không có iGPU.,FR-PCB-003-A | FR-PCB-003-B,2,Not Run
+FR-PCB-004,PCB-001.md,P0,Full,So sánh công suất nguồn với TDP ước tính cộng 100 W. Báo thiếu dữ liệu nếu chưa xác định được.,FR-PCB-004-A | FR-PCB-004-B,2,Not Run
+FR-PCB-005,PCB-001.md,P0,Full,"Tính tổng giá theo SKU và số lượng. Lưu, mở lại bản nháp của đúng tài khoản.",FR-PCB-005-A | FR-PCB-005-B,2,Not Run
+FR-PCB-006,PCB-001.md,P0,Shop v0.3 • REVIEW,"Kiểm tra đủ nhóm, SKU, tồn và mọi điều kiện tương thích trước khi thêm cả bộ. Chặn mua bộ sai hoặc thiếu thông số",FR-PCB-006-A | FR-PCB-006-B | AC-SH-PCB-006,3,Not Run
+FR-PCB-007,PCB-001.md,P1,Full,Liệt kê lịch sử cấu hình đã lưu theo thời gian và mở lại từng bản.,FR-PCB-007-A | FR-PCB-007-B,2,Not Run
+FR-PCB-031,PCB-001.md,Chưa chốt,Shop v0.3 • REVIEW,Chỉ nhận linh kiện CAT-02 đủ điều kiện,AC-SH-PCB-031,1,Not Run
+FR-PCB-032,PCB-001.md,Chưa chốt,Shop v0.3 • REVIEW,Kiểm tra thông số theo nhóm,AC-SH-PCB-032,1,Not Run
+FR-PCB-033,PCB-001.md,Chưa chốt,Shop v0.3 • REVIEW,Chặn mua bộ sai hoặc thiếu thông số,AC-SH-PCB-033,1,Not Run
+FR-ROM-001,ROM-001.md,P0,Full,"Tạo phòng với tên, thời gian, chủ phòng, ngân sách và danh sách thành viên.",FR-ROM-001-A | FR-ROM-001-B,2,Not Run
+FR-ROM-002,ROM-001.md,P0,Full,Tạo QR/link dùng lại 24 giờ và mời trực tiếp 5 phút qua mã tài khoản. Host có thể thu hồi liên kết.,FR-ROM-002-A | FR-ROM-002-B,2,Not Run
+FR-ROM-003,ROM-001.md,P0,Full,Không thêm trùng thành viên khi quét hoặc chấp nhận lời mời trên nhiều thiết bị.,FR-ROM-003-A | FR-ROM-003-B,2,Not Run
+FR-ROM-004,ROM-008.md,P0,Full,"Chỉ cho sửa dòng có quyền khi phòng mở. Khi thành viên rời, bỏ các dòng của họ và tính lại.",FR-ROM-004-A | FR-ROM-004-B,2,Not Run
+FR-ROM-005,ROM-008.md,P0,Full,"Chỉ Host khóa, mở lại trước đặt hoặc hủy; mỗi phòng đã đặt gắn tối đa một đơn.",FR-ROM-005-A | FR-ROM-005-B,2,Not Run
+FR-ROM-006,ROM-001.md,P0,Full,Chọn gói thuê máy chơi game mẫu theo buổi; ghi nhãn dự toán mô phỏng.,FR-ROM-006-A | FR-ROM-006-B,2,Not Run
+FR-ROM-007,ROM-001.md,P1,Full,Ghi yêu cầu thuê dự kiến theo thời gian và số bộ để nhân viên xem riêng trên đơn.,FR-ROM-007-A | FR-ROM-007-B,2,Not Run
+FR-ROM-008,ROM-008.md,P0,Full,"Host bổ nhiệm, thu hồi tối đa một Co-host và chuyển Host cho thành viên khác khi OPEN. Giữ join_seq, không tự kế nhiệm.",FR-ROM-008-A | FR-ROM-008-B,2,Not Run
+FR-SOC-001,SOC-001.md,P1,Full,Cho chủ cấu hình tạo và thu hồi liên kết xem một phiên bản đã lưu.,FR-SOC-001-A | FR-SOC-001-B,2,Not Run
+FR-SOC-002,SOC-001.md,P1,Full,Hiển thị trang chỉ đọc và từ chối chỉnh sửa bản gốc qua đường dẫn chia sẻ.,FR-SOC-002-A | FR-SOC-002-B,2,Not Run
+FR-SOC-003,SOC-001.md,P1,Full,"Giới hạn dữ liệu chia sẻ ở tên cấu hình, linh kiện, số lượng và giá tham khảo.",FR-SOC-003-A | FR-SOC-003-B,2,Not Run
+FR-SOC-004,SOC-001.md,P1,Full,"Tạo bản nháp riêng khi sao chép và đối chiếu giá, tồn, khả năng tương thích theo dữ liệu mới.",FR-SOC-004-A | FR-SOC-004-B,2,Not Run
+FR-SOC-005,SOC-001.md,P2,Missing,Cho đăng một bản chia sẻ lên danh sách cộng đồng và gỡ bài. Ẩn nội dung khi thu hồi nguồn.,FR-SOC-005-A | FR-SOC-005-B,2,Not Run
