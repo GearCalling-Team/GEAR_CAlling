@@ -6,9 +6,11 @@
 
 Cài Node.js 24 kèm npm. Nhấp đúp **Run-Local.cmd** trong thư mục backend. Nếu thiếu Express, tệp này chạy npm ci --ignore-scripts với package-lock.json. Lần đầu cần mạng để tải các gói. Nếu đã cài gói, có thể dùng `npm --prefix backend run local` từ gốc dự án.
 
-Lệnh mở server trên 127.0.0.1 cổng 4018, kiểm tra /health, /ready và gửi ShopFirstPage bằng POST. Cửa sổ hiển thị 9 sản phẩm mẫu và PASS. Giữ cửa sổ mở để dùng API, nhấn Ctrl+C để dừng. Nếu đã có server chạy, lệnh chỉ kiểm tra rồi thoát và giữ server cũ. Nếu ứng dụng khác chiếm cổng, hãy đổi PORT. Mở /graphql bằng thanh địa chỉ gửi GET nên sẽ thấy 405.
+Lệnh mở server trên 127.0.0.1 cổng 4018, kiểm tra /health, /ready và gửi ShopFirstPage bằng POST. Cửa sổ hiển thị 9 sản phẩm mẫu và PASS. Lệnh tự đóng server vừa mở khi kiểm tra xong, kể cả khi lỗi. Không cần Ctrl+C. Nếu đã có server chạy, lệnh chỉ kiểm tra rồi thoát và giữ server cũ. Nếu ứng dụng khác chiếm cổng, hãy đổi PORT. Mở /graphql bằng thanh địa chỉ gửi GET nên sẽ thấy 405.
 
-## Chạy từ thư mục gốc
+Trong VS Code, mở backend/package.json rồi bấm Run tại script `local` hoặc bấm ▶ cạnh `local` trong NPM SCRIPTS. Terminal giữ kết quả sau khi lệnh kết thúc. Nếu nhấp đúp Run-Local.cmd, cửa sổ chờ 8 giây để đọc kết quả rồi tự đóng. Muốn chạy liên tục mới dùng `start` hoặc `dev`.
+
+## Chạy liên tục từ thư mục gốc
 
 Dùng Node 24 như trong .nvmrc và npm. Chạy trên nhánh feature/api-01-shop-read hoặc develop sau khi PR được hợp nhất.
 
