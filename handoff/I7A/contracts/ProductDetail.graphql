@@ -1,0 +1,9 @@
+query ProductDetail($id: ID!) {
+  product(id: $id) {
+    id name
+    skus(page: {number: 1, size: 12}) {
+      items { id code status unitPrice available }
+      pageInfo { totalCount hasNextPage }
+    }
+  }
+}

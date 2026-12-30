@@ -1,0 +1,1 @@
+query CurrentBuyer { me { id displayName roles } }
