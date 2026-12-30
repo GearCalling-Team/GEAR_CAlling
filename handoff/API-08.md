@@ -1,5 +1,7 @@
 # API-08 · Hợp đồng API Web
 
+> [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. API HOLD, 0/60 resolver đã kiểm thử.
+
 [Đầu mối theo module](PROJECT.md) · [Claude cần đối chiếu](CLAUDE-FE.md) · [Ánh xạ màn hình và thao tác dự kiến](FE-SCREENS.csv). Với FE-B, rà danh mục và danh sách công khai trước.
 
 28/12/2026 · **Đã lập bảng đối chiếu · chưa chạy resolver** · Nhánh đề xuất `docs/api-web-contract` từ `develop` sau khi cập nhật.

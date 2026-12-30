@@ -1,5 +1,7 @@
 # Bàn giao cho nhóm hai người
 
+> [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. API HOLD, 0/60 resolver đã kiểm thử.
+
 > 2026-12-29 | [I5C SQL LAB and API review](DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
 
 
