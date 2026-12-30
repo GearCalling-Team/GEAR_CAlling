@@ -1,5 +1,7 @@
 # Bàn giao cho nhóm hai người
 
+**31/12 · BE-01** · [Kế hoạch Backend 3 tuần](I7A/BACKEND-PLAN.md) · [Checklist từng ngày](I7A/BACKEND-CHECKLIST.md) · [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) đã có 7/7 bài kiểm thử cho server và 3 truy vấn Shop trên nguồn giả. Chờ rà PR, giữ Dev43 chỉ đọc. Các ghi chú bên dưới là mốc trước BE-01.
+
 30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
 
 30/12 · [Phiếu API và QA](I7A/API-QA.md) · [Bảng tiến độ](I7A/API_PROGRESS.csv) · [SQL LAB](DB-I5C.md) · [VIP/Rush nháp sau MVP](../specs/VIP-RUSH-DRAFT.md). Ưu tiên I6I cho ánh xạ và I7A cho đợt một. Các mốc cũ dùng để truy vết.

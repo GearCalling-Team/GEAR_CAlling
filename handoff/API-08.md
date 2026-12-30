@@ -1,5 +1,7 @@
 # API-08 · Hợp đồng API Web
 
+**31/12 · BE-01** · [Kế hoạch Backend 3 tuần](I7A/BACKEND-PLAN.md) · [Checklist từng ngày](I7A/BACKEND-CHECKLIST.md) · [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) đã có 7/7 bài kiểm thử cho server và 3 truy vấn Shop trên nguồn giả. Chờ rà PR, giữ Dev43 chỉ đọc. Các ghi chú bên dưới là mốc trước BE-01.
+
 30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
 
 30/12 · [Đợt một](I7A/API-QA.md) ưu tiên 5 truy vấn đọc theo I6I. Luồng 6 ví dụ bên dưới có cả thao tác ghi ở đợt sau. [VIP và Rush](../specs/VIP-RUSH-DRAFT.md) mới là đề xuất, giữ nguyên SDL.
