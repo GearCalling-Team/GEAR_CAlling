@@ -1,0 +1,24 @@
+{
+  "name": "gear-calling-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "test:mock": "node ../handoff/I7A/test.mjs"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.0.0",
+    "@as-integrations/express5": "^1.1.2",
+    "express": "^5.1.0",
+    "graphql": "^16.11.0"
+  },
+  "overrides": {
+    "@graphql-tools/utils": "12.0.2"
+  }
+}
