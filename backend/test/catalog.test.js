@@ -141,3 +141,14 @@ test('FR-CAT-003 · price order, stock and empty pages', async t => {
     items: [], pageInfo: {totalCount:0, hasNextPage:false}
   })
 })
+
+test('FR-CAT-003 · empty JSON returns 400 and the next local check succeeds', async t => {
+  const { base } = await client(t)
+  const response = await fetch(base + '/graphql', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+  })
+  assert.equal(response.status, 400)
+  assert.equal((await response.json()).errors[0].extensions.code, 'BAD_REQUEST')
+  const { checkShop } = await import('../src/check-shop.js')
+  await checkShop(base)
+})

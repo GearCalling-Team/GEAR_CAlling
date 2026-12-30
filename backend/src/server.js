@@ -5,15 +5,31 @@ if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 4017) {
   throw new Error('Use PORT 1–65535, excluding the I7A mock port 4017')
 }
 
+const preview = process.argv.includes('--shop')
+const base = 'http://127.0.0.1:' + port
 const { app, stop } = await createApp()
-const http = app.listen(port, '127.0.0.1', error => {
+const http = app.listen(port, '127.0.0.1', async error => {
   if (error) {
-    console.error('Backend startup failed', error.code)
-    process.exitCode = 1
-    void stop()
-    return
+    await stop()
+    if (!preview || error.code !== 'EADDRINUSE') {
+      console.error('Backend startup failed', error.code)
+      process.exitCode = 1
+      return
+    }
+    console.log('Port in use. Checking existing server at ' + base)
+  } else {
+    console.log('GEAR_CAlling · local fixtures · ' + base + '/graphql')
   }
-  console.log('GEAR_CAlling · local fixtures · http://127.0.0.1:' + port + '/graphql')
+  if (!preview) return
+  try {
+    const { checkShop } = await import('./check-shop.js')
+    await checkShop(base)
+    if (!error) console.log('Server running. Press Ctrl+C to stop.')
+  } catch (failure) {
+    console.error('FAIL', failure.message, 'Check PORT and the local backend.')
+    process.exitCode = 1
+    if (!error) http.close(() => stop())
+  }
 })
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => http.close(() => stop()))
