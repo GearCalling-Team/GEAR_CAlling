@@ -1,6 +1,6 @@
 # API đợt 1 · Phiếu giao việc cho thành viên Backend và QA
 
-**30/12/2026 · Đã giao thiết kế, lập trình và kiểm thử cục bộ 5 Query.** Chủ dự án đã chốt thiết kế SQL + Docker làm mốc tham chiếu. Thành viên API nhận phần GraphQL và kiểm thử resolver. Chủ dự án cùng Claude đối chiếu FE qua mock và rà PR. Chưa có bằng chứng nghiệm thu resolver. Kết nối ứng dụng vào Dev43 vẫn HOLD.
+**30/12/2026 · Đã giao thiết kế, lập trình và kiểm thử cục bộ 5 Query.** Chủ dự án đã chốt thiết kế SQL + Docker làm mốc tham chiếu. Thành viên API nhận phần GraphQL và kiểm thử resolver. Chủ dự án cùng Claude đối chiếu FE qua mock và rà PR. Đã có [bằng chứng BE-01 cho 3 truy vấn danh mục](BE-01.md), chờ rà PR. Hai truy vấn cá nhân chưa chạy. Kết nối ứng dụng vào Dev43 vẫn HOLD.
 
 ## Bắt đầu ngay
 
@@ -28,7 +28,7 @@ Node 22 hoặc 24. Kỳ vọng 60 mã và tên trường khớp, 14 ca HTTP mock
 
 ## Hợp đồng đầu vào và ca nghiệm thu
 
-Giữ nguyên [SDL](../../docs/08-API/schema.graphql) và [tài liệu truy vấn](contracts/). Các kỳ vọng dưới đây dùng để thiết kế bộ test trên backend. Mỗi ca ở trạng thái NOT_RUN cho tới khi có bằng chứng. Kiểm thử thêm trường ngoài tài liệu mẫu bằng truy vấn test riêng trên backend. Không sửa mẫu để làm test đạt.
+Giữ nguyên [SDL](../../docs/08-API/schema.graphql) và [tài liệu truy vấn](contracts/). Các kỳ vọng dưới đây dùng để thiết kế bộ test trên backend. Xem kết quả T01–T04 trong [BE-01](BE-01.md). T05–T08 đang NOT_RUN. Kiểm thử thêm trường ngoài tài liệu mẫu bằng truy vấn test riêng trên backend. Không sửa mẫu để làm test đạt.
 
 | Ca / mã | Dữ liệu và thao tác | Kỳ vọng |
 | --- | --- | --- |
