@@ -1,6 +1,10 @@
 # GEAR_CAlling · Bàn giao toàn dự án
 
-28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**. Ưu tiên đối chiếu SQL, EER và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
+30/12 · [Đã giao API đợt 1](I7A/SPRINT-01.md) · Chốt thiết kế SQL + Docker làm mốc. Cho phép phát triển 5 Query và kiểm thử resolver với dữ liệu giả cục bộ. Kết nối Dev43 vẫn HOLD.
+
+30/12 · [API và QA đợt một](I7A/API-QA.md) · [Tiến độ 60 thao tác](I7A/API_PROGRESS.csv). Tách [VIP và Rush](../specs/VIP-RUSH-DRAFT.md) khỏi 11 nhóm và số FR hiện tại.
+
+28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · tích hợp Dev HOLD**. Ưu tiên đối chiếu SQL, EER và Docker. Web đang rà thiết kế. Thanh toán mô phỏng, Android sau Web.
 
 ## Nhận việc trong một phiên
 
@@ -8,7 +12,7 @@
 | --- | --- | --- |
 | Chủ dự án và BA | [Quyết định](../DECISIONS.md), [đồng bộ 01–09](SYNC-01-09.md) | Chốt phạm vi dữ liệu, quy tắc còn khác và phiên bản tài liệu được dùng. Duyệt riêng thay đổi Dev. |
 | SQL | [DB-17](DB-17.md), [kế hoạch Dev 3309](DB-3309.md) | Danh mục đối tượng đích, phiên bản, quyền tối thiểu, ca migration, bằng chứng khôi phục và chênh lệch. |
-| Backend và API | [D1–D7](API-INTEGRATION.md), [60 thao tác](API-SQL.csv) | Đề xuất schema và ví dụ thành công, sai quyền, xung đột. Ghi phiên bản, môi trường và những thao tác chưa có đường xử lý. |
+| Backend và API | [D1–D7](API-INTEGRATION.md), [60 thao tác I6I](API-I6I/Operations60.csv) | Đề xuất schema và ví dụ thành công, sai quyền, xung đột. Ghi phiên bản, môi trường và những thao tác chưa có đường xử lý. |
 | Claude phụ trách FE | [Quy ước](../CLAUDE.md), [phiếu công việc](CLAUDE-FE.md) | Trước mắt rà Shop cho Guest. Sau khi giao code, làm từng màn hình, tách mock và API thật, ghi ca đã thử. |
 | QA và người duyệt | [QA-10](QA-10.md), [14 ca liên lớp](FE-ACCEPTANCE.md), [15 ca Web](WEB-Trace.csv) | Tách kết quả LAB, migration, resolver, mock, trình duyệt. Mỗi kết quả gắn với bản chạy và bằng chứng đã lọc. |
 

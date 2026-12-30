@@ -1,5 +1,7 @@
 # Claude · Phiếu nhận việc frontend và tích hợp GraphQL
 
+30/12 · [I7A](I7A/CLAUDE-FE.md) là nguồn mẫu khi được giao code. Bắt đầu ShopFirstPage, dùng 5 tài liệu đọc. Phiếu FE-B bên dưới phục vụ khảo sát. [VIP/Rush](../specs/VIP-RUSH-DRAFT.md) chỉ rà đặc tả.
+
 28/12/2026 · **Nhiệm vụ đề xuất đầu tiên là FE-B, chỉ khảo sát.** Chưa chạy Claude Code, khởi tạo ứng dụng hoặc kết nối dịch vụ. [CLAUDE.md](../CLAUDE.md) giữ quy ước ổn định. Thay đổi nhiệm vụ ở đây và [CHECKLIST](CHECKLIST.md).
 
 ## Việc bị ảnh hưởng bởi SQL và Docker

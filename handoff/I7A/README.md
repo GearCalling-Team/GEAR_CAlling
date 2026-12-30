@@ -1,6 +1,8 @@
 # I7A · Hướng dẫn phối hợp Backend và Frontend
 
-**API HOLD** · Mock HTTP dùng dữ liệu giả, chỉ lắng nghe trên máy cá nhân. Không cần cài thư viện, mật khẩu hoặc MySQL. Chưa tích hợp dịch vụ Dev.
+[Phiếu thiết kế và kiểm thử](API-QA.md) · Bảng năm truy vấn, phân công và mẫu trả kết quả.
+
+**[Đã giao API đợt 1](SPRINT-01.md) · Kết nối Dev HOLD** · Mock HTTP dùng dữ liệu giả, chỉ lắng nghe trên máy cá nhân. Không cần cài thư viện, mật khẩu hoặc MySQL. Chưa tích hợp dịch vụ Dev.
 
 ## Chạy thử
 

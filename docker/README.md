@@ -1,5 +1,7 @@
 # Docker · MySQL 8.0.46
 
+30/12 · [Bàn giao API và QA](../handoff/I7A/API-QA.md). Để thử giao diện với I7A chỉ cần Node và mock HTTP cổng 4017 trên máy cá nhân. Không cần khởi động MySQL. [I5C](../handoff/DB-I5C.md) dùng container tạm với tmpfs, không mở cổng, tự xóa. Tách kết quả này khỏi thử nghiệm lưu volume Compose và Dev43.
+
 28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**.
 
 | Môi trường | Nhận diện | Mục đích |

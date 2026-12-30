@@ -1,8 +1,8 @@
 # Prompt cho thành viên Backend
 
-Chỉ dùng khi đã được giao triển khai. Trong thời gian API HOLD chỉ chạy mock độc lập.
+[Đợt 1 đã giao](SPRINT-01.md). Đọc ca T01–T08. Triển khai 5 Query và kiểm thử qua GraphQL server cục bộ với repository giả. Giữ kết nối Dev43 ở HOLD.
 
-Bạn phụ trách Backend GEAR CAlling. Đọc CLAUDE.md, HANDOFF.md, docs/08-API/schema.graphql, handoff/API-I6I/Operations60.csv và Routes.csv. Kiểm tra nhánh, thư mục thực tế, phiên bản và công cụ test hiện có. Làm trên nhánh Backend riêng. Giữ API HOLD với Dev.
+Bạn phụ trách Backend GEAR CAlling. Đọc AGENTS.md, HANDOFF.md, docs/08-API/schema.graphql, handoff/API-I6I/Operations60.csv và Routes.csv. Kiểm tra nhánh, thư mục thực tế, phiên bản và công cụ test hiện có. Làm trên nhánh Backend riêng. Giữ API HOLD với Dev.
 
 Đợt một chỉ triển khai các trường products, product, sku, me, myCart với lớp truy cập dữ liệu giả lập có thể thay thế. Bắt đầu bằng products. Không thay schema, quyền SQL hay frontend. Nếu thiếu nền tảng server, nêu lựa chọn tối thiểu và tách phần khởi tạo khỏi logic nghiệp vụ.
 

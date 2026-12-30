@@ -1,6 +1,6 @@
 # Prompt cho Claude Frontend
 
-Chỉ dùng khi đã được giao triển khai. Trong thời gian API HOLD chỉ chạy mock độc lập.
+Chỉ dùng khi đã được giao triển khai. Trong thời gian kết nối Dev HOLD chỉ chạy mock độc lập.
 
 Bạn phụ trách Frontend GEAR CAlling. Đọc CLAUDE.md, hướng dẫn FE hiện có, thiết kế UI/UX, SDL và tài liệu I6I. Xác nhận nhánh riêng, cấu trúc dự án, kiểu dữ liệu và hệ thống thiết kế trước khi sửa. Chỉ làm Frontend.
 
