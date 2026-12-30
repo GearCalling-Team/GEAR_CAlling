@@ -2,6 +2,14 @@
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ ba truy vấn công khai của Shop. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
 
+## Một cửa sổ VS Code cho toàn dự án
+
+Mở thư mục gốc chứa cả backend và frontend. Với máy mới, chạy `npm --prefix backend ci --ignore-scripts` một lần. Các script ở gốc chỉ gọi lại npm trong backend, không cần cài gói ở gốc.
+
+- Mở **Terminal → Run Task… → GEAR - check:backend** để chạy local, test và test:mock lần lượt. Dừng ngay ở bước lỗi. Terminal giữ kết quả. Có thể gọi từng bước bằng các tác vụ GEAR riêng.
+- Nếu có bảng NPM SCRIPTS, bấm ▶ tại `check:backend` trong package.json ở gốc. Từ terminal dùng `npm run check:backend`. Chỉ muốn xem sản phẩm thì chọn `local`.
+- Các tác vụ chỉ chạy khi được chọn và tự kết thúc. Server riêng đã mở vẫn được giữ nguyên.
+
 ## Chạy nhanh trên Windows
 
 Cài Node.js 24 kèm npm. Nhấp đúp **Run-Local.cmd** trong thư mục backend. Nếu thiếu Express, tệp này chạy npm ci --ignore-scripts với package-lock.json. Lần đầu cần mạng để tải các gói. Nếu đã cài gói, có thể dùng `npm --prefix backend run local` từ gốc dự án.

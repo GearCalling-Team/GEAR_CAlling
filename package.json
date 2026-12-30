@@ -1,0 +1,10 @@
+{
+  "name": "gear-calling",
+  "private": true,
+  "scripts": {
+    "local": "npm --prefix backend run local",
+    "test": "npm --prefix backend test",
+    "test:mock": "npm --prefix backend run test:mock",
+    "check:backend": "npm run local && npm test && npm run test:mock"
+  }
+}

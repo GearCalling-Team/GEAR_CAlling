@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GEAR - local",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": [],
+      "args": [
+        "run",
+        "local"
+      ]
+    },
+    {
+      "label": "GEAR - test",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": [],
+      "args": [
+        "run",
+        "test"
+      ]
+    },
+    {
+      "label": "GEAR - test:mock",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": [],
+      "args": [
+        "run",
+        "test:mock"
+      ]
+    },
+    {
+      "label": "GEAR - check:backend",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": [],
+      "args": [
+        "run",
+        "check:backend"
+      ]
+    }
+  ]
+}
