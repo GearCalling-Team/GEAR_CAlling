@@ -13,10 +13,10 @@ if not exist "node_modules\express\package.json" (
 call npm.cmd run local
 if errorlevel 1 goto failed
 popd
-pause
+timeout /t 8 >nul
 exit /b 0
 :failed
 echo Local check failed. See details above.
 popd
-pause
+timeout /t 8 >nul
 exit /b 1

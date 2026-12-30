@@ -24,11 +24,17 @@ const http = app.listen(port, '127.0.0.1', async error => {
   try {
     const { checkShop } = await import('./check-shop.js')
     await checkShop(base)
-    if (!error) console.log('Server running. Press Ctrl+C to stop.')
   } catch (failure) {
     console.error('FAIL', failure.message, 'Check PORT and the local backend.')
     process.exitCode = 1
-    if (!error) http.close(() => stop())
+  } finally {
+    if (!error) {
+      await new Promise(resolve => http.close(resolve))
+      await stop()
+      console.log('Local check finished. Temporary server stopped.')
+    } else {
+      console.log('Local check finished. Existing server left running.')
+    }
   }
 })
 for (const signal of ['SIGINT', 'SIGTERM']) {
