@@ -1,9 +1,6 @@
 # Bàn giao cho nhóm hai người
 
-> [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. API HOLD, 0/60 resolver đã kiểm thử.
-
-> 2026-12-29 | [I5C SQL LAB and API review](DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
-
+30/12 · [Phiếu API và QA](I7A/API-QA.md) · [Bảng tiến độ](I7A/API_PROGRESS.csv) · [SQL LAB](DB-I5C.md) · [VIP/Rush nháp sau MVP](../specs/VIP-RUSH-DRAFT.md). Ưu tiên I6I cho ánh xạ và I7A cho đợt một. Các mốc cũ dùng để truy vết.
 
 [Toàn dự án theo 11 nhóm](PROJECT.md) · [Claude và mẫu giao việc](CLAUDE-FE.md) · [62 màn hình](FE-SCREENS.csv) · [Kế hoạch chuyển Dev](DB-3309.md).
 

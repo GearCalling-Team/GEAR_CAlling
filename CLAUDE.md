@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+## Nhận việc theo đợt
+
+- Đợt I7A · [Phiếu API và QA](handoff/I7A/API-QA.md) và [prompt FE](handoff/I7A/CLAUDE-FE.md). Nếu được giao thử mock, dùng ShopFirstPage trước, lấy nguyên tài liệu từ contracts và không gửi cookie. Giữ X-Mock-Mode trong client giả lập. Không dùng 14 ca HTTP thay cho kết quả UI.
+- Thành viên Backend dùng [phiếu riêng](handoff/I7A/CLAUDE-BE.md). Giữ phạm vi FE của phiên này. [VIP/Rush](specs/VIP-RUSH-DRAFT.md) đang chờ duyệt, chưa thêm trường, màn hình hoặc dữ liệu mẫu.
+
 ## 1. Vai trò và giới hạn
 
 - Trao đổi bằng tiếng Việt. Dùng tiếng Anh cho định danh mã nguồn và tên operation.

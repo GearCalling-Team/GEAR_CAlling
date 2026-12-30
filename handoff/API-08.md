@@ -1,5 +1,7 @@
 # API-08 · Hợp đồng API Web
 
+30/12 · [Đợt một](I7A/API-QA.md) ưu tiên 5 truy vấn đọc theo I6I. Luồng 6 ví dụ bên dưới có cả thao tác ghi ở đợt sau. [VIP và Rush](../specs/VIP-RUSH-DRAFT.md) mới là đề xuất, giữ nguyên SDL.
+
 > [I7A · Mock cho Backend và Frontend](I7A/README.md) · 5 truy vấn mẫu, 14 ca HTTP đạt, 60 tên thao tác khớp. API HOLD, 0/60 resolver đã kiểm thử.
 
 [Đầu mối theo module](PROJECT.md) · [Claude cần đối chiếu](CLAUDE-FE.md) · [Ánh xạ màn hình và thao tác dự kiến](FE-SCREENS.csv). Với FE-B, rà danh mục và danh sách công khai trước.
@@ -40,6 +42,6 @@ Product thiếu slug và description trong SDL. Sku.available chưa biểu diễ
 
 ## Rà soát 27/12 · Chưa triển khai Web
 
-[60 thao tác](API-SQL.csv) · [6 ví dụ và D1–D7](API-INTEGRATION.md). Chỉ dùng để rà thiết kế. Chờ đủ [12 nhóm, bao gồm 100% migration Dev](DB-3309.md). Rà [bốn thủ tục mới và các ca dự kiến E.8](API-INTEGRATION.md) trước khi đề xuất thay đổi SDL.
+[60 thao tác](API-SQL.csv) · [6 ví dụ và D1–D7](API-INTEGRATION.md). Chỉ dùng để rà thiết kế. Chờ đủ [12 nhóm, bao gồm 100% migration Dev](DB-3309.md). Rà [bốn thủ tục mới và các ca E.8 trên LAB](API-INTEGRATION.md) trước khi đề xuất thay đổi SDL.
 
 **Bước tiếp theo** · Ghi lựa chọn D2–D4 cùng DB và FE, đặc biệt giá đã xem cho 038 và đường đọc thuần cho 036.
