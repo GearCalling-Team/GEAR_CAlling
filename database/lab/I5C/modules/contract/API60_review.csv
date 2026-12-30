@@ -1,0 +1,61 @@
+﻿ID,Root,Field,Scope,Classification_I4A,References_I4A,I4_review,Document,Acceptance_or_review,Resolver
+API-IAM-001,Query,me,Authenticated self,GAP,-,SQL_LAB_PASS_I4B,README.md,Tài khoản B không thể chỉ định id A. Kiểm thử resolver và quyền đọc email.,NOT_RUN
+API-IAM-002,Mutation,register,Guest,SERVICE,gear_identity.enroll_member [u_mail_api],NOT_ASSESSED_HERE,,LAB giới hạn Gmail và chưa cấp phiên. Xác định bước xác minh.,NOT_RUN
+API-IAM-003,Mutation,login,Guest,SERVICE,gear_identity.credential_snapshot [u_auth_api] | gear_identity.open_session [u_auth_api],NOT_ASSESSED_HERE,,Backend xác thực mật khẩu trước khi cấp phiên. Chốt cookie và thời hạn.,NOT_RUN
+API-IAM-004,Mutation,logout,Authenticated self,SERVICE,gear_service.session_logout [session_api],NOT_ASSESSED_HERE,,Phân biệt CURRENT và ALL. Xóa cache riêng của phiên.,NOT_RUN
+API-IAM-005,Mutation,setAccountRole,Admin,GAP,-,SQL_LAB_PASS_I4L_SDL_REVIEW,AccountRole.md,Không tự nâng quyền hoặc bỏ Admin cuối. Hai thay đổi cạnh tranh chỉ một được áp dụng.,NOT_RUN
+API-CAT-006,Query,categories,Public,GAP,-,SQL_LAB_PASS_I4K_SCOPE_REVIEW,Categories.md,Chốt phạm vi toàn cục và Rental trước khi mở resolver.,NOT_RUN
+API-CAT-007,Query,products,Public,VIEW,gear_calling_dev.vw_product_catalog [gear_dev],SQL_LAB_PASS_I4B,README.md,"Lọc LIVE trước đếm, tách Shop khỏi Food, chốt khả dụng và phân trang SKU.",NOT_RUN
+API-CAT-008,Query,product,Public,VIEW,gear_calling_dev.vw_product_catalog [gear_dev] | gear_calling_dev.vw_sku_detail [gear_dev],SQL_LAB_PASS_I4B,README.md,"Thiếu slug, description. Giới hạn trường công khai và SKU LIVE.",NOT_RUN
+API-CAT-009,Query,sku,Public,VIEW,gear_calling_dev.vw_sku_detail [gear_dev],NOT_ASSESSED_HERE,,Che giá vốn và tồn chi tiết. Xử lý ẩn và giá chưa duyệt.,NOT_RUN
+API-CAT-010,Mutation,saveProduct,Admin,SERVICE,gear_service.catalog_draft [catalog_api],NOT_ASSESSED_HERE,,"Tạo đồng thời mẫu và SKU. Chốt sửa mẫu có sẵn, xung đột slug.",NOT_RUN
+API-CAT-011,Mutation,saveSku,Admin,SERVICE,gear_service.catalog_draft [catalog_api],NOT_ASSESSED_HERE,,Thiếu đường rõ ràng để thêm biến thể cho mẫu cũ hoặc sửa specs.,NOT_RUN
+API-CAT-012,Mutation,publishSku,Admin,SERVICE,gear_service.catalog_status [catalog_api] | gear_service.combo_status [y_catalog_api],NOT_ASSESSED_HERE,,"Rẽ theo loại SKU. HIDDEN không gửi giá mới, LIVE phải duyệt giá và phiên bản.",NOT_RUN
+API-PCB-013,Query,myBuilds,Member own,VIEW,gear_calling_dev.vw_build_summary [gear_dev],NOT_ASSESSED_HERE,,Lọc chủ từ phiên trước khi đếm.,NOT_RUN
+API-PCB-014,Query,build,Member own,REVIEW,gear_frame.sp_get_build_details [-],SQL_LAB_PASS_I4H,Builder.md,Bản của A bị từ chối với phiên B. Đối chiếu phiên bản đang chọn.,NOT_RUN
+API-PCB-015,Query,checkBuild,Member,REVIEW,gear_frame.sp_validate_build_data [-],SQL_LAB_PASS_I4H,Builder.md,"Thiếu cấu hình, thiếu khe RAM hoặc không tương thích trả lý do và chặn mua, không lưu tạm.",NOT_RUN
+API-PCB-016,Mutation,saveBuild,Member own,SERVICE,gear_write.build_save [s_builder_api],SQL_LAB_PASS_I4H,Builder.md,Phân biệt bản mới và nối phiên bản. Chuyển baseVersionId sang điều kiện SQL phù hợp.,NOT_RUN
+API-PCB-017,Mutation,addBuildToCart,Member own,SERVICE,gear_write.build_to_cart [s_builder_api],SQL_LAB_PASS_I4J_PERSONAL,BuildCart.md,"Giỏ cá nhân trước. Kiểm tra giá, tồn, tương thích và giỏ phòng riêng.",NOT_RUN
+API-FOD-018,Query,foodMenu,Public,VIEW,gear_calling_dev.vw_food_menu [gear_dev] | gear_calling_dev.vw_food_combo_details [gear_dev],NOT_ASSESSED_HERE,,Chốt cách hiển thị giới hạn theo nguyên liệu dùng chung.,NOT_RUN
+API-FOD-019,Mutation,setFoodLine,Member own or room member,SERVICE,gear_service.cart_set_line [cart_api] | gear_write.room_item [s_social_api],NOT_ASSESSED_HERE,,Chọn đúng giỏ và giá đã xem. Không giữ hàng.,NOT_RUN
+API-FOD-020,Mutation,saveCombo,Admin,SERVICE,gear_service.combo_draft [y_catalog_api] | gear_service.combo_status [y_catalog_api],NOT_ASSESSED_HERE,,ComboInput thiếu thuộc tính tạo mới. Tách sửa công thức và duyệt bán.,NOT_RUN
+API-FOD-021,Query,foodPolls,Room member,GAP,-,SQL_LAB_PASS_I4C,Room.md,Thành viên đã rời không xem được. Không rò tổng phiếu phòng khác.,NOT_RUN
+API-FOD-022,Mutation,createFoodPoll,Primary host,SERVICE,gear_write.food_poll [s_social_api],SQL_LAB_PASS_I4C,Room.md,OPEN do Host. Chỉ một phiếu mở mỗi phòng.,NOT_RUN
+API-FOD-023,Mutation,voteFood,Room member,SERVICE,gear_write.food_poll [s_social_api],SQL_LAB_PASS_I4C,Room.md,VOTE và UNVOTE. Chốt thay lựa chọn và phiên bản phòng.,NOT_RUN
+API-FOD-024,Mutation,approveFoodPoll,Primary host,SERVICE,gear_write.food_poll [s_social_api],SQL_LAB_PASS_I4C,Room.md,"Cần CLOSE trước APPROVE. LAB thêm một phần, SDL có quantity.",NOT_RUN
+API-ROM-025,Query,room,Room member,VIEW,gear_calling_dev.vw_room_members [gear_dev] | gear_calling_dev.vw_room_cart_details [gear_dev],NOT_ASSESSED_HERE,,Kiểm tra thành viên trước khi trả dữ liệu. Làm rõ Co-host và phiên bản.,NOT_RUN
+API-ROM-026,Query,myRooms,Member own,VIEW,gear_calling_dev.vw_room_members [gear_dev],NOT_ASSESSED_HERE,,"Lọc theo người dùng rồi phân trang, không lộ phòng khác.",NOT_RUN
+API-ROM-027,Mutation,createRoom,Member,SERVICE,gear_write.room_create [s_social_api],NOT_ASSESSED_HERE,,"Kiểm tra người tạo là Host, giỏ phòng tách khỏi giỏ riêng.",NOT_RUN
+API-ROM-028,Mutation,createInvite,Primary host,SERVICE,gear_write.room_invite [s_social_api],NOT_ASSESSED_HERE,,"Phân biệt DIRECT và LINK, hết hạn và người nhận.",NOT_RUN
+API-ROM-029,Mutation,revokeInvite,Primary host,SERVICE,gear_write.invite_reply [s_social_api],NOT_ASSESSED_HERE,,REVOKE do Host. Chốt điều kiện thu hồi từng kiểu lời mời.,NOT_RUN
+API-ROM-030,Mutation,joinRoom,Member,SERVICE,gear_write.invite_reply [s_social_api],NOT_ASSESSED_HERE,,"JOIN kiểm tra người nhận, hạn và phòng mở. Phân biệt từ chối.",NOT_RUN
+API-ROM-031,Mutation,leaveRoom,Room member except primary host,SERVICE,gear_write.room_manage [s_social_api],NOT_ASSESSED_HERE,,LEAVE thu dọn dòng và phiếu. Host cần chuyển quyền trước.,NOT_RUN
+API-ROM-032,Mutation,setRoomState,Primary host,SERVICE,gear_service.room_lock [party_api] | gear_write.room_manage [s_social_api],NOT_ASSESSED_HERE,,OPEN và LOCKED khác CANCEL. Đối chiếu enum và quyền.,NOT_RUN
+API-ROM-033,Mutation,removeRoomLine,Primary host,GAP,-,SQL_LAB_PASS_I4C,Room.md,Co-host không thể xóa thay Host. Sai phòng hoặc version không thay đổi giỏ.,NOT_RUN
+API-BUD-034,Query,roomBudget,Room member,VIEW,gear_calling_dev.vw_room_budget_summary [gear_dev],NOT_ASSESSED_HERE,,Thành viên cùng phòng. Chốt làm tròn và thứ tự chia.,NOT_RUN
+API-BUD-035,Mutation,setRoomBudget,Primary host,SERVICE,gear_write.room_manage [s_social_api],NOT_ASSESSED_HERE,,BUDGET do Host khi OPEN và đúng phiên bản.,NOT_RUN
+API-ORD-036,Query,myCart,Member own,GAP,-,SQL_LAB_PASS_I4B,README.md,Hai lần đọc không INSERT. Phân biệt null với giỏ có lines rỗng. Chốt SKU combo.,NOT_RUN
+API-ORD-037,Mutation,ensureMyCart,Member own,SERVICE,gear_service.cart_open [cart_api],SQL_LAB_PASS_I4B,README.md,"Tách hai tập kết quả, bổ sung lineId và subtotal bằng đường đọc được phép.",NOT_RUN
+API-ORD-038,Mutation,setCartLine,Member own or room member,SERVICE,gear_service.cart_set_line [cart_api] | gear_write.room_item [s_social_api],SQL_LAB_PASS_I4B,README.md,Thiếu giá đã xem. Tách version giỏ riêng và phòng. Xác định chính sách hết hàng.,NOT_RUN
+API-ORD-039,Mutation,removeCartLine,Member own line or primary host,SERVICE,gear_service.cart_set_line [cart_api] | gear_write.room_item [s_social_api],NOT_ASSESSED_HERE,,Ánh xạ lineId sang SKU đúng chủ. Xóa giỏ cá nhân bằng lượng 0 và giá NULL.,NOT_RUN
+API-DEL-040,Query,deliveryQuote,Buyer or primary host,GAP,-,SQL_LAB_PASS_I4M_POLICY_REVIEW,DeliveryQuote.md,Địa chỉ ngoài vùng và báo giá hết hạn không tự chấp nhận phí.,NOT_RUN
+API-ORD-041,Query,checkoutPreview,Buyer or primary host,GAP,-,SQL_LAB_PASS_I4N_PREVIEW,CheckoutPreview.md,Thay giỏ hoặc giá phải tính lại. Không tạo đơn hoặc giữ tồn khi chỉ xem.,NOT_RUN
+API-ORD-042,Mutation,checkout,Buyer or primary host,SERVICE,gear_service.checkout_order [checkout_api] | gear_service.checkout_room [party_api],SQL_LAB_PASS_I4E_ROOM,RoomCheckout.md,"Chốt binding báo giá và địa chỉ, khóa chống lặp, xác nhận số tiền, mô phỏng thanh toán.",NOT_RUN
+API-ORD-043,Query,checkoutStatus,Buyer own,GAP,-,SQL_LAB_PASS_I4D,CheckoutStatus.md,Mất phản hồi đọc lại cùng khóa. Người khác không thể phân biệt khóa có tồn tại.,NOT_RUN
+API-ORD-044,Query,myOrders,Member own,VIEW,gear_calling_dev.vw_order_history [gear_dev],NOT_ASSESSED_HERE,,Lọc đúng chủ trước đếm và phân trang.,NOT_RUN
+API-ORD-045,Query,order,Buyer own or processing staff/admin,VIEW,gear_calling_dev.vw_order_details [gear_dev] | gear_calling_dev.vw_order_history [gear_dev],NOT_ASSESSED_HERE,,Giới hạn địa chỉ theo chủ đơn hoặc nhân sự được phép.,NOT_RUN
+API-OPS-046,Mutation,cancelOrder,Buyer own PENDING or staff/admin permitted,SERVICE,gear_service.order_stock [order_api],NOT_ASSESSED_HERE,,"CANCEL kiểm tra trạng thái, lý do và hoàn một lần.",NOT_RUN
+API-OPS-047,Query,orderQueue,Staff/Admin,VIEW,gear_calling_dev.vw_order_history [gear_dev],NOT_ASSESSED_HERE,,Xác thực quyền xử lý và bộ lọc trạng thái. Giới hạn dữ liệu cá nhân.,NOT_RUN
+API-OPS-048,Mutation,advanceOrder,Staff/Admin,GAP,-,SQL_LAB_PASS_I4G,OrderSales.md,Sai version hoặc chuyển ngược bị từ chối. Không xuất kho lần hai.,NOT_RUN
+API-OPS-049,Query,inventory,Admin,MIXED,gear_calling_dev.vw_product_inventory [gear_dev] | gear_service.inventory_access [iam_api],NOT_ASSESSED_HERE,,Đối chiếu SDL Admin và quyền đọc kho từng tài khoản.,NOT_RUN
+API-OPS-050,Mutation,adjustStock,Admin,SERVICE,gear_service.stock_change [stock_api],NOT_ASSESSED_HERE,,Tách ADJUST và RETURN khỏi nhập hàng. Chốt khóa gửi lại và lý do.,NOT_RUN
+API-OPS-051,Query,stockMoves,Admin,REVIEW,gear_frame.sp_reconcile_inventory [-],SQL_LAB_PASS_I4F,AdminRead.md,Không trả request_key hay tham chiếu nhạy cảm. Không lặp giữa hai trang.,NOT_RUN
+API-OPS-052,Query,auditEvents,Admin,GAP,-,SQL_LAB_PASS_I4F,AdminRead.md,Member và Staff bị từ chối. Kiểm tra cả nested JSON.,NOT_RUN
+API-OPS-053,Query,salesSummary,Admin,REVIEW,gear_frame.sp_get_sales_report [-] | gear_calling_dev.vw_daily_sales_summary [gear_dev],SQL_LAB_PASS_I4G,OrderSales.md,"Đơn hủy không tính doanh thu, biên kỳ không đếm hai lần.",NOT_RUN
+API-GAM-054,Query,leaderboard,Room member; P1,REVIEW,gear_frame.sp_get_room_leaderboard [-],SQL_LAB_PASS_I4I,ReactionTime.md,"Đồng điểm đồng hạng, tie-break phân trang ổn định. Không lấy kết quả phòng khác.",NOT_RUN
+API-GAM-055,Mutation,startGame,Room member; P1,GAP,-,SQL_LAB_PASS_I4I,ReactionTime.md,"Đúng 5 lượt hợp lệ, từ chối replay, sai người, sai phòng và bấm sớm.",NOT_RUN
+API-GAM-056,Mutation,finishGame,Room member; P1,SERVICE,gear_write.finish_round [s_play_api],SQL_LAB_PASS_I4I,ReactionTime.md,"Giữ đúng thứ tự 5 lượt hợp lệ, kiểm tra replay và tên trường.",NOT_RUN
+API-SOC-057,Mutation,shareBuild,Member own; P1,SERVICE,gear_write.build_share [s_builder_api],SQL_LAB_PASS_I4H,Builder.md,Bật chia sẻ đúng phiên bản. Không ghi mã chia sẻ vào log.,NOT_RUN
+API-SOC-058,Query,sharedBuild,Public with valid token; P1,SERVICE,gear_write.shared_build [s_builder_api],NOT_ASSESSED_HERE,,"Chỉ dòng LIVE, ẩn danh tính chủ, xử lý liên kết đã thu hồi.",NOT_RUN
+API-SOC-059,Mutation,revokeShare,Member own; P1,SERVICE,gear_write.build_share [s_builder_api],SQL_LAB_PASS_I4H,Builder.md,Tắt đúng phiên bản. Kiểm tra chủ và đọc lại link cũ.,NOT_RUN
+API-SOC-060,Mutation,cloneSharedBuild,Member; P1,GAP,-,SQL_LAB_PASS_I4H,Builder.md,Token thu hồi bị từ chối. Sửa bản sao không đổi bản gốc.,NOT_RUN

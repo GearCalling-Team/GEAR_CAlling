@@ -4,7 +4,7 @@
 
 ## Việc bị ảnh hưởng bởi SQL và Docker
 
-[LAB E.7 R1](../database/docs/reviews/17.12E_LAB.md) đã đạt. E.8 hiện là kịch bản cần xác nhận. [API HOLD](DB-3309.md). Không tự bắt đầu code hoặc bật endpoint sau một lượt LAB.
+[Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) đã phục hồi độc lập. [API HOLD](DB-3309.md). Giữ phạm vi FE-B, không tự bật endpoint hoặc kết nối MySQL.
 
 | Việc | Đối chiếu với người làm API | Kết quả mong đợi trên UI khi được giao triển khai |
 | --- | --- | --- |

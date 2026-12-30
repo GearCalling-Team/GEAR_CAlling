@@ -1,0 +1,64 @@
+query Me {
+  me { id displayName roles }
+}
+
+query ShopProducts($filter: ProductFilter, $page: PageInput) {
+  products(filter: $filter, page: $page) {
+    items {
+      id
+      name
+      imageUrl
+      category { id name }
+      brand { id name }
+      skus {
+        items { id variant status unitPrice available }
+        pageInfo { hasNextPage }
+      }
+    }
+    pageInfo { page pageSize totalCount totalPages hasNextPage hasPreviousPage }
+  }
+}
+
+query ProductDetail($id: ID!, $page: PageInput) {
+  product(id: $id) {
+    id
+    name
+    imageUrl
+    category { id name }
+    brand { id name }
+    skus(page: $page) {
+      items { id code variant specs unitPrice available status version }
+      pageInfo { page totalPages hasNextPage }
+    }
+  }
+}
+
+mutation EnsureMyCart {
+  ensureMyCart {
+    cart { id version subtotal lines { id skuId quantity seenPrice } }
+    errors { code field messageKey retryable }
+  }
+}
+
+mutation SetCartLine($input: CartLineInput!) {
+  setCartLine(input: $input) {
+    cart { id version subtotal lines { id skuId quantity seenPrice } }
+    errors { code field messageKey retryable }
+  }
+}
+
+query MyCart {
+  myCart {
+    id
+    version
+    subtotal
+    lines {
+      id
+      skuId
+      quantity
+      seenPrice
+      sku { id variant status unitPrice available product { id name imageUrl } }
+    }
+  }
+}
+

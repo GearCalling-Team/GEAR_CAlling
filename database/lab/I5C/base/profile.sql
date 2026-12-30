@@ -1,0 +1,5 @@
+SELECT CONCAT(routine_schema,'.',routine_name), SHA2(HEX(routine_definition),256),definer,security_type,sql_data_access,is_deterministic,sql_mode,character_set_client,collation_connection,database_collation
+FROM information_schema.routines WHERE routine_type='PROCEDURE' AND routine_schema IN ('gear_calling_dev','gear_service','gear_frame','gear_write','gear_identity','ops005_lab') ORDER BY routine_schema,routine_name;
+SELECT CONCAT(specific_schema,'.',specific_name),ordinal_position,parameter_mode,parameter_name,dtd_identifier,character_set_name,collation_name
+FROM information_schema.parameters WHERE routine_type='PROCEDURE' AND specific_schema IN ('gear_calling_dev','gear_service','gear_frame','gear_write','gear_identity','ops005_lab') ORDER BY specific_schema,specific_name,ordinal_position;
+SELECT CONCAT(Db,'.',Routine_name),User,Host,Proc_priv FROM mysql.procs_priv WHERE Routine_type='PROCEDURE' AND Db IN ('gear_calling_dev','gear_service','gear_frame','gear_write','gear_identity','ops005_lab') AND User<>'root' ORDER BY Db,Routine_name,User,Host;

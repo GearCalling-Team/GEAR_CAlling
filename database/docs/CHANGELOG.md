@@ -1,10 +1,17 @@
 # Nhật ký xác minh database
 
+> 2026-12-29 | [I5C SQL LAB and API review](../../handoff/DB-I5C.md) | 43 core tables, 81 procedures in LAB. Dev43 remains at 64 procedures as of H6. API HOLD.
+
+
 Các mốc ghi ngày đối chiếu bằng chứng. Thay đổi trên nhánh này chỉ cập nhật tài liệu.
 
-## 28/12/2026 · Cập nhật đến E.7 R1
+## 28/12/2026 · Dev43
 
-[Diễn tập SQL và Compose](reviews/17.12E_LAB.md) từ 17.11F–H, kiểm kê A, sao lưu B đến phục hồi tích hợp E.7 R1. E.8 chờ xác nhận. [Tiêu chí mới](../../handoff/DB-3309.md) được chấm riêng theo nhóm. Không áp dụng thay đổi Dev.
+[E.8 đến H.6](reviews/17.12H_DEV43.md) · Đã chuyển cổng 3309 và kiểm tra khôi phục. Bổ sung truy vấn kiểm kê chỉ đọc. Giữ API HOLD.
+
+## 28/12/2026 · Lịch sử đến E.7 R1
+
+[Diễn tập SQL và Compose](reviews/17.12E_LAB.md) từ 17.11F–H đến phục hồi tích hợp E.7 R1. Khi đó Dev còn 42 bảng.
 
 ## 27/12/2026 · Đối chiếu P–Z, 17.10 và 17.11B–E R1
 

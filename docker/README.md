@@ -1,18 +1,18 @@
 # Docker · MySQL 8.0.46
 
-**28/12/2026 · Dev 3309 HOLD**. Xem [bằng chứng LAB](../database/docs/reviews/17.12E_LAB.md) và [điều kiện chuyển Dev](../handoff/DB-3309.md) trước khi nhận việc.
+28/12/2026 · [Dev43 · H.6](../database/docs/reviews/17.12H_DEV43.md) · **Dev43 chỉ đọc · API HOLD**.
 
 | Môi trường | Nhận diện | Mục đích |
 | --- | --- | --- |
-| Dev | `gear-calling-mysql`, `127.0.0.1:3309` trên Windows → 3306 trong container | Kết nối Workbench hiện có. Đã kiểm kê và sao lưu. Chưa chuyển bản LAB. |
-| LAB J | Cổng 3310 riêng | Không dùng làm nguồn hoặc đích của lượt E.7 R1. |
+| Dev | `gear-calling-mysql-dev43`, `127.0.0.1:3309` → 3306 | MySQL 8.0.46, restart=no, hai cờ chỉ đọc bật, event scheduler tắt. |
+| Hai container cũ | `gear-calling-mysql` và `gear-calling-mysql-v2` đều dừng | Không bấm Start all. v2 dùng chung volume với Dev43. |
 | LAB Compose dùng một lần | Project và volume riêng, không công bố cổng | Phục hồi, restart và recreate trên cùng volume. Dữ liệu thử không xuất hiện ở Dev. |
 
 ## Đọc kết quả
 
 - **Import** kiểm tra bản xuất có thể nạp vào máy mới. Kiểm UUID máy, cấu trúc, quyền và dữ liệu. B là bản sao đã kiểm tra của phạm vi Dev, không phải ảnh toàn máy.
 - **Restart** kiểm tra khi khởi động lại container. **Recreate** kiểm tra tạo lại container gắn đúng volume dữ liệu. Đạt cả hai vẫn cần phương án phục hồi khi mất volume.
-- **E.8** dự kiến thử ghi sau recreate. Không coi kết quả E.7 R1 là bằng chứng cho việc khởi động lại sau các ghi E.8.
+- **E.8** đạt trên LAB. H.5 xác minh restart Dev43. H.6 nhập lại bản sao vào tmpfs tách biệt. Chưa xác minh tạo lại Dev43 bằng Compose.
 
 ## Khi có vấn đề
 

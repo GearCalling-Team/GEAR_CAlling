@@ -1,0 +1,11 @@
+# Review only, to be considered alongside input.review.graphql.
+# For APPROVE reject omitted/invalid prices in the resolver.
+extend input ApprovePollInput {
+  expectedUnitPrice: Money
+}
+extend type FoodPoll {
+  myVoteSkuId: ID
+}
+extend type Mutation {
+  closeFoodPoll(roomId: ID!, pollId: ID!, expectedVersion: Version!): PollPayload!
+}

@@ -1,0 +1,5 @@
+# Review only. Bind expectedUnitPrice for quantity > 0. Omit for removal.
+# Applies to setFoodLine as well. No production SDL change here.
+extend input CartLineInput {
+  expectedUnitPrice: Money
+}

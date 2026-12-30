@@ -1,0 +1,15 @@
+query ShopFirstPage {
+  products(page: {number: 1, size: 9}) {
+    items {
+      id
+      name
+      skus(page: {number: 1, size: 12}) {
+        items { id code status unitPrice available }
+        pageInfo { totalCount hasNextPage }
+      }
+    }
+    pageInfo { page pageSize totalCount totalPages hasNextPage }
+  }
+}
+query CurrentBuyer { me { id displayName roles } }
+query PersonalCart { myCart { id version subtotal } }

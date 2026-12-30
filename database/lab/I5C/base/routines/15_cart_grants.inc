@@ -1,0 +1,10 @@
+GRANT SELECT,INSERT(account_id),UPDATE(version) ON gear_calling_dev.carts TO 'cart_owner'@'localhost';
+GRANT SELECT,INSERT(cart_id,added_by,sku_id,quantity,seen_price),UPDATE(quantity,seen_price),DELETE ON gear_calling_dev.cart_lines TO 'cart_owner'@'localhost';
+GRANT SELECT(id,product_id,unit_price,status) ON gear_calling_dev.skus TO 'cart_owner'@'localhost';
+GRANT SELECT(id,kind) ON gear_calling_dev.products TO 'cart_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_actor TO 'cart_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_right TO 'cart_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.cart_open TO 'cart_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.cart_set_line TO 'cart_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.cart_open TO 'cart_api'@'%';
+GRANT EXECUTE ON PROCEDURE gear_service.cart_set_line TO 'cart_api'@'%';

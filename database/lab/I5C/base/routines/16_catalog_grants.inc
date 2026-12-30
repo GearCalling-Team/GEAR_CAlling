@@ -1,0 +1,13 @@
+GRANT SELECT(id,code) ON gear_calling_dev.roles TO 'catalog_owner'@'localhost';
+GRANT SELECT(account_id,role_id) ON gear_calling_dev.account_roles TO 'catalog_owner'@'localhost';
+GRANT SELECT(id) ON gear_calling_dev.categories TO 'catalog_owner'@'localhost';
+GRANT SELECT(id) ON gear_calling_dev.brands TO 'catalog_owner'@'localhost';
+GRANT SELECT(id,category_id,brand_id,name,slug,kind),INSERT(category_id,brand_id,name,slug,kind) ON gear_calling_dev.products TO 'catalog_owner'@'localhost';
+GRANT SELECT(id,version,status,unit_price,product_id),INSERT(product_id,code,variant,specs),UPDATE(unit_price,status,approved_by,approved_at) ON gear_calling_dev.skus TO 'catalog_owner'@'localhost';
+GRANT INSERT(actor_id,action_code,resource_key,before_data,after_data) ON gear_calling_dev.audit_events TO 'catalog_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_actor TO 'catalog_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.party_right TO 'catalog_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.catalog_draft TO 'catalog_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.catalog_status TO 'catalog_owner'@'localhost';
+GRANT EXECUTE ON PROCEDURE gear_service.catalog_draft TO 'catalog_api'@'%';
+GRANT EXECUTE ON PROCEDURE gear_service.catalog_status TO 'catalog_api'@'%';
