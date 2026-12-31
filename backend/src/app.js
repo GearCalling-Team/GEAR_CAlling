@@ -18,7 +18,7 @@ import { identityStore } from './member/identity.js'
 import { personalCarts } from './member/cart.js'
 import { mutations } from './member/resolvers.js'
 
-const memoryResolvers = {
+const allResolvers = {
   Mutation: mutations,
   ...catalogResolvers, ...selfResolvers,
   Query: { ...catalogResolvers.Query, ...selfResolvers.Query }
@@ -27,9 +27,10 @@ const memoryResolvers = {
 // Expose only the implemented roots from the shared SDL. A missing resolver must not look like a valid null.
 const source = readFileSync(new URL('../../docs/08-API/schema.graphql', import.meta.url), 'utf8')
 export async function createApp(repository = memoryCatalog(), {
-  self = memorySelf(), sessionFor, now = Date.now, sqlCatalog
+  self = memorySelf(), sessionFor, now = Date.now, sqlCatalog, sqlMember
 } = {}) {
-  const resolvers = sqlCatalog ? catalogResolvers : memoryResolvers
+  if (sqlMember && !sqlCatalog) throw new Error('SQL member requires SQL catalog')
+  const resolvers = sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
   const typeDefs = visit(parse(source), {
     ObjectTypeDefinition(node) {
       if (['Query', 'Mutation'].includes(node.name.value)) {
@@ -69,9 +70,10 @@ export async function createApp(repository = memoryCatalog(), {
     if (!sqlCatalog) return res.json({ status: 'ready', source: 'memory' })
     try {
       await sqlCatalog.check()
-      res.json({ status: 'ready', source: 'mysql-shop' })
+      if (sqlMember) await sqlMember.check()
+      res.json({ status: 'ready', source: sqlMember ? 'mysql-member' : 'mysql-shop' })
     } catch {
-      res.status(503).json({ status: 'unavailable', source: 'mysql-shop' })
+      res.status(503).json({ status: 'unavailable', source: sqlMember ? 'mysql-member' : 'mysql-shop' })
     }
   })
 
@@ -95,6 +97,7 @@ export async function createApp(repository = memoryCatalog(), {
   })
   app.post('/graphql', express.json({ limit: '32kb' }), expressMiddleware(server, {
     context: async ({ req, res }) => {
+      if (sqlMember) return sqlMember.forRequest(req, res, sqlCatalog)
       if (sqlCatalog) return { catalog: sqlCatalog }
       const identity = sessionFor ? null : identities.forRequest(req, res)
       const session = identity ? identity.session() : await sessionFor(req)
