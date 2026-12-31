@@ -1,6 +1,6 @@
 # GEAR_CAlling · 31/12/2026
 
-**31/12 · [BE-05](handoff/I7A/BE-05.md)** · BE-04 đã qua Docker Windows. 11 thao tác đã thử với MySQL độc lập trên Linux. Chờ xác nhận BE-05 trên Docker Windows. [Kế hoạch](handoff/I7A/BACKEND-PLAN.md) · [Checklist](handoff/I7A/BACKEND-CHECKLIST.md) · [Postman](handoff/I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. Các mốc dưới đây là lịch sử.
+**31/12 · [BE-05](handoff/I7A/BE-05.md)** đã qua Docker Windows cho 11 thao tác. [BE-06](handoff/I7A/BE-06.md) thiết kế D6 và T20–T32, chưa chạy resolver 040–043. [Kế hoạch](handoff/I7A/BACKEND-PLAN.md) · [Checklist](handoff/I7A/BACKEND-CHECKLIST.md) · [Postman](handoff/I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. Các mốc dưới đây là lịch sử.
 
 **Đã chốt thiết kế SQL + Docker và giao [API đợt 1](handoff/I7A/SPRINT-01.md)** · Thành viên Backend được làm 5 Query với repository giả và kiểm thử resolver cục bộ. HOLD chỉ áp dụng cho kết nối Dev và phạm vi chưa duyệt.
 
