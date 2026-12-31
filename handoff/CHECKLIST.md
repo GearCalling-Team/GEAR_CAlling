@@ -1,6 +1,6 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**31/12 · [BE-03](I7A/BE-03.md)** · A2 đã duyệt. 5 Query và 6 Mutation trên bộ nhớ, 29/29 backend trên Linux, 14/14 mock riêng. Chờ rà PR và Windows. MySQL thử tách riêng ở bước sau, Dev43 vẫn HOLD. [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md). Các mốc dưới đây là lịch sử.
+**31/12 · [BE-04](I7A/BE-04.md)** · BE-03 đạt 29/29 trên Windows. Ba Query Shop đã qua MySQL 8.0.46 riêng trên Linux. Chờ Docker Desktop. Tám thao tác tài khoản và giỏ mới qua memory. [Postman sau tích hợp](I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md). Các mốc dưới đây là lịch sử.
 
 ## 31/12 · Rà server và danh mục
 

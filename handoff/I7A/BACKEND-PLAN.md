@@ -1,5 +1,7 @@
 # GEAR_CAlling | Kế hoạch Backend, API và kiểm thử
 
+**31/12 · [BE-04](BE-04.md)** · MySQL riêng đã qua ba truy vấn Shop trên Linux. Tiếp theo xác nhận Docker và tích hợp tài khoản, giỏ. [Kế hoạch tự động hóa Postman](POSTMAN-PLAN.md) áp dụng sau khi ghép thành công, chưa tính kết quả.
+
 **31/12 · [BE-03](BE-03.md)** · Chủ dự án đã duyệt A2, phiên HttpOnly, xác nhận giá và ghép MySQL thử riêng sau bước memory. 11/60 thao tác đã chạy trên bộ nhớ ở nhánh PR. Các dự báo và điều kiện bên dưới giữ theo thời điểm lập.
 
 **Mốc 30/12/2026** · [develop 04dd641](https://github.com/GearCalling-Team/GEAR_CAlling/commit/04dd64155857864f1f0dfa1becd86d2ce66b24f4) · Nhóm 2 người · Web trước · Chỉ thanh toán mô phỏng

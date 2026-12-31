@@ -18,7 +18,7 @@ import { identityStore } from './member/identity.js'
 import { personalCarts } from './member/cart.js'
 import { mutations } from './member/resolvers.js'
 
-const resolvers = {
+const memoryResolvers = {
   Mutation: mutations,
   ...catalogResolvers, ...selfResolvers,
   Query: { ...catalogResolvers.Query, ...selfResolvers.Query }
@@ -26,17 +26,18 @@ const resolvers = {
 
 // Expose only the implemented roots from the shared SDL. A missing resolver must not look like a valid null.
 const source = readFileSync(new URL('../../docs/08-API/schema.graphql', import.meta.url), 'utf8')
-const typeDefs = visit(parse(source), {
-  ObjectTypeDefinition(node) {
-    if (['Query', 'Mutation'].includes(node.name.value)) {
-      return { ...node, fields: node.fields.filter(f => Object.hasOwn(resolvers[node.name.value], f.name.value)) }
-    }
-  }
-})
-
 export async function createApp(repository = memoryCatalog(), {
-  self = memorySelf(), sessionFor, now = Date.now
+  self = memorySelf(), sessionFor, now = Date.now, sqlCatalog
 } = {}) {
+  const resolvers = sqlCatalog ? catalogResolvers : memoryResolvers
+  const typeDefs = visit(parse(source), {
+    ObjectTypeDefinition(node) {
+      if (['Query', 'Mutation'].includes(node.name.value)) {
+        if (!resolvers[node.name.value]) return null
+        return { ...node, fields: node.fields.filter(f => Object.hasOwn(resolvers[node.name.value], f.name.value)) }
+      }
+    }
+  })
   const identities = identityStore(self.accounts, now)
   const carts = personalCarts(self)
   const server = new ApolloServer({
@@ -64,7 +65,15 @@ export async function createApp(repository = memoryCatalog(), {
   const app = express()
   app.disable('x-powered-by')
   app.get('/health', (_, res) => res.json({ status: 'ok' }))
-  app.get('/ready', (_, res) => res.json({ status: 'ready', source: 'memory' }))
+  app.get('/ready', async (_, res) => {
+    if (!sqlCatalog) return res.json({ status: 'ready', source: 'memory' })
+    try {
+      await sqlCatalog.check()
+      res.json({ status: 'ready', source: 'mysql-shop' })
+    } catch {
+      res.status(503).json({ status: 'unavailable', source: 'mysql-shop' })
+    }
+  })
 
   app.use('/graphql', (req, res, next) => {
     res.set('Cache-Control', 'no-store')
@@ -86,6 +95,7 @@ export async function createApp(repository = memoryCatalog(), {
   })
   app.post('/graphql', express.json({ limit: '32kb' }), expressMiddleware(server, {
     context: async ({ req, res }) => {
+      if (sqlCatalog) return { catalog: sqlCatalog }
       const identity = sessionFor ? null : identities.forRequest(req, res)
       const session = identity ? identity.session() : await sessionFor(req)
       return { catalog: catalogService(repository), self: selfService(self, session), identity, carts }

@@ -1,6 +1,10 @@
-# Backend · BE-01 đến BE-03
+# Backend · BE-01 đến BE-04
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+
+## BE-04 · Thử riêng ba truy vấn Shop với MySQL
+
+Mở Docker Desktop Linux containers, chuẩn bị image mysql:8.0.46. Tại gốc chạy `npm --prefix backend ci --ignore-scripts` sau khi cập nhật lockfile, sau đó `npm run check:db` hoặc GEAR - check:db. Lệnh sử dụng container tạm, tự đóng. Không trỏ vào Dev43. [Chi tiết và kết quả](../handoff/I7A/BE-04.md). Các lệnh khác vẫn chạy trên RAM.
 
 ## Một cửa sổ VS Code cho toàn dự án
 

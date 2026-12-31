@@ -1,6 +1,6 @@
 export class InvalidInput extends Error {}
 
-function amount(value) {
+export function amount(value) {
   if (typeof value !== 'string' || !/^(0|[1-9][0-9]{0,17})$/.test(value)) {
     throw new InvalidInput('Money must be an integer VND string')
   }

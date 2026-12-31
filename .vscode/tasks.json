@@ -52,6 +52,19 @@
         "run",
         "check:backend"
       ]
+    },
+    {
+      "label": "GEAR - check:db",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": [],
+      "args": [
+        "run",
+        "check:db"
+      ]
     }
   ]
 }

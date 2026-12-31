@@ -34,6 +34,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 
 ## Tuần 3 · Ghép nối và bàn giao
 
+- [x] [BE-04](BE-04.md) · Ba Query Shop trên MySQL riêng, tài khoản chỉ đọc view, không trả dữ liệu giả khi DB lỗi.
+- [ ] Xác nhận check:db trên Docker Desktop Windows. IAM và giỏ cần bằng chứng riêng.
+- [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
+
 - [ ] **18/01 · Backend và DB** · Đối soát trên đích thử độc lập đã duyệt nếu có. Kiểm tra phiên bản SQL, quyền tối thiểu và dữ liệu trước, sau. Thiếu đích thì ghi BLOCKED cho phần SQL.
 - [ ] **19/01 · FE và API** · Rà D1, D3, D7. Kiểm tra HTML công khai, slug, SKU bị ẩn, đổi giá và loại dữ liệu riêng. Đối chiếu KT-WEB-02/04/06/07/10 trên bản Web khi có.
 - [ ] **21/01 · Nhóm** · Khóa bản thử, chạy kịch bản Guest → Shop → đăng nhập → giỏ → đăng xuất trong phạm vi đã làm. D6 và API 040–043 chỉ là thiết kế nếu đủ thời gian.
@@ -48,8 +52,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 | 31/12 | BE-02 · T05–T08 | Windows · PR #24, chưa ghi SHA máy nhóm | Kiểm phiên và giỏ | 13/13 backend, 0 bỏ qua, mock riêng 14/14 | PASS | Log chủ dự án |
 | 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Máy nhóm xác nhận 16/16 và mock 14/14, SHA cục bộ chưa ghi |
 | 31/12 | R01–R02 · IAM | Linux · b5996bb | npm run check:backend | 18/18, mock 14/14 | PASS | [Rà quyền](ROLE-REVIEW.md), Windows xác nhận 18/18 |
-| 31/12 | A2 · T09–T19 | Linux · ecf37a3 | npm run check:backend | 29/29, mock 14/14 | PASS | [BE-03](BE-03.md) · chờ Windows |
-| 31/12 | API → MySQL | Chưa chọn đích thử | So dữ liệu trước và sau | Chưa kết nối | NOT_RUN | Rà quyền và seed trước 18/01 |
+| 31/12 | A2 · T09–T19 | Linux · ecf37a3 | npm run check:backend | 29/29, mock 14/14 | PASS | [BE-03](BE-03.md) · Windows 29/29 |
+| 31/12 | CAT-007–009 | MySQL 8.0.46 Linux · 39c5791 | HTTP → view | Ba Query, quyền và mất kết nối đúng kỳ vọng | PASS | [BE-04](BE-04.md), Docker Windows chưa chạy |
 
 ### Đề xuất để rà ngày 08/01
 
