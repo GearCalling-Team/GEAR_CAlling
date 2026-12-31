@@ -90,7 +90,7 @@ test('BE-01 · local health and readiness, POST only, undeclared scope rejected'
   assert.equal(preflight.headers.get('access-control-allow-origin'), headers.Origin)
   const denied = await fetch(base + '/graphql', { method:'OPTIONS', headers:{Origin:'https://other.example'} })
   assert.equal(denied.status, 403)
-  for (const query of ['{ categories { id } }', 'mutation { logout { ok } }']) {
+  for (const query of ['{ categories { id } }', 'mutation { startGame(roomId:"1") { __typename } }']) {
     const { body } = await post(query)
     assert.ok(body.errors?.length)
     assert.equal(body.data ?? null, null)

@@ -17,15 +17,19 @@ export function selfService(repository, session) {
       if (!account) throw new Unauthenticated()
       const cart = await repository.cartFor(account.id)
       if (!cart) return null
-      let subtotal = 0n
-      const lines = cart.lines.map(line => {
-        subtotal += BigInt(line.quantity) * BigInt(line.seenPrice)
-        return {
-          id: line.id, skuId: line.skuId, quantity: line.quantity, seenPrice: String(line.seenPrice),
-          addedBy: { id: line.addedBy, displayName: line.addedBy === account.id ? account.displayName : null }
-        }
-      })
-      return { id: cart.id, version: String(cart.version), lines, subtotal: String(subtotal) }
+      return projectCart(cart, account)
     }
   }
+}
+
+export function projectCart(cart, account) {
+  let subtotal = 0n
+  const lines = cart.lines.map(line => {
+    subtotal += BigInt(line.quantity) * BigInt(line.seenPrice)
+    return {
+      id: line.id, skuId: line.skuId, quantity: line.quantity, seenPrice: String(line.seenPrice),
+      addedBy: { id: line.addedBy, displayName: line.addedBy === account.id ? account.displayName : null }
+    }
+  })
+  return { id: cart.id, version: String(cart.version), lines, subtotal: String(subtotal) }
 }

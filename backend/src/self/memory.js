@@ -13,7 +13,7 @@ export function memorySelf(scenario = 'member') {
     ] })
   }
   return {
-    carts,
+    accounts, carts,
     async accountFor(session) { return accounts.get(session) },
     async cartFor(ownerId) { return carts.get(ownerId) ?? null }
   }

@@ -8,8 +8,8 @@ if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 4017) {
 
 const preview = process.argv.includes('--shop')
 const base = 'http://127.0.0.1:' + port
-const profile = process.argv.slice(2).find(arg => arg.startsWith('--session='))?.slice('--session='.length) ?? 'guest'
-const { app, stop } = await createApp(undefined, demoOptions(profile))
+const profile = process.argv.slice(2).find(arg => arg.startsWith('--session='))?.slice('--session='.length)
+const { app, stop } = await createApp(undefined, profile === undefined ? {} : demoOptions(profile))
 const http = app.listen(port, '127.0.0.1', async error => {
   if (error) {
     await stop()
@@ -20,7 +20,7 @@ const http = app.listen(port, '127.0.0.1', async error => {
     }
     console.log('Port in use. Checking existing server at ' + base)
   } else {
-    console.log('Local demo session:', profile)
+    console.log(profile === undefined ? 'Local cookie sessions' : 'Read-only demo: ' + profile)
     console.log('GEAR_CAlling · local fixtures · ' + base + '/graphql')
   }
   if (!preview) return
