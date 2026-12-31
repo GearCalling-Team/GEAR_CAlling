@@ -6,6 +6,8 @@
 
 **Bảng theo dõi** · Tải [tệp HTML](API-QA-TRACKER.html) về máy rồi mở bằng trình duyệt. Bảng khởi đầu trống cho mỗi phiên, chỉ tính kết quả người dùng nhập. Xuất JSON trước khi đóng, giữ riêng tại máy. Không tự đồng bộ với CSV hoặc GitHub.
 
+**Kiểm soát phạm vi** · [Rà luồng và ca theo vai trò](ROLE-REVIEW.md) · [Bảng 100 FR](FR-API-REVIEW.csv). Mỗi thứ Sáu rà các bước thiếu cùng lỗi, ưu tiên P0. Dự báo 60 thao tác giữ nguyên đến khi duyệt thay đổi.
+
 ## Dự báo sau BE-02 · 31/12/2026
 
 Giữ lịch 3 ngày triển khai và 1 ngày QA mỗi tuần. Đã có 5/60 thao tác trên bộ nhớ. Chưa có bằng chứng backend gọi MySQL. Không quy đổi tỷ lệ số trường thành phần trăm công sức. Các ngày dưới đây thuộc năm 2027, chưa trừ kỳ nghỉ.
