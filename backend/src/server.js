@@ -1,4 +1,5 @@
 import { createApp } from './app.js'
+import { demoOptions } from './self/memory.js'
 
 const port = Number(process.env.PORT ?? 4018)
 if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 4017) {
@@ -7,7 +8,8 @@ if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 4017) {
 
 const preview = process.argv.includes('--shop')
 const base = 'http://127.0.0.1:' + port
-const { app, stop } = await createApp()
+const profile = process.argv.slice(2).find(arg => arg.startsWith('--session='))?.slice('--session='.length) ?? 'guest'
+const { app, stop } = await createApp(undefined, demoOptions(profile))
 const http = app.listen(port, '127.0.0.1', async error => {
   if (error) {
     await stop()
@@ -18,6 +20,7 @@ const http = app.listen(port, '127.0.0.1', async error => {
     }
     console.log('Port in use. Checking existing server at ' + base)
   } else {
+    console.log('Local demo session:', profile)
     console.log('GEAR_CAlling · local fixtures · ' + base + '/graphql')
   }
   if (!preview) return
