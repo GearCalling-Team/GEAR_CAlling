@@ -2,6 +2,8 @@
 
 [Kế hoạch 3 tuần](BACKEND-PLAN.md) · [Phiếu A1](SPRINT-01.md) · [D1–D7](../API-INTEGRATION.md) · [Bảng chung](API_PROGRESS.csv) · [Theo dõi QA ngoại tuyến](API-QA-TRACKER.html)
 
+**31/12 · [Rà luồng theo vai trò](ROLE-REVIEW.md)** · [100 FR](FR-API-REVIEW.csv) · Rà các đề xuất trước khi cấp ID. PR #25 đã qua 16/16 trên máy nhóm.
+
 **31/12 · [BE-02](BE-02.md)** · Đã làm trước T05–T08. PR #24 đã gộp. Máy nhóm đạt 13/13 backend và 14/14 mock. Xem dự báo mới trong kế hoạch. Không cần Docker.
 
 Người làm backend chịu trách nhiệm mã và bằng chứng API. Người làm FE/QA rà màn hình, hành vi và dữ liệu. Chủ dự án quyết định thay đổi hợp đồng, phạm vi tích hợp, cập nhật bảng chung và duyệt PR. Dấu kiểm ở đây xác nhận việc ghi trên dòng đó, không xác nhận đã merge.
@@ -44,7 +46,8 @@ Nếu A2 chưa được duyệt, dùng ba ngày triển khai để hoàn thiện
 | 30/12 | CAT-007–009 · T01–T04 | GraphQL + bộ nhớ · 4d8c43f | npm --prefix backend test · đúng dữ liệu công khai | 4 ca chính và 3 bổ sung đạt | PASS | [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) · chờ rà |
 | 31/12 | BE-01 | Windows · chưa ghi SHA máy nhóm | Chạy từ gốc | 9/10 sản phẩm, tự dừng, 8/8 và 14/14 mock | PASS | Log chủ dự án |
 | 31/12 | BE-02 · T05–T08 | Windows · PR #24, chưa ghi SHA máy nhóm | Kiểm phiên và giỏ | 13/13 backend, 0 bỏ qua, mock riêng 14/14 | PASS | Log chủ dự án |
-| 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Chờ máy nhóm chạy bản mới |
+| 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Máy nhóm xác nhận 16/16 và mock 14/14, SHA cục bộ chưa ghi |
+| 31/12 | R01–R02 · IAM | Linux · b5996bb | npm run check:backend | 18/18, mock 14/14 | PASS | [Rà quyền](ROLE-REVIEW.md), chờ Windows |
 | 31/12 | API → MySQL | Chưa chọn đích thử | So dữ liệu trước và sau | Chưa kết nối | NOT_RUN | Rà quyền và seed trước 18/01 |
 
 ### Đề xuất để rà ngày 08/01

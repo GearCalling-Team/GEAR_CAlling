@@ -1,0 +1,101 @@
+﻿FR,Priority,AC count,Git direct IDs,Master fields already named in Git,Review additions,Possible rename,HTTP,Screen IDs,Review
+FR-IAM-001,P0,2,API-CAT-007 | API-FOD-018,products | foodMenu,,,,"SCR-CAT-001, SCR-IAM-003, SCR-FOD-001",Rà trường và quyền
+FR-IAM-002,P0,2,API-IAM-002,register,verifyEmail | resendVerification,,,"SCR-IAM-002, SCR-IAM-005",Rà hợp đồng
+FR-IAM-003,P0,2,API-IAM-001 | API-IAM-003 | API-IAM-004,me | login | logout,forgotPassword | resetPassword | changePassword | linkedAccounts | unlinkIdentity | logoutAllSessions,,,"SCR-IAM-001, SCR-IAM-003, SCR-IAM-006, SCR-IAM-007, SCR-IAM-008, SCR-IAM-009, SCR-ACC-005, SCR-ACC-006",Rà hợp đồng
+FR-IAM-004,P0,2,API-IAM-001 | API-PCB-013 | API-PCB-014 | API-ROM-025 | API-ORD-036 | API-ORD-037,me | myBuilds | build | room | myCart | ensureMyCart,,,,"SCR-IAM-003, SCR-PCB-004, SCR-ORD-001, SCR-ORD-005, SCR-ACC-001",Rà trường và quyền
+FR-IAM-005,P0,3,API-IAM-001 | API-IAM-005 | API-OPS-052,me | setAccountRole | auditEvents | inventory,inventoryAccess,,,"SCR-IAM-004, SCR-SYS-003, SCR-OPS-003",Rà hợp đồng
+FR-IAM-006,P0,2,API-IAM-003 | API-ROM-030,login | joinRoom,,,,"SCR-IAM-001, SCR-IAM-003, SCR-CAT-003, SCR-ROM-002",Rà trường và quyền
+FR-CAT-001,P0,2,API-CAT-006 | API-CAT-010 | API-CAT-011 | API-CAT-012,categories | saveProduct | saveSku | publishSku,,,,SCR-CAT-004,Rà trường và quyền
+FR-CAT-002,P0,3,API-CAT-007 | API-CAT-008 | API-CAT-009 | API-CAT-011,products | product | sku | saveSku | categories,,,,"SCR-CAT-003, SCR-CAT-004, SCR-CAT-001, SCR-CAT-002",Rà trường và quyền
+FR-CAT-003,P0,2,API-CAT-006 | API-CAT-007,categories | products,,,,"SCR-CAT-001, SCR-CAT-002",Rà trường và quyền
+FR-CAT-004,P0,2,API-CAT-007 | API-CAT-008 | API-CAT-009,products | product | sku,,,,"SCR-CAT-002, SCR-CAT-003",Rà trường và quyền
+FR-CAT-005,P0,2,API-CAT-007 | API-CAT-008 | API-CAT-009 | API-CAT-011 | API-CAT-012 | API-ORD-038,products | product | sku | saveSku | publishSku | setCartLine,,,,"SCR-CAT-002, SCR-CAT-003, SCR-CAT-004",Rà trường và quyền
+FR-CAT-006,P0,2,API-CAT-012 | API-PCB-017 | API-ORD-038 | API-ORD-041,publishSku | addBuildToCart | setCartLine | checkoutPreview,,,,"SCR-CAT-003, SCR-ORD-002",Rà trường và quyền
+FR-PCB-001,P0,2,API-PCB-015,checkBuild,,,,"SCR-PCB-001, SCR-PCB-002",Rà trường và quyền
+FR-PCB-002,P0,2,API-PCB-015,checkBuild,,,,"SCR-PCB-001, SCR-PCB-002, SCR-PCB-003",Rà trường và quyền
+FR-PCB-003,P0,2,API-PCB-015,checkBuild,,,,"SCR-PCB-001, SCR-PCB-002, SCR-PCB-003",Rà trường và quyền
+FR-PCB-004,P0,2,API-PCB-015,checkBuild,,,,"SCR-PCB-001, SCR-PCB-002, SCR-PCB-003",Rà trường và quyền
+FR-PCB-005,P0,2,API-PCB-013 | API-PCB-014 | API-PCB-016,myBuilds | build | saveBuild,,,,"SCR-PCB-001, SCR-PCB-003, SCR-PCB-004, SCR-ACC-003",Rà trường và quyền
+FR-PCB-006,P0,3,API-PCB-015 | API-PCB-017,checkBuild | addBuildToCart,,,,"SCR-PCB-001, SCR-PCB-003, SCR-ORD-001",Rà trường và quyền
+FR-PCB-007,P1,2,API-PCB-013 | API-PCB-014 | API-PCB-016,myBuilds | build | saveBuild,,,,"SCR-PCB-005, SCR-ACC-003",Rà trường và quyền
+FR-FOD-001,P0,2,API-FOD-020,saveProduct | saveSku | publishSku | adjustStock | foodMenu,,,,SCR-FOD-005,Rà trường và quyền
+FR-FOD-002,P0,2,API-FOD-018,foodMenu,,,,"SCR-CAT-001, SCR-FOD-001",Rà trường và quyền
+FR-FOD-003,P0,2,API-FOD-019,setFoodLine,,,,SCR-FOD-002,Rà trường và quyền
+FR-FOD-004,P0,2,API-FOD-019 | API-ORD-042,setFoodLine | checkout,,,,SCR-FOD-002,Rà trường và quyền
+FR-FOD-005,P1,2,API-FOD-020,saveCombo,,,,SCR-FOD-003,Rà trường và quyền
+FR-FOD-006,P1,2,API-FOD-021 | API-FOD-022 | API-FOD-023 | API-FOD-024,foodPolls | createFoodPoll | voteFood | approveFoodPoll,,,,SCR-FOD-004,Rà trường và quyền
+FR-ROM-001,P0,2,API-ROM-025 | API-ROM-026 | API-ROM-027,room | myRooms | createRoom,,,,SCR-ROM-001,Rà trường và quyền
+FR-ROM-002,P0,2,API-ROM-028 | API-ROM-029 | API-ROM-030,createInvite | revokeInvite | joinRoom | me,sendDirectInvite | roomInvites | pendingInvitations | declineInvite | myNotifications | unreadNotificationCount | markNotificationRead | markAllNotificationsRead,,,"SCR-ROM-002, SCR-ROM-003, SCR-ROM-007, SCR-ROM-008, SCR-ROM-009",Rà hợp đồng
+FR-ROM-003,P0,2,API-ROM-025 | API-ROM-026 | API-ROM-030,room | myRooms | joinRoom,acceptInvite | pendingInvitations | myNotifications,,,"SCR-ROM-002, SCR-ROM-003, SCR-ROM-008, SCR-ROM-009",Rà hợp đồng
+FR-ROM-004,P0,2,API-ROM-025 | API-ROM-031 | API-ROM-033 | API-ORD-039,room | leaveRoom | removeRoomLine | removeCartLine,,,,SCR-ROM-003,Rà trường và quyền
+FR-ROM-005,P0,2,API-ROM-025 | API-ROM-032,room | setRoomState,,,,SCR-ROM-003,Rà trường và quyền
+FR-ROM-006,P0,2,API-ROM-027,room | checkoutPreview | checkout,rentalPackages | setRentalLine,,,SCR-ROM-004,Rà hợp đồng
+FR-ROM-007,P1,2,API-ROM-027,createRoom | room | order | orderQueue,setRentalLine,,,"SCR-ROM-005, SCR-OPS-001",Rà hợp đồng
+FR-BUD-001,P0,2,API-BUD-034 | API-BUD-035,roomBudget | setRoomBudget,,,,SCR-BUD-001,Rà trường và quyền
+FR-BUD-002,P0,2,API-BUD-034 | API-ORD-041,roomBudget | checkoutPreview,,,,SCR-BUD-001,Rà trường và quyền
+FR-BUD-003,P0,2,API-ROM-032 | API-BUD-034 | API-BUD-035 | API-ORD-041,setRoomState | roomBudget | setRoomBudget | checkoutPreview,,,,SCR-BUD-001,Rà trường và quyền
+FR-BUD-004,P0,2,API-BUD-034,roomBudget,,,,SCR-BUD-001,Rà trường và quyền
+FR-BUD-005,P0,2,API-BUD-034 | API-ORD-041,roomBudget | checkoutPreview,,,,SCR-BUD-001,Rà trường và quyền
+FR-BUD-006,P0,2,API-ORD-042,checkout,,,,SCR-BUD-001,Rà trường và quyền
+FR-ORD-001,P0,2,API-PCB-017 | API-FOD-019 | API-ORD-036 | API-ORD-037 | API-ORD-038 | API-ORD-039,addBuildToCart | setFoodLine | myCart | ensureMyCart | setCartLine | removeCartLine,,,,SCR-ORD-001,Rà trường và quyền
+FR-ORD-002,P0,2,API-ORD-041 | API-ORD-042,checkoutPreview | checkout,,,,"SCR-ORD-001, SCR-ORD-002",Rà trường và quyền
+FR-ORD-003,P0,2,API-ORD-041 | API-ORD-042,checkoutPreview | checkout,,,,"SCR-ORD-001, SCR-ORD-002",Rà trường và quyền
+FR-ORD-004,P0,2,API-ORD-042 | API-ORD-043,checkout | checkoutStatus,,,,SCR-ORD-003,Rà trường và quyền
+FR-ORD-005,P0,2,API-ORD-042 | API-ORD-043,checkout | checkoutStatus,,,,SCR-ORD-003,Rà trường và quyền
+FR-ORD-006,P0,3,API-ORD-042,checkout | checkoutPreview,,,,"SCR-ORD-002, SCR-ORD-003",Rà trường và quyền
+FR-ORD-007,P0,2,API-ORD-044 | API-ORD-045 | API-OPS-046,myOrders | order | cancelOrder,orderHistory,,,"SCR-ORD-004, SCR-ORD-005, SCR-ACC-002",Rà hợp đồng
+FR-ORD-008,P1,2,API-ORD-041,checkoutPreview,,,,SCR-ORD-006,Rà trường và quyền
+FR-OPS-001,P0,2,API-ORD-045 | API-OPS-047,order | orderQueue,,,,SCR-OPS-001,Rà trường và quyền
+FR-OPS-002,P0,2,API-OPS-048,advanceOrder,,,,SCR-OPS-002,Rà trường và quyền
+FR-OPS-003,P0,2,API-OPS-046,cancelOrder,,,,"SCR-ORD-004, SCR-OPS-002",Rà trường và quyền
+FR-OPS-004,P0,2,API-OPS-046,cancelOrder,,,,SCR-OPS-002,Rà trường và quyền
+FR-OPS-005,P0,3,API-OPS-049 | API-OPS-050 | API-OPS-051,stockMoves,receiveStock,,,SCR-OPS-003,Rà hợp đồng
+FR-OPS-006,P0,2,API-ORD-044 | API-ORD-045 | API-OPS-048 | API-OPS-050 | API-OPS-051 | API-OPS-052,myOrders | order | advanceOrder | adjustStock | stockMoves | auditEvents,,,,"SCR-ORD-004, SCR-OPS-002, SCR-OPS-003",Rà trường và quyền
+FR-OPS-007,P1,2,API-OPS-053,salesSummary,,,,SCR-OPS-004,Rà trường và quyền
+FR-GAM-001,P1,2,API-GAM-054 | API-GAM-055,leaderboard,,startGame -> startReactionRound,,SCR-GAM-001,Rà hợp đồng
+FR-GAM-002,P1,2,API-GAM-055,,,startGame -> startReactionRound,,SCR-GAM-002,Rà hợp đồng
+FR-GAM-003,P1,2,API-GAM-056,,myGameHistory,finishGame -> finishReactionRound,,"SCR-GAM-002, SCR-GAM-003, SCR-ACC-004",Rà hợp đồng
+FR-GAM-004,P1,2,API-GAM-054,leaderboard,myBestReaction,,,"SCR-GAM-003, SCR-ACC-004",Rà hợp đồng
+FR-GAM-005,P1,2,API-GAM-056,,,finishGame -> finishReactionRound,,"SCR-GAM-001, SCR-GAM-002, SCR-GAM-003",Rà hợp đồng
+FR-DEL-001,P0,2,API-DEL-040,deliveryQuote,,,,SCR-DEL-001,Rà trường và quyền
+FR-DEL-002,P0,2,API-DEL-040 | API-ORD-041 | API-ORD-042,deliveryQuote | checkoutPreview | checkout,,,,SCR-DEL-001,Rà trường và quyền
+FR-DEL-003,P0,2,API-ORD-045,order,,,,"SCR-DEL-001, SCR-ORD-004",Rà trường và quyền
+FR-DEL-004,P1,2,API-DEL-040,deliveryQuote,,,,SCR-DEL-002,Rà trường và quyền
+FR-DEL-005,P1,2,API-DEL-040,order | orderQueue,,,,SCR-DEL-002,Rà trường và quyền
+FR-DEL-006,P1,2,API-DEL-040,deliveryQuote,,,,SCR-DEL-002,Rà trường và quyền
+FR-SOC-001,P1,2,API-SOC-057 | API-SOC-059,shareBuild | revokeShare,,,,SCR-SOC-001,Rà trường và quyền
+FR-SOC-002,P1,2,API-SOC-058,sharedBuild,,,,"SCR-SOC-001, SCR-SOC-002",Rà trường và quyền
+FR-SOC-003,P1,2,API-SOC-057 | API-SOC-058,shareBuild | sharedBuild,,,,"SCR-SOC-001, SCR-SOC-002",Rà trường và quyền
+FR-SOC-004,P1,2,API-SOC-060,cloneSharedBuild,,,,SCR-SOC-002,Rà trường và quyền
+FR-SOC-005,P2,2,,,,,,SCR-SOC-003,Chưa ánh xạ
+FR-ROM-008,P0,2,,,assignCoHost | revokeCoHost | transferHost | sendDirectInvite,,,"SCR-ROM-006, SCR-ROM-003, SCR-ROM-007",Rà hợp đồng
+FR-IAM-007,P0,2,,,verifyEmail | resendVerification,,,SCR-IAM-005,Rà hợp đồng
+FR-IAM-008,P0,2,,,forgotPassword | resetPassword | changePassword,,,"SCR-IAM-006, SCR-IAM-007",Rà hợp đồng
+FR-IAM-009,P0,2,,,,,/auth/google/start | /auth/google/callback,SCR-IAM-008,Rà hợp đồng
+FR-IAM-010,P1,2,,,,,/auth/facebook/start | /auth/facebook/callback,SCR-IAM-008,Rà hợp đồng
+FR-IAM-011,P0,2,,,linkedAccounts | unlinkIdentity,,,"SCR-IAM-009, SCR-ACC-006",Rà hợp đồng
+FR-IAM-012,P1,2,,logout,logoutAllSessions,,,"SCR-ACC-006, SCR-IAM-003",Rà hợp đồng
+FR-CAT-031,Chưa chốt,1,,categories,,,,"SCR-CAT-001, SCR-CAT-002",Rà trường và quyền
+FR-CAT-032,Theo nhóm,1,,categories | saveProduct,,,,"SCR-CAT-002, SCR-CAT-004",Rà trường và quyền
+FR-CAT-033,Theo nhóm,1,,categories | saveProduct,,,,"SCR-CAT-002, SCR-CAT-004",Rà trường và quyền
+FR-CAT-034,Chưa chốt,1,,saveProduct | products,,,,"SCR-CAT-004, SCR-CAT-002",Rà trường và quyền
+FR-CAT-035,Chưa chốt,1,,saveSku | sku,,,,"SCR-CAT-004, SCR-CAT-003",Rà trường và quyền
+FR-CAT-036,Chưa chốt,1,,product | sku | products,,,,"SCR-CAT-003, SCR-CAT-002",Rà trường và quyền
+FR-CAT-037,Chưa chốt,1,,publishSku | setCartLine,,,,"SCR-CAT-003, SCR-ORD-001, SCR-CAT-004",Rà trường và quyền
+FR-OPS-031,Chưa chốt,1,,inventory | sku,,,,"SCR-OPS-003, SCR-CAT-003",Rà trường và quyền
+FR-OPS-032,Chưa chốt,1,,,receiveStock,,,SCR-OPS-003,Rà hợp đồng
+FR-OPS-033,Chưa chốt,1,,adjustStock,,,,SCR-OPS-003,Rà trường và quyền
+FR-OPS-034,Chưa chốt,1,,cancelOrder,returnStock,,,"SCR-OPS-002, SCR-OPS-003",Rà hợp đồng
+FR-OPS-035,Chưa chốt,1,,checkoutPreview | checkout,,,,"SCR-ORD-002, SCR-ORD-003",Rà trường và quyền
+FR-OPS-036,Chưa chốt,1,,stockMoves,,,,"SCR-OPS-005, SCR-OPS-003",Rà trường và quyền
+FR-OPS-037,Chưa chốt,1,,adjustStock | checkout | checkoutStatus,receiveStock | returnStock | stockRequestStatus,,,"SCR-OPS-003, SCR-ORD-003",Rà hợp đồng
+FR-OPS-038,Chưa chốt,1,,setCartLine | checkoutPreview | checkout,,,,"SCR-ORD-001, SCR-ORD-002, SCR-ORD-003",Rà trường và quyền
+FR-IAM-031,Chưa chốt,1,,inventory,inventoryAccess,,,"SCR-SYS-003, SCR-OPS-003",Rà hợp đồng
+FR-IAM-032,Chưa chốt,1,,,setInventoryGrant | inventoryAccess,,,"SCR-IAM-004, SCR-OPS-003",Rà hợp đồng
+FR-IAM-033,Chưa chốt,1,,,setInventoryGrant,,,"SCR-IAM-004, SCR-SYS-003",Rà hợp đồng
+FR-IAM-034,Chưa chốt,1,,adjustStock | stockMoves,receiveStock | returnStock,,,"SCR-OPS-003, SCR-OPS-005",Rà hợp đồng
+FR-IAM-035,Chưa chốt,1,,product | sku | inventory,,,,"SCR-CAT-003, SCR-OPS-003",Rà trường và quyền
+FR-IAM-036,Chưa chốt,1,,auditEvents,setInventoryGrant,,,"SCR-IAM-004, SCR-OPS-005",Rà hợp đồng
+FR-PCB-031,Chưa chốt,1,,products | checkBuild,,,,"SCR-PCB-002, SCR-CAT-003",Rà trường và quyền
+FR-PCB-032,Chưa chốt,1,,checkBuild | saveSku,,,,"SCR-PCB-003, SCR-CAT-004",Rà trường và quyền
+FR-PCB-033,Chưa chốt,1,,checkBuild | addBuildToCart | saveBuild,,,,"SCR-PCB-003, SCR-ORD-001, SCR-PCB-001",Rà trường và quyền
