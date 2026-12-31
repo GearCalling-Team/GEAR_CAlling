@@ -1,3 +1,4 @@
+import { verifyCheckout } from './checkout.js'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
@@ -47,12 +48,14 @@ export async function verifyMember(port,ca,password,logins) {
     bigNumberStrings:true,supportBigNumbers:true,connectionLimit:3,connectTimeout:5000,...config})
   const shop = connect({user:'gear_shop_test',password})
   const pools = Object.fromEntries(Object.entries(logins).map(([key,config])=>[key,connect(config)]))
-  const { verify, ...api } = pools
+  const { verify, fixture, audit, ...api } = pools
   const mailbox = new Map()
+  const declines = new Set()
   let server, stop
   try {
     const app = await createApp(undefined,{
-      sqlCatalog:mysqlCatalog(shop),sqlMember:mysqlMember(api,(email,ticket)=>mailbox.set(email,ticket))
+      sqlCatalog:mysqlCatalog(shop),sqlMember:mysqlMember(api,(email,ticket)=>mailbox.set(email,ticket),
+        key=>declines.has(key) ? 'FAILURE' : 'SUCCESS')
     })
     stop = app.stop
     server = app.app.listen(0,'127.0.0.1')
@@ -132,6 +135,7 @@ export async function verifyMember(port,ca,password,logins) {
     assert.equal((await a.post(query)).data.myCart.subtotal,winner.subtotal)
     assert.ok(['10000','30000'].includes(winner.subtotal))
     assert.deepEqual((await b.run('ensureMyCart')).cart,other)
+    await verifyCheckout({url,a,b,fixture,audit,api,declines,first,second,winner,other})
     await a.run('logout')
     await b.run('logout')
     console.log('PASS SQL concurrent writes | one winner, one VERSION_CONFLICT, B unchanged')

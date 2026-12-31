@@ -18,4 +18,4 @@ for (const [i,id] of ['API-DEL-040','API-ORD-041','API-ORD-042','API-ORD-043'].e
   console.log('VALID',id,name)
 }
 assert.equal(doc.definitions.length,4)
-console.log('A3 documents match SDL and I6I. Resolver and SQL tests NOT RUN.')
+console.log('A3 documents match SDL and I6I. Static check only. Run npm run check:db for resolvers and SQL.')

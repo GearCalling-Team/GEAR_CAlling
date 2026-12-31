@@ -39,12 +39,13 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-05](BE-05.md) · Tám thao tác IAM và giỏ đã chạy qua SQL Linux cùng ba Query Shop.
 - [x] Windows đã qua check:db mở rộng trên Docker Desktop và tự xóa container.
 - [x] [BE-06](BE-06.md) · Rà D6, kiểm tĩnh 4 tài liệu GraphQL, thiết kế T20–T32.
-- [ ] Chốt hạn phiên, chính sách đăng ký và D6 trước khi triển khai checkout.
+- [x] D6 LAB được duyệt. [BE-07](BE-07.md) · 040–043 và T20–T32 đã qua trên MySQL Linux tạm.
+- [ ] Xác nhận BE-07 trên Docker Windows. Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
 
 - [ ] **18/01 · Backend và DB** · Đối soát trên đích thử độc lập đã duyệt nếu có. Kiểm tra phiên bản SQL, quyền tối thiểu và dữ liệu trước, sau. Thiếu đích thì ghi BLOCKED cho phần SQL.
 - [ ] **19/01 · FE và API** · Rà D1, D3, D7. Kiểm tra HTML công khai, slug, SKU bị ẩn, đổi giá và loại dữ liệu riêng. Đối chiếu KT-WEB-02/04/06/07/10 trên bản Web khi có.
-- [ ] **21/01 · Nhóm** · Khóa bản thử, chạy kịch bản Guest → Shop → đăng nhập → giỏ → đăng xuất trong phạm vi đã làm. D6 và API 040–043 chỉ là thiết kế nếu đủ thời gian.
+- [ ] **21/01 · Nhóm** · Khóa bản thử, chạy kịch bản Guest → Shop → đăng nhập → giỏ → đăng xuất trong phạm vi đã làm. Thêm checkout trên SQL tạm theo BE-07.
 - [ ] **22/01 · QA 3** · Hồi quy trên bản sạch, xử lý lỗi quyền và tiền trước, chạy lại, báo cáo phần chưa thử, PR, hướng dẫn demo và rủi ro.
 
 ## Cách ghi nhận từng lần chạy

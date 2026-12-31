@@ -58,7 +58,7 @@ try {
   stage = 'verify Shop over HTTP and TLS'
   if (cancelled) throw new Error('CANCELLED')
   await verifyShop(port, password, ca)
-  stage = 'verify SQL identity and cart'
+  stage = 'verify SQL identity, cart and checkout'
   if (cancelled) throw new Error('CANCELLED')
   await verifyMember(port, ca, password, member.logins)
 } catch (error) {

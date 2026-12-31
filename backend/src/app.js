@@ -18,6 +18,8 @@ import { identityStore } from './member/identity.js'
 import { personalCarts } from './member/cart.js'
 import { mutations } from './member/resolvers.js'
 
+import { checkoutQueries, checkout } from './member/checkout.js'
+
 const allResolvers = {
   Mutation: mutations,
   ...catalogResolvers, ...selfResolvers,
@@ -30,7 +32,9 @@ export async function createApp(repository = memoryCatalog(), {
   self = memorySelf(), sessionFor, now = Date.now, sqlCatalog, sqlMember
 } = {}) {
   if (sqlMember && !sqlCatalog) throw new Error('SQL member requires SQL catalog')
-  const resolvers = sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
+  const resolvers = sqlMember?.checkoutEnabled ? {
+    ...allResolvers, Query:{...allResolvers.Query,...checkoutQueries}, Mutation:{...mutations,checkout}
+  } : sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
   const typeDefs = visit(parse(source), {
     ObjectTypeDefinition(node) {
       if (['Query', 'Mutation'].includes(node.name.value)) {

@@ -1,4 +1,4 @@
-# Design only. Select a single operationName per HTTP request.
+# Used by check:db. Select a single operationName per HTTP request.
 query DeliveryQuote($input: DeliveryQuoteInput!) {
   deliveryQuote(input: $input) { fee mode requiresApproval }
 }
