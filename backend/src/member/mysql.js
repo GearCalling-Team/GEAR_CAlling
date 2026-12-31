@@ -1,3 +1,4 @@
+import { checkoutService } from './checkout.js'
 import crypto from 'node:crypto'
 import { promisify } from 'node:util'
 import { fail } from './payload.js'
@@ -36,7 +37,7 @@ function readCookie(req) {
 }
 
 // Deliver is a private test mailbox callback. No HTTP route returns a verification token.
-export function mysqlMember(pools, deliver) {
+export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
   async function call(key, statement, params) {
     const [sets] = await pools[key].execute(statement,params)
     return sets[0]
@@ -104,7 +105,9 @@ export function mysqlMember(pools, deliver) {
       }
     }
     const carts = sqlCarts(call, () => token, catalog)
-    return { identity, self:{me,myCart:carts.read}, carts, catalog }
+    const orders = checkoutService(pools, () => token, simulate)
+    return { identity, orders, self:{me,myCart:carts.read}, carts, catalog }
   }
-  return { forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
+  return { checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }

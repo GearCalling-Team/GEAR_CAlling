@@ -16,6 +16,12 @@ function select(source, names) {
 }
 
 const permissions = {
+  delivery: ['gear_delivery_lab.delivery_quote'],
+  preview: ['gear_delivery_lab.checkout_preview'],
+  submit: ['gear_service.quoted_order','gear_service.quoted_room','gear_status_lab.host_room','gear_status_lab.receipt'],
+  status: ['gear_status_lab.checkout_status'],
+  fixture: [],
+  audit: [],
   enroll: ['gear_identity.enroll_member'],
   verify: ['gear_identity.redeem_link'],
   auth: ['gear_identity.credential_snapshot','gear_identity.open_session'],
@@ -52,14 +58,57 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
     const password = randomBytes(32).toString('hex')
     logins[key] = { user,password }
     sql.push(`CREATE USER '${user}'@'%' IDENTIFIED BY '${password}' REQUIRE SSL;`)
+    if (key === 'audit') {
+      for (const table of ['orders','stock_moves','order_history','order_shares','checkout_attempts',
+        'delivery_snapshots','inventory','audit_events','cart_lines']) {
+        sql.push(`GRANT SELECT ON gear_calling_dev.${table} TO '${user}'@'%';`)
+      }
+    }
+    if (key === 'fixture') {
+      const access = {
+        'gear_status_lab.fault':'UPDATE,SELECT',
+        'gear_delivery_lab.quote_cache':'SELECT,UPDATE(expires_at)',
+        'gear_calling_dev.checkout_attempts':'SELECT,UPDATE(created_at,completed_at,retain_until)',
+        'gear_calling_dev.rooms':'SELECT,INSERT,UPDATE(state,budget)',
+        'gear_calling_dev.carts':'SELECT,INSERT',
+        'gear_calling_dev.cart_lines':'SELECT,INSERT,UPDATE(seen_price)',
+        'gear_calling_dev.room_members':'INSERT,SELECT'
+      }
+      for (const [table,rights] of Object.entries(access)) {
+        sql.push(`GRANT ${rights} ON ${table} TO '${user}'@'%';`)
+      }
+    }
     for (const name of names) sql.push(`GRANT EXECUTE ON PROCEDURE ${name} TO '${user}'@'%';`)
   }
   return { sql:sql.join('\n') + '\n', logins }
+}
+
+// Install only checkout dependencies into the new empty test server.
+function checkoutSchema() {
+  const owners = ['movement_owner','checkout_owner','c_owner','guard_owner']
+  const grants = ['11_movement','13_checkout','14_party'].map(name =>
+    routines(name+'_grants.inc').replaceAll(/\n +ON /g,' ON ').split('\n')
+      .filter(s=>s.startsWith('GRANT ') && s.endsWith("@'localhost';") &&
+        !/\.(stock_change|checkout_order|checkout_room|room_delivery|room_lock) /.test(s)).join('\n'))
+  const modules = ['delivery','preview','consume','status'].map(name =>
+    read('modules/install/'+name+'.sql').replaceAll(/,'i\d[a-z]_api'@'%'/g,''))
+  return [
+    ...owners.map(name => "CREATE USER '" + name + "'@'localhost' ACCOUNT LOCK;"),
+    'USE gear_calling_dev;',
+    read('base/03_trigger_grants.inc').split('\n').filter(s=>!s.includes('sku_owner')).join('\n'),
+    read('base/04_triggers.inc').split("CREATE DEFINER='sku_owner'")[0],
+    'DELIMITER ;','USE gear_service;', 'DELIMITER $$',
+    select(routines('11_movement.inc'),['post_move']),
+    select(routines('13_checkout.inc'),['checkout_sale']),
+    select(routines('14_party.inc'),['room_sale']),
+    'DELIMITER ;', ...grants, ...modules,
+    readFileSync(new URL('./checkout.sql',import.meta.url),'utf8')
+  ].join('\n')
 }

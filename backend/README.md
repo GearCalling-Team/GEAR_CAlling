@@ -1,8 +1,12 @@
-# Backend · BE-01 đến BE-05
+# Backend · BE-01 đến BE-07
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
 
-## BE-05 · Thử 11 thao tác với MySQL
+## BE-07 · Thử 15 thao tác với MySQL
+
+Từ thư mục gốc chạy `npm run check:backend` rồi `npm run check:db`. Lệnh thứ hai chạy thêm [T20–T32](../handoff/I7A/BE-07.md) qua HTTP với MySQL tạm, gồm báo phí, xem trước, đặt đơn cá nhân và phòng, tra cứu kết quả. Dùng dữ liệu LAB, thanh toán mô phỏng. Chỉ cài các thủ tục và trigger kiểm thử trong container mới. Không chạy tệp SQL kiểm thử trên dữ liệu dùng chung.
+
+## Thiết lập Docker và 11 thao tác ban đầu
 
 Dùng Node 24.7+ trong nhánh 24. Lệnh check:db chạy cả Shop và [tài khoản, phiên, giỏ cá nhân](../handoff/I7A/BE-05.md). Xác minh bằng hộp thư giả nội bộ. Lệnh tự dừng, chưa cung cấp URL ổn định cho Postman.
 
