@@ -1,5 +1,7 @@
 # GEAR_CAlling | Kế hoạch Backend, API và kiểm thử
 
+**31/12 · [BE-05](BE-05.md)** · Đã qua BE-04 trên Docker Windows và 11 thao tác với MySQL riêng trên Linux. Chờ chạy lại bằng Docker Windows và thống nhất chính sách phiên, đăng ký cho Web.
+
 **31/12 · [BE-04](BE-04.md)** · MySQL riêng đã qua ba truy vấn Shop trên Linux. Tiếp theo xác nhận Docker và tích hợp tài khoản, giỏ. [Kế hoạch tự động hóa Postman](POSTMAN-PLAN.md) áp dụng sau khi ghép thành công, chưa tính kết quả.
 
 **31/12 · [BE-03](BE-03.md)** · Chủ dự án đã duyệt A2, phiên HttpOnly, xác nhận giá và ghép MySQL thử riêng sau bước memory. 11/60 thao tác đã chạy trên bộ nhớ ở nhánh PR. Các dự báo và điều kiện bên dưới giữ theo thời điểm lập.

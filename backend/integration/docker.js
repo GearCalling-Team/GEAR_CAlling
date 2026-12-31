@@ -1,7 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { randomBytes } from 'node:crypto'
+import crypto, { randomBytes } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { bootstrap, verifyShop } from './shop.js'
+import { memberSchema } from './member-schema.js'
+import { verifyMember } from './member.js'
 
 const image = 'mysql:8.0.46'
 const secret = () => randomBytes(32).toString('hex')
@@ -20,6 +22,7 @@ function docker(args, options = {}) {
 }
 
 try {
+  if (!crypto.argon2) throw new Error('Node.js 24.7+ required for SQL Argon2id')
   if (docker(['info','--format','{{.OSType}}']) !== 'linux') throw new Error('LINUX_CONTAINERS_REQUIRED')
   stage = 'mysql:8.0.46 (docker pull mysql:8.0.46)'
   docker(['image','inspect',image,'--format','{{.Id}}'])
@@ -45,15 +48,19 @@ try {
   const address = docker(['port', id, '3306/tcp'])
   if (!/^127\.0\.0\.1:\d+$/.test(address)) throw new Error('INVALID_BIND')
   const port = Number(address.split(':')[1])
-  stage = 'install isolated core, fixture and Shop view'
+  stage = 'install isolated core, Shop view and member procedures'
   const password = secret()
+  const member = memberSchema()
   docker(['exec','-i',id,'sh','-c',
     'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --protocol=socket --default-character-set=utf8mb4 -uroot'],
-    { input:bootstrap(password), timeout:90000 })
+    { input:bootstrap(password) + "\n" + member.sql, timeout:90000 })
   const ca = docker(['exec',id,'cat','/var/lib/mysql/ca.pem'])
   stage = 'verify Shop over HTTP and TLS'
   if (cancelled) throw new Error('CANCELLED')
   await verifyShop(port, password, ca)
+  stage = 'verify SQL identity and cart'
+  if (cancelled) throw new Error('CANCELLED')
+  await verifyMember(port, ca, password, member.logins)
 } catch (error) {
   console.error('FAIL', stage, error.code ?? error.message.split('\n')[0].slice(0,80))
   process.exitCode = 1

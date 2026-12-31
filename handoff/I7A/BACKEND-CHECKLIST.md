@@ -35,7 +35,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 ## Tuần 3 · Ghép nối và bàn giao
 
 - [x] [BE-04](BE-04.md) · Ba Query Shop trên MySQL riêng, tài khoản chỉ đọc view, không trả dữ liệu giả khi DB lỗi.
-- [ ] Xác nhận check:db trên Docker Desktop Windows. IAM và giỏ cần bằng chứng riêng.
+- [x] Máy nhóm đã xác nhận BE-04 qua Docker Desktop, container tạm tự xóa.
+- [x] [BE-05](BE-05.md) · Tám thao tác IAM và giỏ đã chạy qua SQL Linux cùng ba Query Shop.
+- [ ] Chạy lại check:db mở rộng trên Windows và rà khác biệt giữa chính sách memory với SQL.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
 
 - [ ] **18/01 · Backend và DB** · Đối soát trên đích thử độc lập đã duyệt nếu có. Kiểm tra phiên bản SQL, quyền tối thiểu và dữ liệu trước, sau. Thiếu đích thì ghi BLOCKED cho phần SQL.
@@ -53,7 +55,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 | 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Máy nhóm xác nhận 16/16 và mock 14/14, SHA cục bộ chưa ghi |
 | 31/12 | R01–R02 · IAM | Linux · b5996bb | npm run check:backend | 18/18, mock 14/14 | PASS | [Rà quyền](ROLE-REVIEW.md), Windows xác nhận 18/18 |
 | 31/12 | A2 · T09–T19 | Linux · ecf37a3 | npm run check:backend | 29/29, mock 14/14 | PASS | [BE-03](BE-03.md) · Windows 29/29 |
-| 31/12 | CAT-007–009 | MySQL 8.0.46 Linux · 39c5791 | HTTP → view | Ba Query, quyền và mất kết nối đúng kỳ vọng | PASS | [BE-04](BE-04.md), Docker Windows chưa chạy |
+| 31/12 | CAT-007–009 | MySQL 8.0.46 Linux · 39c5791 | HTTP → view | Ba Query, quyền và mất kết nối đúng kỳ vọng | PASS | [BE-04](BE-04.md), Docker Windows đã qua BE-04 |
+| 31/12 | IAM-001–004 và ORD-036–039 | MySQL 8.0.46 Linux · 88749eb | HTTP → thủ tục | Đạt sau sửa quyền và cờ tồn | PASS | [BE-05](BE-05.md), chờ Docker Windows |
 
 ### Đề xuất để rà ngày 08/01
 
