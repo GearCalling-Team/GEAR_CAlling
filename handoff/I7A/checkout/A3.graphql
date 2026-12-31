@@ -1,0 +1,24 @@
+# Design only. Select a single operationName per HTTP request.
+query DeliveryQuote($input: DeliveryQuoteInput!) {
+  deliveryQuote(input: $input) { fee mode requiresApproval }
+}
+
+query CheckoutPreview($input: CheckoutPreviewInput!) {
+  checkoutPreview(input: $input) {
+    cartId cartVersion roomVersion quoteToken subtotal deliveryFee discount total
+    issues { code field messageKey retryable details }
+    shares { account { id } amount }
+  }
+}
+
+mutation Checkout($input: CheckoutInput!) {
+  checkout(input: $input) {
+    order { id version state subtotal deliveryFee discount total }
+    attempt { state orderId failureCode }
+    errors { code field messageKey retryable }
+  }
+}
+
+query CheckoutStatus($requestKey: String!) {
+  checkoutStatus(requestKey: $requestKey) { state orderId failureCode }
+}

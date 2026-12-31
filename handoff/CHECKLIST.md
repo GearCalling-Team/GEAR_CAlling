@@ -1,6 +1,6 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**31/12 · [BE-05](I7A/BE-05.md)** · BE-04 đã qua Docker Windows. 11 thao tác đã thử với MySQL độc lập trên Linux. Chờ xác nhận BE-05 trên Docker Windows. [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md) · [Postman](I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. Các mốc dưới đây là lịch sử.
+**31/12 · [BE-05](I7A/BE-05.md)** đã qua Docker Windows cho 11 thao tác. [BE-06](I7A/BE-06.md) thiết kế D6 và T20–T32, chưa chạy resolver 040–043. [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md) · [Postman](I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. Các mốc dưới đây là lịch sử.
 
 ## 31/12 · Rà server và danh mục
 
