@@ -10,7 +10,15 @@ import { expressMiddleware } from '@as-integrations/express5'
 import { parse, visit } from 'graphql'
 import { memoryCatalog } from './catalog/memory.js'
 import { catalogService } from './catalog/service.js'
-import { resolvers } from './catalog/resolvers.js'
+import { resolvers as catalogResolvers } from './catalog/resolvers.js'
+import { memorySelf } from './self/memory.js'
+import { selfService } from './self/service.js'
+import { selfResolvers } from './self/resolvers.js'
+
+const resolvers = {
+  ...catalogResolvers, ...selfResolvers,
+  Query: { ...catalogResolvers.Query, ...selfResolvers.Query }
+}
 
 // Keep the shared SDL untouched. A missing resolver must not look like a valid null.
 const source = readFileSync(new URL('../../docs/08-API/schema.graphql', import.meta.url), 'utf8')
@@ -23,7 +31,9 @@ const typeDefs = visit(parse(source), {
   }
 })
 
-export async function createApp(repository = memoryCatalog()) {
+export async function createApp(repository = memoryCatalog(), {
+  self = memorySelf(), sessionFor = () => 'guest'
+} = {}) {
   const server = new ApolloServer({
     typeDefs, resolvers,
     stopOnTerminationSignals: false,
@@ -64,7 +74,10 @@ export async function createApp(repository = memoryCatalog()) {
     next()
   })
   app.post('/graphql', express.json({ limit: '32kb' }), expressMiddleware(server, {
-    context: async () => ({ catalog: catalogService(repository) })
+    context: async ({ req }) => ({
+      catalog: catalogService(repository),
+      self: selfService(self, await sessionFor(req))
+    })
   }))
   app.use((error, _req, res, _next) => {
     const status = [400, 413, 415].includes(error.status) ? error.status : 500

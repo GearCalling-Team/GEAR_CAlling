@@ -1,40 +1,7 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { once } from 'node:events'
 import test from 'node:test'
-import { createApp } from '../src/app.js'
 import { memoryCatalog, demoProducts } from '../src/catalog/memory.js'
-
-const contract = name => readFileSync(
-  new URL('../../handoff/I7A/contracts/' + name + '.graphql', import.meta.url), 'utf8'
-)
-
-async function client(t, repository) {
-  const { app, stop } = await createApp(repository)
-  const http = app.listen(0, '127.0.0.1')
-  await once(http, 'listening')
-  t.after(async () => {
-    await new Promise(resolve => http.close(resolve))
-    await stop()
-  })
-  const base = 'http://127.0.0.1:' + http.address().port
-  async function post(query, variables = {}, operationName) {
-    const response = await fetch(base + '/graphql', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, variables, operationName })
-    })
-    return { status: response.status, body: await response.json() }
-  }
-  async function read(query, variables, operationName) {
-    const { status, body } = await post(query, variables, operationName)
-    assert.equal(status, 200)
-    assert.equal(body.errors, undefined, JSON.stringify(body.errors))
-    assert.ok(body.data)
-    return body.data
-  }
-  const run = (name, variables) => read(contract(name), variables, name)
-  return { base, post, read, run }
-}
+import { client, contract } from '../test-support/client.js'
 
 test('T01 · API-CAT-007 · ShopFirstPage filters visibility before counting', async t => {
   const { run, post } = await client(t)
@@ -123,7 +90,7 @@ test('BE-01 · local health and readiness, POST only, undeclared scope rejected'
   assert.equal(preflight.headers.get('access-control-allow-origin'), headers.Origin)
   const denied = await fetch(base + '/graphql', { method:'OPTIONS', headers:{Origin:'https://other.example'} })
   assert.equal(denied.status, 403)
-  for (const query of ['{ me { id } }', 'mutation { logout { ok } }']) {
+  for (const query of ['{ categories { id } }', 'mutation { logout { ok } }']) {
     const { body } = await post(query)
     assert.ok(body.errors?.length)
     assert.equal(body.data ?? null, null)

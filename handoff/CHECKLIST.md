@@ -1,18 +1,18 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**31/12 · BE-01** · [Kế hoạch Backend 3 tuần](I7A/BACKEND-PLAN.md) · [Checklist từng ngày](I7A/BACKEND-CHECKLIST.md) · [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) đã có 7/7 bài kiểm thử cho server và 3 truy vấn Shop trên nguồn giả. Chờ rà PR, giữ Dev43 chỉ đọc. Các ghi chú bên dưới là mốc trước BE-01.
+**31/12 · [BE-02](I7A/BE-02.md)** · [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md) · BE-01 đã qua trên Windows. Năm Query đạt T01–T08 với kho giả, 13/13 bài backend và 14/14 mock riêng. Chờ rà BE-02. Giữ Dev43 chỉ đọc. Các mốc bên dưới ghi lịch sử.
 
 ## 31/12 · Rà server và danh mục
 
 - [x] Đưa lịch 04–22/01 lên Git, gồm 9 ngày triển khai và 3 thứ Sáu kiểm thử.
 - [x] Làm trước BE-01 trên feature/api-01-shop-read. Đã chạy T01–T04 với kho dữ liệu giả, chưa tích hợp SQL hay Web.
-- [ ] Rà [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) trên máy nhóm và ghi kết quả vào [checklist](I7A/BACKEND-CHECKLIST.md).
+- [x] Rà [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) trên máy nhóm và ghi kết quả vào [checklist](I7A/BACKEND-CHECKLIST.md).
 
 ## 30/12 · Nhận bàn giao trên develop sau PR #17
 
 - [x] Chủ dự án chốt thiết kế SQL + Docker. [Giao API đợt 1](I7A/SPRINT-01.md) cho thành viên Backend với repository giả. Giữ Dev43 chỉ đọc.
 - [x] Backend · Mở PR danh mục API-CAT-007/008/009, kiểm thử T01–T04.
-- [ ] Backend · PR tài khoản và giỏ API-IAM-001, API-ORD-036, kiểm thử T05–T08.
+- [x] Backend · PR tài khoản và giỏ API-IAM-001, API-ORD-036, kiểm thử T05–T08.
 
 - [x] Đối chiếu [Dev43 H.6](DB-3309.md), [I5C LAB](DB-I5C.md) và [I6I](API-I6I/README.md). Dev chỉ đọc, API HOLD.
 - [x] [I7A](I7A/API-QA.md) · Đã chạy lại 14/14 ca mock và so 60 ID. 5 FIXTURE, 0/60 resolver có bằng chứng.

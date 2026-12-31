@@ -1,6 +1,6 @@
-# Backend · BE-01
+# Backend · BE-01 và BE-02
 
-Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ ba truy vấn công khai của Shop. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ ba truy vấn công khai của Shop và hai truy vấn cá nhân. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
 
 ## Một cửa sổ VS Code cho toàn dự án
 
@@ -20,7 +20,7 @@ Trong VS Code, mở backend/package.json rồi bấm Run tại script `local` ho
 
 ## Chạy liên tục từ thư mục gốc
 
-Dùng Node 24 như trong .nvmrc và npm. Chạy trên nhánh feature/api-01-shop-read hoặc develop sau khi PR được hợp nhất.
+Dùng Node 24 như trong .nvmrc và npm trên nhánh có BE-02.
 
 ~~~powershell
 git status -sb
@@ -53,6 +53,27 @@ $result.data.products.pageInfo
 
 Dừng bằng Ctrl+C. Có thể đổi PORT khi cổng 4018 bận. Cổng 4017 dành riêng cho HTTP mock. Lệnh `npm --prefix backend run test:mock` kiểm tra mock I7A độc lập. Lệnh `npm --prefix backend test` dùng trình chạy test của Node và mở server Express thật trên cổng tạm, không gọi mock.
 
+## BE-02
+
+Để kiểm tra một lần, chọn **GEAR - check:backend** ở gốc dự án. T05–T08 nằm trong bước test. Để gửi yêu cầu thủ công, chạy riêng `npm --prefix backend start -- --session=A` rồi gửi POST JSON tới http://127.0.0.1:4018/graphql. Ví dụ trong PowerShell thứ hai tại gốc dự án
+
+~~~powershell
+$body = @{query='{ me { id displayName roles } myCart { id version subtotal lines { skuId quantity seenPrice } } }'} | ConvertTo-Json
+Invoke-RestMethod -Uri 'http://127.0.0.1:4018/graphql' -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 10 | ConvertTo-Json -Depth 10
+~~~
+
+Mỗi lần chạy thủ công dùng một phiên giả cố định cho mọi request. Nhấn Ctrl+C và khởi động lại để đổi phiên. Cờ này chỉ dùng cho dữ liệu giả trên loopback. Header X-Mock-Mode, cookie, token hoặc biến accountId không chọn được tài khoản. Không dùng cách này khi nối dữ liệu thật.
+
+| --session | me | myCart |
+|---|---|---|
+| guest (mặc định) | null | UNAUTHENTICATED |
+| A | 21 | 31, version "1", subtotal "100000" |
+| B | 22 | 32, lines rỗng, subtotal "0" |
+| no-cart | 21 | null dù đọc nhiều lần |
+| expired, revoked, invalid, locked | UNAUTHENTICATED | UNAUTHENTICATED |
+
+Với lỗi quyền, đọc errors[].extensions.code và errors[].path trong phản hồi HTTP 200. Trường lỗi nhận null. [Bằng chứng BE-02](../handoff/I7A/BE-02.md).
+
 ## Phạm vi hợp đồng
 
 | API | Tài liệu thử | Hành vi |
@@ -60,8 +81,10 @@ Dừng bằng Ctrl+C. Có thể đổi PORT khi cổng 4018 bận. Cổng 4017 d
 | API-CAT-007 · products | [ShopFirstPage](../handoff/I7A/contracts/ShopFirstPage.graphql) | Chỉ GEAR có SKU LIVE và có giá. Lọc theo tên, danh mục, hãng, giá, còn hàng trước khi đếm sản phẩm. Phân trang riêng cho SKU. |
 | API-CAT-008 · product | [ProductDetail](../handoff/I7A/contracts/ProductDetail.graphql) | Biến id là chuỗi "1". Không có SKU công khai hoặc ID lạ trả null. |
 | API-CAT-009 · sku | [SkuDetail](../handoff/I7A/contracts/SkuDetail.graphql) | SKU "102" hết tồn trả available=false. ID ẩn hoặc lạ trả null. Thiếu ID bị từ chối trước khi gọi kho dữ liệu. |
+| API-IAM-001 · me | [CurrentBuyer](../handoff/I7A/contracts/CurrentBuyer.graphql) | Chỉ tài khoản hiện tại. |
+| API-ORD-036 · myCart | [PersonalCart](../handoff/I7A/contracts/PersonalCart.graphql) | Chỉ giỏ cá nhân. Tính tổng theo seenPrice, không tạo giỏ. |
 
-Server đọc [SDL dùng chung](../docs/08-API/schema.graphql) khi khởi động và chỉ cho phép ba trường Query đã triển khai. Không sửa file schema. Chỉ POST JSON tới /graphql. CORS cục bộ hỗ trợ Vite ở localhost hoặc 127.0.0.1 cổng 5173. Không truyền cookie hoặc token. Chưa có mutation, phiên, me, myCart, dữ liệu bán thực hay tích hợp FE.
+Server đọc [SDL dùng chung](../docs/08-API/schema.graphql) khi khởi động và chỉ cho phép năm trường Query đã triển khai. Không sửa file schema. Chỉ POST JSON tới /graphql. CORS cục bộ hỗ trợ Vite ở localhost hoặc 127.0.0.1 cổng 5173. Không truyền cookie hoặc token. Chưa có mutation, đăng nhập thật, dữ liệu bán thực hay tích hợp FE.
 
 - [src/app.js](src/app.js) tạo ngữ cảnh theo yêu cầu, kiểm tra HTTP và đưa repo vào dịch vụ. /ready chỉ xác nhận server dùng bộ nhớ đã khởi động.
 - [src/catalog/resolvers.js](src/catalog/resolvers.js) ánh xạ trường và lỗi. [service.js](src/catalog/service.js) áp dụng quy tắc công khai. [memory.js](src/catalog/memory.js) chứa dữ liệu tổng hợp. Khi nối SQL cần chuyển lọc, đếm và phân trang xuống nguồn đọc đã duyệt.

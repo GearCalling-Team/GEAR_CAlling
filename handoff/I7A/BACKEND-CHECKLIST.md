@@ -2,7 +2,7 @@
 
 [Kế hoạch 3 tuần](BACKEND-PLAN.md) · [Phiếu A1](SPRINT-01.md) · [D1–D7](../API-INTEGRATION.md) · [Bảng chung](API_PROGRESS.csv) · [Theo dõi QA ngoại tuyến](API-QA-TRACKER.html)
 
-**Việc đầu tiên ngày 31/12** · Rà [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) bằng [lệnh chạy từ bản sạch](https://github.com/GearCalling-Team/GEAR_CAlling/blob/2ab56ee795858b873fa7667e526a52484df66ccb/backend/README.md). Đã làm trước phần khởi tạo. Không cần dựng lại backend hoặc khởi động Docker.
+**31/12 · [BE-02](BE-02.md)** · Đã làm trước T05–T08. Chờ rà PR và chạy lại npm run check:backend trên Windows. Không cần Docker.
 
 Người làm backend chịu trách nhiệm mã và bằng chứng API. Người làm FE/QA rà màn hình, hành vi và dữ liệu. Chủ dự án quyết định thay đổi hợp đồng, phạm vi tích hợp, cập nhật bảng chung và duyệt PR. Dấu kiểm ở đây xác nhận việc ghi trên dòng đó, không xác nhận đã merge.
 
@@ -10,15 +10,15 @@ Người làm backend chịu trách nhiệm mã và bằng chứng API. Người
 
 - [x] Đối chiếu schema, 60 mã và 68 dòng tham chiếu. Chạy lại 14/14 ca mock I7A.
 - [x] Dựng Express 5, Apollo Server và JavaScript ES Modules trong backend/ trên nhánh feature/api-01-shop-read từ 04dd641. Không sửa SDL.
-- [x] API-CAT-007, 008, 009 dùng nguồn giả. [Bằng chứng mã 4d8c43f](https://github.com/GearCalling-Team/GEAR_CAlling/blob/2ab56ee795858b873fa7667e526a52484df66ccb/handoff/I7A/BE-01.md) gồm T01–T04 và 3 ca bổ sung, đạt 7/7. Chưa nối SQL hoặc UI.
-- [ ] Rà PR #19 trên máy nhóm. Kiểm tra cổng 4018, ShopFirstPage trả 9/10 sản phẩm, SKU 102 hết hàng, ID 999 trả null. Ghi kết quả và giới hạn.
-- [ ] Chỉ khi PR danh mục đã vào develop mới tạo nhánh feature/api-01-self-read để làm T05–T08.
+- [x] API-CAT-007/008/009 · [BE-01](BE-01.md) đạt T01–T04. Chưa nối SQL hoặc UI.
+- [x] Máy nhóm đã qua npm run check:backend trên BE-01. Server 4018 trả 9/10 sản phẩm và tự dừng. Đạt 8/8 bài và 14/14 mock.
+- [x] Tạo feature/api-01-self-read từ develop f7f2bf8 sau khi gộp BE-01. Đạt T05–T08 trên Linux.
 
 ## Tuần 1 · Chốt 5 truy vấn đọc
 
 - [ ] **04/01 · Backend và QA** · Xác nhận cài sạch, chạy lại lệnh cổng 4018 theo README. Xử lý góp ý BE-01. Tách kết quả 4017 khỏi kết quả resolver.
 - [ ] **05/01 · CAT** · Rà FR-CAT-002–005. Giá, phân trang 9/12, SKU ẩn, tên trùng, phản hồi rỗng và trường công khai. Ghi lựa chọn D1 và D3.
-- [ ] **07/01 · IAM và ORD** · API-IAM-001, API-ORD-036. FR-IAM-001/003/004, FR-ORD-001. Phiên A/B do server cấp, kiểm tra Guest, thu hồi, không tạo giỏ khi đọc và tiền dạng chuỗi.
+- [x] **07/01 · IAM và ORD** (làm trước 31/12) · API-IAM-001, API-ORD-036. FR-IAM-001/003/004, FR-ORD-001. Phiên A/B do server cấp, kiểm tra Guest, thu hồi, không tạo giỏ khi đọc và tiền dạng chuỗi.
 - [ ] **08/01 · QA 1** · Chạy T01–T08 qua GraphQL, sửa, chạy lại. Lưu kết quả trước và sau. Chốt D1–D5 và phạm vi A2. Không tự mở ghi Dev.
 
 ## Tuần 2 · Phiên và ghi giỏ nếu A2 được duyệt
