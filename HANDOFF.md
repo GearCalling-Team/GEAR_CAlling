@@ -1,6 +1,6 @@
 # GEAR_CAlling · 31/12/2026
 
-**31/12 · [BE-03](handoff/I7A/BE-03.md)** · A2 đã duyệt. 5 Query và 6 Mutation trên bộ nhớ, 29/29 backend trên Linux, 14/14 mock riêng. Chờ rà PR và Windows. MySQL thử tách riêng ở bước sau, Dev43 vẫn HOLD. [Kế hoạch](handoff/I7A/BACKEND-PLAN.md) · [Checklist](handoff/I7A/BACKEND-CHECKLIST.md). Các mốc dưới đây là lịch sử.
+**31/12 · [BE-04](handoff/I7A/BE-04.md)** · BE-03 đạt 29/29 trên Windows. Ba Query Shop đã qua MySQL 8.0.46 riêng trên Linux. Chờ Docker Desktop. Tám thao tác tài khoản và giỏ mới qua memory. [Postman sau tích hợp](handoff/I7A/POSTMAN-PLAN.md). Dev43 vẫn HOLD. [Kế hoạch](handoff/I7A/BACKEND-PLAN.md) · [Checklist](handoff/I7A/BACKEND-CHECKLIST.md). Các mốc dưới đây là lịch sử.
 
 **Đã chốt thiết kế SQL + Docker và giao [API đợt 1](handoff/I7A/SPRINT-01.md)** · Thành viên Backend được làm 5 Query với repository giả và kiểm thử resolver cục bộ. HOLD chỉ áp dụng cho kết nối Dev và phạm vi chưa duyệt.
 
