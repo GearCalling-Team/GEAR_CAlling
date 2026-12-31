@@ -117,3 +117,22 @@ test('BE-02 · server-selected profiles ignore client identity overrides', async
     else assert.equal(body.data.myCart.subtotal, subtotal)
   }
 })
+
+test('FR-IAM-004/005 · claimed Admin, Staff or room role cannot select another personal cart', async t => {
+  const { send, b } = await fixture(t)
+  for (const role of ['ADMIN', 'STAFF', 'HOST', 'CO_HOST']) {
+    const headers = { 'X-Role': role, 'X-Account-Id': '21' }
+    const variables = { role, accountId: '21', cartId: '31' }
+    denied(await send(cart, undefined, headers, variables), 'myCart')
+    const result = await send('{me{id roles} myCart{id}}', b, headers, variables)
+    assert.deepEqual(result, { data: { me: { id: '22', roles: ['MEMBER'] }, myCart: { id: '32' } } })
+  }
+})
+
+test('FR-IAM-001/004 · mixed public and private query isolates guest errors', async t => {
+  const { post } = await client(t)
+  const { status, body } = await post('{ product(id:"1"){id} me{id} privateCart:myCart{id} }')
+  assert.equal(status, 200)
+  assert.deepEqual(body.data, { product: { id:'1' }, me:null, privateCart:null })
+  assert.deepEqual(body.errors.map(e => [e.path, e.extensions.code]), [[['privateCart'], 'UNAUTHENTICATED']])
+})
