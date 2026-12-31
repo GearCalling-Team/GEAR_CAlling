@@ -23,14 +23,14 @@ Người làm backend chịu trách nhiệm mã và bằng chứng API. Người
 - [x] **07/01 · IAM và ORD** (làm trước 31/12) · API-IAM-001, API-ORD-036. FR-IAM-001/003/004, FR-ORD-001. Phiên A/B do server cấp, kiểm tra Guest, thu hồi, không tạo giỏ khi đọc và tiền dạng chuỗi.
 - [ ] **08/01 · QA 1** · Chạy T01–T08 qua GraphQL, sửa, chạy lại. Lưu kết quả trước và sau. Chốt D1–D5 và phạm vi A2. Không tự mở ghi Dev.
 
-## Tuần 2 · Phiên và ghi giỏ nếu A2 được duyệt
+## Tuần 2 · [BE-03](BE-03.md) · A2 đã duyệt ngày 31/12
 
-- [ ] **11/01 · IAM** · API-IAM-002/003/004. Đăng ký, đăng nhập, đăng xuất với tài khoản thử. Kiểm tra sai phiên và đổi người dùng. Tách trạng thái OAuth và email khỏi đăng nhập cục bộ.
-- [ ] **12/01 · ORD** · API-ORD-037/038. Hai lần mở trả cùng giỏ. Hai món giá 75.000 đồng có tổng 150.000 đồng. Thay đổi giá phải duyệt lại.
-- [ ] **14/01 · ORD** · API-ORD-039. Từ chối xóa chéo chủ và ghi theo phiên bản cũ. Ghi rõ cách tải lại khi xung đột.
+- [x] Làm trước trên bộ nhớ · **11/01 · IAM** · API-IAM-002/003/004. Đăng ký, đăng nhập, đăng xuất với tài khoản thử. Kiểm tra sai phiên và đổi người dùng. Tách trạng thái OAuth và email khỏi đăng nhập cục bộ.
+- [x] Làm trước trên bộ nhớ · **12/01 · ORD** · API-ORD-037/038. Hai lần mở trả cùng giỏ. Hai món giá 75.000 đồng có tổng 150.000 đồng. Thay đổi giá phải duyệt lại.
+- [x] Làm trước trên bộ nhớ · **14/01 · ORD** · API-ORD-039. Từ chối xóa chéo chủ và ghi theo phiên bản cũ. Ghi rõ cách tải lại khi xung đột.
 - [ ] **15/01 · QA 2** · Hồi quy A1, kiểm A2, sửa và chạy lại. Chạy W01, W04–W10 nếu có giao diện thực sự gọi API. Chốt các luồng demo.
 
-Nếu A2 chưa được duyệt, dùng ba ngày triển khai để hoàn thiện A1, viết ca âm và ví dụ D2–D5. Giữ nguyên ngày kiểm thử.
+Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 
 ## Tuần 3 · Ghép nối và bàn giao
 
@@ -47,15 +47,16 @@ Nếu A2 chưa được duyệt, dùng ba ngày triển khai để hoàn thiện
 | 31/12 | BE-01 | Windows · chưa ghi SHA máy nhóm | Chạy từ gốc | 9/10 sản phẩm, tự dừng, 8/8 và 14/14 mock | PASS | Log chủ dự án |
 | 31/12 | BE-02 · T05–T08 | Windows · PR #24, chưa ghi SHA máy nhóm | Kiểm phiên và giỏ | 13/13 backend, 0 bỏ qua, mock riêng 14/14 | PASS | Log chủ dự án |
 | 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Máy nhóm xác nhận 16/16 và mock 14/14, SHA cục bộ chưa ghi |
-| 31/12 | R01–R02 · IAM | Linux · b5996bb | npm run check:backend | 18/18, mock 14/14 | PASS | [Rà quyền](ROLE-REVIEW.md), chờ Windows |
+| 31/12 | R01–R02 · IAM | Linux · b5996bb | npm run check:backend | 18/18, mock 14/14 | PASS | [Rà quyền](ROLE-REVIEW.md), Windows xác nhận 18/18 |
+| 31/12 | A2 · T09–T19 | Linux · ecf37a3 | npm run check:backend | 29/29, mock 14/14 | PASS | [BE-03](BE-03.md) · chờ Windows |
 | 31/12 | API → MySQL | Chưa chọn đích thử | So dữ liệu trước và sau | Chưa kết nối | NOT_RUN | Rà quyền và seed trước 18/01 |
 
 ### Đề xuất để rà ngày 08/01
 
 - D1 và D3 giữ kết quả thử trên bộ nhớ như trên. Không suy ra slug từ tên. Tồn chưa biết cần chốt cách hiển thị với FE.
-- D2 đề xuất bổ sung expectedUnitPrice cho dòng có số lượng dương. CartLineInput hiện thiếu trường này. Khi giá khác, từ chối ghi và yêu cầu xác nhận lại. Chưa sửa SDL.
+- D2 đã thêm expectedUnitPrice, yêu cầu xác nhận lại khi đổi giá.
 - D4 chỉ ensureMyCart tạo giỏ. Kiểm quyền chủ trước khi ghi, yêu cầu đúng phiên bản, từ chối cập nhật từ tab cũ.
-- D5 chốt cách nhận phiên, hết hạn, thu hồi và cách FE xử lý UNAUTHENTICATED. Không dùng cờ phiên demo khi chuyển sang SQL.
-- Chưa duyệt A2 hoặc ghi SQL. Giữ ngày QA 08/01 để rà toàn bộ và ghi quyết định.
+- D5 dùng Session + HttpOnly Cookie. Rà thời hạn và cách FE xử lý UNAUTHENTICATED. Không dùng cờ phiên demo khi chuyển sang SQL.
+- Đã duyệt A2 trên bộ nhớ. Chưa ghi SQL. Giữ ngày QA 08/01 để rà toàn bộ và ghi quyết định.
 
 Ghi PASS, FAIL, BLOCKED hoặc NOT_RUN cho từng lớp. Không cộng mock vào resolver hoặc SQL. Chỉ đánh dấu Integrated khi có bằng chứng FE gọi backend được duyệt. Không đưa token, cookie, dữ liệu cá nhân, JSON kết quả chưa lọc hoặc bản sao DB lên Git.

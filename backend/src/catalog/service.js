@@ -90,6 +90,13 @@ export function catalogService(repository) {
     async product(id) {
       return visibleProducts(await load()).find(p => p.id === id) ?? null
     },
+    async cartQuote(id) {
+      const rows = await load()
+      const sku = rows.filter(row => row.kind === 'GEAR')
+        .flatMap(row => row.skus).find(item => item.id === id)
+      if (!sku || sku.status !== 'LIVE' || sku.unitPrice == null) return null
+      return { unitPrice: sku.unitPrice, onHand: sku.onHand }
+    },
     async sku(id) {
       for (const product of visibleProducts(await load())) {
         const sku = product.skus.find(s => s.id === id)

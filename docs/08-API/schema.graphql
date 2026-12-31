@@ -64,7 +64,15 @@ input PublishSkuInput { skuId: ID! status: SkuStatus! unitPrice: Money expectedV
 input BuildItemInput { skuId: ID! quantity: Int! }
 input SaveBuildInput { buildId: ID baseVersionId: ID name: String! items: [BuildItemInput!]! }
 input AddBuildInput { versionId: ID! cartId: ID! expectedCartVersion: Version! expectedRoomVersion: Version }
-input CartLineInput { cartId: ID! skuId: ID! quantity: Int! expectedCartVersion: Version! expectedRoomVersion: Version }
+input CartLineInput {
+  cartId: ID!
+  skuId: ID!
+  quantity: Int!
+  expectedCartVersion: Version!
+  expectedRoomVersion: Version
+  """For setCartLine, send the displayed VND string when quantity > 0. Omit or use null for zero."""
+  expectedUnitPrice: Money
+}
 input RemoveLineInput { cartId: ID! lineId: ID! expectedCartVersion: Version! expectedRoomVersion: Version }
 input ComboPartInput { skuId: ID! quantity: Int! }
 input ComboInput { comboId: ID! parts: [ComboPartInput!]! expectedVersion: Version! }

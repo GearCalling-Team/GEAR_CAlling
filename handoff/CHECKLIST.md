@@ -1,6 +1,6 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**31/12 · [BE-02](I7A/BE-02.md)** · [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md) · BE-01 đã qua trên Windows. Năm Query đạt T01–T08 với kho giả, 13/13 bài backend và 14/14 mock riêng. Chờ rà BE-02. Giữ Dev43 chỉ đọc. Các mốc bên dưới ghi lịch sử.
+**31/12 · [BE-03](I7A/BE-03.md)** · A2 đã duyệt. 5 Query và 6 Mutation trên bộ nhớ, 29/29 backend trên Linux, 14/14 mock riêng. Chờ rà PR và Windows. MySQL thử tách riêng ở bước sau, Dev43 vẫn HOLD. [Kế hoạch](I7A/BACKEND-PLAN.md) · [Checklist](I7A/BACKEND-CHECKLIST.md). Các mốc dưới đây là lịch sử.
 
 ## 31/12 · Rà server và danh mục
 

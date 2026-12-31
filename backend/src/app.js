@@ -14,26 +14,31 @@ import { resolvers as catalogResolvers } from './catalog/resolvers.js'
 import { memorySelf } from './self/memory.js'
 import { selfService } from './self/service.js'
 import { selfResolvers } from './self/resolvers.js'
+import { identityStore } from './member/identity.js'
+import { personalCarts } from './member/cart.js'
+import { mutations } from './member/resolvers.js'
 
 const resolvers = {
+  Mutation: mutations,
   ...catalogResolvers, ...selfResolvers,
   Query: { ...catalogResolvers.Query, ...selfResolvers.Query }
 }
 
-// Keep the shared SDL untouched. A missing resolver must not look like a valid null.
+// Expose only the implemented roots from the shared SDL. A missing resolver must not look like a valid null.
 const source = readFileSync(new URL('../../docs/08-API/schema.graphql', import.meta.url), 'utf8')
 const typeDefs = visit(parse(source), {
   ObjectTypeDefinition(node) {
-    if (node.name.value === 'Mutation') return null
-    if (node.name.value === 'Query') {
-      return { ...node, fields: node.fields.filter(f => Object.hasOwn(resolvers.Query, f.name.value)) }
+    if (['Query', 'Mutation'].includes(node.name.value)) {
+      return { ...node, fields: node.fields.filter(f => Object.hasOwn(resolvers[node.name.value], f.name.value)) }
     }
   }
 })
 
 export async function createApp(repository = memoryCatalog(), {
-  self = memorySelf(), sessionFor = () => 'guest'
+  self = memorySelf(), sessionFor, now = Date.now
 } = {}) {
+  const identities = identityStore(self.accounts, now)
+  const carts = personalCarts(self)
   const server = new ApolloServer({
     typeDefs, resolvers,
     stopOnTerminationSignals: false,
@@ -46,7 +51,12 @@ export async function createApp(repository = memoryCatalog(), {
       ApolloServerPluginUsageReportingDisabled()
     ],
     formatError(error) {
-      if (error.extensions?.code !== 'INTERNAL_SERVER_ERROR') return error
+      const code = error.extensions?.code
+      // GraphQL coercion errors can echo variable values, including credentials.
+      if (['BAD_USER_INPUT', 'GRAPHQL_PARSE_FAILED', 'GRAPHQL_VALIDATION_FAILED'].includes(code)) {
+        return { message: 'Invalid GraphQL request', extensions: { code } }
+      }
+      if (code !== 'INTERNAL_SERVER_ERROR') return error
       return { message: 'Internal server error', extensions: { code: 'INTERNAL_SERVER_ERROR' } }
     }
   })
@@ -65,6 +75,7 @@ export async function createApp(repository = memoryCatalog(), {
       }
       res.vary('Origin')
       res.set('Access-Control-Allow-Origin', origin)
+      res.set('Access-Control-Allow-Credentials', 'true')
       res.set('Access-Control-Allow-Methods', 'POST')
       res.set('Access-Control-Allow-Headers', 'Content-Type')
     }
@@ -74,10 +85,11 @@ export async function createApp(repository = memoryCatalog(), {
     next()
   })
   app.post('/graphql', express.json({ limit: '32kb' }), expressMiddleware(server, {
-    context: async ({ req }) => ({
-      catalog: catalogService(repository),
-      self: selfService(self, await sessionFor(req))
-    })
+    context: async ({ req, res }) => {
+      const identity = sessionFor ? null : identities.forRequest(req, res)
+      const session = identity ? identity.session() : await sessionFor(req)
+      return { catalog: catalogService(repository), self: selfService(self, session), identity, carts }
+    }
   }))
   app.use((error, _req, res, _next) => {
     const status = [400, 413, 415].includes(error.status) ? error.status : 500
