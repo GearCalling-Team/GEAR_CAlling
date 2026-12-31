@@ -1,5 +1,7 @@
 # GEAR_CAlling | Kế hoạch Backend, API và kiểm thử
 
+**31/12 · [BE-03](BE-03.md)** · Chủ dự án đã duyệt A2, phiên HttpOnly, xác nhận giá và ghép MySQL thử riêng sau bước memory. 11/60 thao tác đã chạy trên bộ nhớ ở nhánh PR. Các dự báo và điều kiện bên dưới giữ theo thời điểm lập.
+
 **Mốc 30/12/2026** · [develop 04dd641](https://github.com/GearCalling-Team/GEAR_CAlling/commit/04dd64155857864f1f0dfa1becd86d2ce66b24f4) · Nhóm 2 người · Web trước · Chỉ thanh toán mô phỏng
 
 **Cập nhật 31/12/2026** · [PR #24](https://github.com/GearCalling-Team/GEAR_CAlling/pull/24) đã vào develop 07ed039. Máy nhóm đạt 13/13 trên bộ nhớ và 14/14 HTTP mock riêng. [Checklist theo ngày](BACKEND-CHECKLIST.md). Số liệu cũ ở mục 2 là mốc tham chiếu.
