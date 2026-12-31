@@ -1,10 +1,10 @@
-# GEAR_CAlling · 30/12/2026
+# GEAR_CAlling · 31/12/2026
 
-**31/12 · BE-01** · [Kế hoạch Backend 3 tuần](handoff/I7A/BACKEND-PLAN.md) · [Checklist từng ngày](handoff/I7A/BACKEND-CHECKLIST.md) · [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) đã có 7/7 bài kiểm thử cho server và 3 truy vấn Shop trên nguồn giả. Chờ rà PR, giữ Dev43 chỉ đọc. Các ghi chú bên dưới là mốc trước BE-01.
+**31/12 · [BE-02](handoff/I7A/BE-02.md)** · [Kế hoạch](handoff/I7A/BACKEND-PLAN.md) · [Checklist](handoff/I7A/BACKEND-CHECKLIST.md) · BE-01 đã qua trên Windows. Năm Query đạt T01–T08 với kho giả, 13/13 bài backend và 14/14 mock riêng. Chờ rà BE-02. Giữ Dev43 chỉ đọc. Các mốc bên dưới ghi lịch sử.
 
 **Đã chốt thiết kế SQL + Docker và giao [API đợt 1](handoff/I7A/SPRINT-01.md)** · Thành viên Backend được làm 5 Query với repository giả và kiểm thử resolver cục bộ. HOLD chỉ áp dụng cho kết nối Dev và phạm vi chưa duyệt.
 
-**[Bắt đầu với phiếu thiết kế và kiểm thử API](handoff/I7A/API-QA.md)** · PR #16 bàn giao SQL LAB và 68 ánh xạ cho 60 thao tác. PR #17 thêm 5 truy vấn mẫu. Đã chạy lại 14/14 ca HTTP mock. Xem kết quả resolver trên nhánh BE-01 ở đầu trang.
+**[Bắt đầu với phiếu thiết kế và kiểm thử API](handoff/I7A/API-QA.md)** · PR #16 bàn giao SQL LAB và 68 ánh xạ cho 60 thao tác. PR #17 thêm 5 truy vấn mẫu. Đã chạy lại 14/14 ca HTTP mock. Xem kết quả mới nhất ở đầu trang.
 
 [VIP và Rush v0.1](specs/VIP-RUSH-DRAFT.md) · Bản nháp sau MVP. Chờ duyệt Q1–Q6. Không triển khai trong I7A.
 
