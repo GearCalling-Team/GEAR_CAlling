@@ -119,3 +119,50 @@ test('FR-CAT-003 · empty JSON returns 400 and the next local check succeeds', a
   const { checkShop } = await import('../src/check-shop.js')
   await checkShop(base)
 })
+
+test('A1 D1 · FR-CAT-003/004 · duplicate names keep distinct IDs across pages', async t => {
+  const rows = demoProducts()
+  for (const p of rows.filter(p => ['1','2'].includes(p.id))) p.name = 'Bàn phím'
+  const { read } = await client(t, memoryCatalog(rows.reverse()))
+  const query = `query Find($n:Int!) {
+    products(filter:{search:" BÀN PHÍM ", sort:NAME_ASC}, page:{number:$n,size:1}) {
+      items { id } pageInfo { totalCount }
+    }
+  }`
+  for (const n of [1, 2]) {
+    const { products } = await read(query, { n })
+    assert.deepEqual(products, { items: [{ id: String(n) }], pageInfo: { totalCount: 2 } })
+    const { product } = await read('query Detail($id:ID!){product(id:$id){id name}}', { id: products.items[0].id })
+    assert.deepEqual(product, { id: String(n), name: 'Bàn phím' })
+  }
+})
+
+test('A1 D3 · FR-CAT-002/003/004 · zero price is distinct from missing price', async t => {
+  const rows = demoProducts()
+  rows.find(p => p.id === '1').skus[0].unitPrice = '0'
+  const { read } = await client(t, memoryCatalog(rows))
+  const result = await read(`{
+    products(filter:{minPrice:"0",maxPrice:"0"}) { items { id } pageInfo { totalCount } }
+    free:sku(id:"101"){unitPrice available}
+    missing:sku(id:"114"){unitPrice}
+  }`)
+  assert.deepEqual(result, {
+    products: { items: [{ id:'1' }], pageInfo: { totalCount:1 } },
+    free: { unitPrice:'0', available:true }, missing:null
+  })
+})
+
+test('A1 D3 · FR-CAT-005 · unknown inventory and hidden SKU never promise stock', async t => {
+  const rows = demoProducts()
+  const first = rows.find(p => p.id === '1')
+  first.skus[0].onHand = null
+  const { read } = await client(t, memoryCatalog(rows))
+  const result = await read(`{
+    sku(id:"101"){available}
+    products(filter:{inStock:true}){ items {id} }
+    product(id:"1"){ skus { items { id available } } }
+  }`)
+  assert.equal(result.sku.available, false)
+  assert.equal(result.products.items.some(p => p.id === '1'), false)
+  assert.deepEqual(result.product.skus.items, [{id:'101',available:false}])
+})
