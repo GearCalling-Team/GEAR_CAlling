@@ -2,9 +2,28 @@
 
 **Mốc 30/12/2026** · [develop 04dd641](https://github.com/GearCalling-Team/GEAR_CAlling/commit/04dd64155857864f1f0dfa1becd86d2ce66b24f4) · Nhóm 2 người · Web trước · Chỉ thanh toán mô phỏng
 
-**Khởi động 31/12/2026** · Xem [checklist theo ngày](BACKEND-CHECKLIST.md) và [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19). Phần server và 3 truy vấn Shop đã được làm trước trên nhánh riêng. Dùng ngày 04–05/01 để rà, kiểm tra lại và sửa theo phản hồi. Các thống kê ở mục 2 là mốc trước khi có PR.
+**Cập nhật 31/12/2026** · [PR #24](https://github.com/GearCalling-Team/GEAR_CAlling/pull/24) đã vào develop 07ed039. Máy nhóm đạt 13/13 trên bộ nhớ và 14/14 HTTP mock riêng. [Checklist theo ngày](BACKEND-CHECKLIST.md). Số liệu cũ ở mục 2 là mốc tham chiếu.
 
 **Bảng theo dõi** · Tải [tệp HTML](API-QA-TRACKER.html) về máy rồi mở bằng trình duyệt. Bảng khởi đầu trống cho mỗi phiên, chỉ tính kết quả người dùng nhập. Xuất JSON trước khi đóng, giữ riêng tại máy. Không tự đồng bộ với CSV hoặc GitHub.
+
+## Dự báo sau BE-02 · 31/12/2026
+
+Giữ lịch 3 ngày triển khai và 1 ngày QA mỗi tuần. Đã có 5/60 thao tác trên bộ nhớ. Chưa có bằng chứng backend gọi MySQL. Không quy đổi tỷ lệ số trường thành phần trăm công sức. Các ngày dưới đây thuộc năm 2027, chưa trừ kỳ nghỉ.
+
+| Mốc | Điều kiện nghiệm thu |
+|---|---|
+| 04–08/01 | Rà hợp đồng và tái kiểm A1. Chọn đích MySQL thử, bộ seed và tài khoản tối thiểu. Chốt D1–D5 hoặc ghi rõ phần hoãn. |
+| 11–15/01 | Nếu A2 được duyệt, ưu tiên phiên cục bộ và ghi giỏ có kiểm tra chủ, phiên bản, giá. Chưa tính đăng nhập thật khi chỉ có phiên giả. |
+| 18–22/01 | Ưu tiên đọc Shop bằng mysql2 trên MySQL thử. Đối chiếu danh sách, chi tiết và SKU theo seed. Chỉ nối me/myCart khi xác thực và quyền đọc riêng sẵn sàng. Bàn giao tối đa 11 thao tác A1+A2 theo từng nguồn đã kiểm chứng. |
+| 12/03–16/04 | Dự kiến đủ 60 thao tác gồm ghép MySQL và hồi quy trong từng đợt. Đánh giá lại ngày 08/01 và sau lần tích hợp SQL đầu tiên. |
+
+Còn 55 thao tác. Cộng A2–B5 ở bảng ngày công được 25–38 ngày, thêm 2–3 ngày chuẩn bị tích hợp và CI thành 27–41 ngày, tương ứng 9–14 tuần làm tròn. Dự phòng thêm một tuần cho việc đối chiếu API với SQL và kiểm thử lại, giữ dự báo 10–15 tuần từ 04/01. Ước tính giả định công việc nối dữ liệu của từng nhóm nằm trong ngày công nhóm đó. Nếu phải bổ sung thủ tục hoặc môi trường chưa sẵn sàng, tính lại phần bị ảnh hưởng. Các luồng P0 ngoài 60, tích hợp toàn bộ FE và phát hành không nằm trong mốc này.
+
+### Điều kiện trước khi nối
+
+1. Đối chiếu bản schema, view và thủ tục với Routes.csv trên đích thử đã duyệt. Container chạy chỉ chứng minh tiến trình đang hoạt động. Không dùng tài khoản LAB, không tự nối Dev43.
+2. Dùng dữ liệu tổng hợp có SKU ẩn, thiếu giá, hết hàng và hai người mua khác nhau. Đọc bằng quyền tối thiểu. Đối chiếu qua HTTP với kết quả SQL cùng bộ seed, kiểm tra đọc lặp không phát sinh ghi. Không áp số 9/10 của bộ nhớ cho seed khác.
+3. Ghi lại SHA, môi trường, kết quả và quyền cho từng thao tác. Khi chọn nguồn SQL và DB lỗi, phải báo lỗi thay vì trả dữ liệu giả. Tách duyệt ghi giỏ khỏi duyệt đọc. Thử xung đột phiên bản và giá đổi trước khi chấp nhận ghi.
 
 ## 1. Kế hoạch từ 04/01 đến 22/01/2027
 

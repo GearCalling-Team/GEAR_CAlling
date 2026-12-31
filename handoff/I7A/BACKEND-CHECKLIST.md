@@ -2,7 +2,7 @@
 
 [Kế hoạch 3 tuần](BACKEND-PLAN.md) · [Phiếu A1](SPRINT-01.md) · [D1–D7](../API-INTEGRATION.md) · [Bảng chung](API_PROGRESS.csv) · [Theo dõi QA ngoại tuyến](API-QA-TRACKER.html)
 
-**31/12 · [BE-02](BE-02.md)** · Đã làm trước T05–T08. Chờ rà PR và chạy lại npm run check:backend trên Windows. Không cần Docker.
+**31/12 · [BE-02](BE-02.md)** · Đã làm trước T05–T08. PR #24 đã gộp. Máy nhóm đạt 13/13 backend và 14/14 mock. Xem dự báo mới trong kế hoạch. Không cần Docker.
 
 Người làm backend chịu trách nhiệm mã và bằng chứng API. Người làm FE/QA rà màn hình, hành vi và dữ liệu. Chủ dự án quyết định thay đổi hợp đồng, phạm vi tích hợp, cập nhật bảng chung và duyệt PR. Dấu kiểm ở đây xác nhận việc ghi trên dòng đó, không xác nhận đã merge.
 
@@ -17,7 +17,7 @@ Người làm backend chịu trách nhiệm mã và bằng chứng API. Người
 ## Tuần 1 · Chốt 5 truy vấn đọc
 
 - [ ] **04/01 · Backend và QA** · Xác nhận cài sạch, chạy lại lệnh cổng 4018 theo README. Xử lý góp ý BE-01. Tách kết quả 4017 khỏi kết quả resolver.
-- [ ] **05/01 · CAT** · Rà FR-CAT-002–005. Giá, phân trang 9/12, SKU ẩn, tên trùng, phản hồi rỗng và trường công khai. Ghi lựa chọn D1 và D3.
+- [x] **05/01 · CAT** (rà trước 31/12) · Rà FR-CAT-002–005. Giá, phân trang 9/12, SKU ẩn, tên trùng, phản hồi rỗng và trường công khai. D1 dùng ID khi trùng tên, chưa có slug. D3 giá 0 khác null, tồn chưa biết trả available=false trong bộ nhớ. Chờ duyệt cho nguồn SQL.
 - [x] **07/01 · IAM và ORD** (làm trước 31/12) · API-IAM-001, API-ORD-036. FR-IAM-001/003/004, FR-ORD-001. Phiên A/B do server cấp, kiểm tra Guest, thu hồi, không tạo giỏ khi đọc và tiền dạng chuỗi.
 - [ ] **08/01 · QA 1** · Chạy T01–T08 qua GraphQL, sửa, chạy lại. Lưu kết quả trước và sau. Chốt D1–D5 và phạm vi A2. Không tự mở ghi Dev.
 
@@ -42,6 +42,17 @@ Nếu A2 chưa được duyệt, dùng ba ngày triển khai để hoàn thiện
 | Ngày | API hoặc FR và ca | Lớp, môi trường, SHA | Bước và kỳ vọng | Thực tế | Kết quả | Bằng chứng và người rà |
 |---|---|---|---|---|---|---|
 | 30/12 | CAT-007–009 · T01–T04 | GraphQL + bộ nhớ · 4d8c43f | npm --prefix backend test · đúng dữ liệu công khai | 4 ca chính và 3 bổ sung đạt | PASS | [PR #19](https://github.com/GearCalling-Team/GEAR_CAlling/pull/19) · chờ rà |
-| 31/12 | BE-01 · chạy lại trên máy nhóm | Chờ SHA thực tế | Cài sạch và thử ShopFirstPage | Chưa chạy trên máy nhóm | NOT_RUN | Chờ người rà |
+| 31/12 | BE-01 | Windows · chưa ghi SHA máy nhóm | Chạy từ gốc | 9/10 sản phẩm, tự dừng, 8/8 và 14/14 mock | PASS | Log chủ dự án |
+| 31/12 | BE-02 · T05–T08 | Windows · PR #24, chưa ghi SHA máy nhóm | Kiểm phiên và giỏ | 13/13 backend, 0 bỏ qua, mock riêng 14/14 | PASS | Log chủ dự án |
+| 31/12 | A1 · FR-CAT-002–005 | Linux Node 24.24.0 · [97b5f84](https://github.com/GearCalling-Team/GEAR_CAlling/commit/97b5f84a80870c93000d39bf5c71e122577a9e41) | npm run check:backend | 3 ca mới đạt, 16/16 backend, mock riêng 14/14 | PASS | Chờ máy nhóm chạy bản mới |
+| 31/12 | API → MySQL | Chưa chọn đích thử | So dữ liệu trước và sau | Chưa kết nối | NOT_RUN | Rà quyền và seed trước 18/01 |
+
+### Đề xuất để rà ngày 08/01
+
+- D1 và D3 giữ kết quả thử trên bộ nhớ như trên. Không suy ra slug từ tên. Tồn chưa biết cần chốt cách hiển thị với FE.
+- D2 đề xuất bổ sung expectedUnitPrice cho dòng có số lượng dương. CartLineInput hiện thiếu trường này. Khi giá khác, từ chối ghi và yêu cầu xác nhận lại. Chưa sửa SDL.
+- D4 chỉ ensureMyCart tạo giỏ. Kiểm quyền chủ trước khi ghi, yêu cầu đúng phiên bản, từ chối cập nhật từ tab cũ.
+- D5 chốt cách nhận phiên, hết hạn, thu hồi và cách FE xử lý UNAUTHENTICATED. Không dùng cờ phiên demo khi chuyển sang SQL.
+- Chưa duyệt A2 hoặc ghi SQL. Giữ ngày QA 08/01 để rà toàn bộ và ghi quyết định.
 
 Ghi PASS, FAIL, BLOCKED hoặc NOT_RUN cho từng lớp. Không cộng mock vào resolver hoặc SQL. Chỉ đánh dấu Integrated khi có bằng chứng FE gọi backend được duyệt. Không đưa token, cookie, dữ liệu cá nhân, JSON kết quả chưa lọc hoặc bản sao DB lên Git.
