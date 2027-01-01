@@ -1,3 +1,4 @@
+import { verifyStock } from './stock.js'
 import assert from 'node:assert/strict'
 
 const fields = `id version state placedAt completedAt total delivery { address }
@@ -125,8 +126,9 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   assert.equal(filtered.pageInfo.totalCount,1)
   assert.equal(filtered.items[0].id,food.data.checkout.order.id)
   assert.equal((await run(a,'myOrders',{foodOnly:true})).pageInfo.totalCount,0)
+  console.log('PASS T39–T41 version race, ordered transitions, Staff cancellation and terminal states')
+  await verifyStock({admin,staff,member:a,guest:client(),audit,api,done})
   await staff.run('logout')
   await run(staff,'orderQueue',null,'UNAUTHENTICATED')
   await admin.run('logout')
-  console.log('PASS T39–T41 version race, ordered transitions, Staff cancellation and terminal states')
 }

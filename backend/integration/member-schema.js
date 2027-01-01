@@ -16,6 +16,10 @@ function select(source, names) {
 }
 
 const permissions = {
+  stockRead: ['gear_reports_lab.inventory_page'],
+  adjust: ['gear_reports_lab.adjust_only'],
+  reports: ['gear_reports_lab.admin_page'],
+  sales: ['gear_ops_lab.sales_summary'],
   orderRead: ['gear_status_lab.orders_page'],
   cancel: ['gear_status_lab.cancel_order'],
   advance: ['gear_ops_lab.advance_order'],
@@ -61,12 +65,12 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
     const password = randomBytes(32).toString('hex')
-    logins[key] = { user,password }
+    logins[key] = { user,password, ...(key==='reports' ? {dateStrings:true} : {}) }
     sql.push(`CREATE USER '${user}'@'%' IDENTIFIED BY '${password}' REQUIRE SSL;`)
     if (key === 'audit') {
       for (const table of ['orders','stock_moves','order_history','order_shares','checkout_attempts',
@@ -128,10 +132,23 @@ function orderSchema() {
     routines('12_orders_grants.inc').split('\n').filter(s=>s.endsWith("@'localhost';")).join('\n'),
     'CREATE DATABASE gear_ops_lab CHARACTER SET utf8mb4;',
     'USE gear_ops_lab;',
-    ...flow.split('\n').filter(s=>/^(CREATE USER|GRANT )/.test(s) && s.includes("'i4g_flow'") && !s.includes('advance_order'))
-      .map(s=>s.replace(",'i4g_read'@'localhost'",'')),
-    'DELIMITER $$', select(flow,['advance_order']), 'DELIMITER ;',
+    ...flow.split('\n').filter(s=>/^(CREATE USER|GRANT )/.test(s) && !s.includes("@'%'")),
+    'DELIMITER $$', select(flow,['advance_order','sales_summary']), 'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_ops_lab.sales_summary TO 'i4g_read'@'localhost';",
     "GRANT EXECUTE ON PROCEDURE gear_ops_lab.advance_order TO 'i4g_flow'@'localhost';",
     readFileSync(new URL('./orders.sql',import.meta.url),'utf8')
+  ].join('\n')
+}
+
+function stockSchema() {
+  // The 050 contract is Admin only, even when a Staff account has an individual grant.
+  const role = "r.code IN ('ADMIN','STAFF')"
+  const change = select(routines('11_movement.inc'),['stock_change'])
+  if (change.split(role).length!==2) throw new Error('Review stock_change role predicate')
+  return [
+    'USE gear_service;', 'DELIMITER $$', change.replace(role,"r.code='ADMIN'"), 'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_service.stock_change TO 'movement_owner'@'localhost';",
+    read('modules/install/reports.sql').replace(",'i4f_api'@'%'",''),
+    readFileSync(new URL('./stock.sql',import.meta.url),'utf8')
   ].join('\n')
 }
