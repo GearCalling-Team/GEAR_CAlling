@@ -1,3 +1,4 @@
+import { orderService } from './orders.js'
 import { checkoutService } from './checkout.js'
 import crypto from 'node:crypto'
 import { promisify } from 'node:util'
@@ -106,8 +107,10 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
     }
     const carts = sqlCarts(call, () => token, catalog)
     const orders = checkoutService(pools, () => token, simulate)
-    return { identity, orders, self:{me,myCart:carts.read}, carts, catalog }
+    const lifecycle = orderService(pools, () => token)
+    return { identity, orders, lifecycle, self:{me,myCart:carts.read}, carts, catalog }
   }
   const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
-  return { checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  const ordersEnabled = ['orderRead','cancel','advance'].every(name=>pools[name])
+  return { ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }

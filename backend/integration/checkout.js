@@ -165,4 +165,5 @@ export async function verifyCheckout({url,a,b,fixture,audit,api,declines,first,s
   assert.equal(await count('order_shares'),2)
   assert.equal(await stock(104),3)
   console.log('PASS T27 + T31 lost response, locked Host, room budget, price, split and replay')
+  return {personal:one.order,room:placed.order}
 }

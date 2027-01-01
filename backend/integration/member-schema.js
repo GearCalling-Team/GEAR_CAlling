@@ -16,6 +16,9 @@ function select(source, names) {
 }
 
 const permissions = {
+  orderRead: ['gear_status_lab.orders_page'],
+  cancel: ['gear_status_lab.cancel_order'],
+  advance: ['gear_ops_lab.advance_order'],
   delivery: ['gear_delivery_lab.delivery_quote'],
   preview: ['gear_delivery_lab.checkout_preview'],
   submit: ['gear_service.quoted_order','gear_service.quoted_room','gear_status_lab.host_room','gear_status_lab.receipt'],
@@ -58,7 +61,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -73,6 +76,8 @@ export function memberSchema() {
     }
     if (key === 'fixture') {
       const access = {
+        'gear_calling_dev.account_roles':'INSERT',
+        'gear_calling_dev.roles':'SELECT(id,code)',
         'gear_status_lab.fault':'UPDATE,SELECT',
         'gear_delivery_lab.quote_cache':'SELECT,UPDATE(expires_at)',
         'gear_calling_dev.checkout_attempts':'SELECT,UPDATE(created_at,completed_at,retain_until)',
@@ -110,5 +115,23 @@ function checkoutSchema() {
     select(routines('14_party.inc'),['room_sale']),
     'DELIMITER ;', ...grants, ...modules,
     readFileSync(new URL('./checkout.sql',import.meta.url),'utf8')
+  ].join('\n')
+}
+
+function orderSchema() {
+  const flow = read('modules/install/orders.sql')
+  return [
+    "CREATE USER 'order_owner'@'localhost' ACCOUNT LOCK;",
+    'USE gear_service;', 'DELIMITER $$',
+    select(routines('12_orders.inc'),['order_stock']),
+    'DELIMITER ;',
+    routines('12_orders_grants.inc').split('\n').filter(s=>s.endsWith("@'localhost';")).join('\n'),
+    'CREATE DATABASE gear_ops_lab CHARACTER SET utf8mb4;',
+    'USE gear_ops_lab;',
+    ...flow.split('\n').filter(s=>/^(CREATE USER|GRANT )/.test(s) && s.includes("'i4g_flow'") && !s.includes('advance_order'))
+      .map(s=>s.replace(",'i4g_read'@'localhost'",'')),
+    'DELIMITER $$', select(flow,['advance_order']), 'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_ops_lab.advance_order TO 'i4g_flow'@'localhost';",
+    readFileSync(new URL('./orders.sql',import.meta.url),'utf8')
   ].join('\n')
 }

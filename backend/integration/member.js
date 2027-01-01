@@ -1,3 +1,4 @@
+import { verifyOrders } from './orders.js'
 import { verifyCheckout } from './checkout.js'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
@@ -135,7 +136,8 @@ export async function verifyMember(port,ca,password,logins) {
     assert.equal((await a.post(query)).data.myCart.subtotal,winner.subtotal)
     assert.ok(['10000','30000'].includes(winner.subtotal))
     assert.deepEqual((await b.run('ensureMyCart')).cart,other)
-    await verifyCheckout({url,a,b,fixture,audit,api,declines,first,second,winner,other})
+    const placed = await verifyCheckout({url,a,b,fixture,audit,api,declines,first,second,winner,other})
+    await verifyOrders({a,b,fixture,audit,api,placed,enroll,client:()=>client(url)})
     await a.run('logout')
     await b.run('logout')
     console.log('PASS SQL concurrent writes | one winner, one VERSION_CONFLICT, B unchanged')
