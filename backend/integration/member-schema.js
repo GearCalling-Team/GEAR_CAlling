@@ -16,6 +16,7 @@ function select(source, names) {
 }
 
 const permissions = {
+  pollRead: ["gear_room_lab.room_read"], pollWrite: ["gear_write.food_poll"], pollApprove: ["gear_room_lab.room_change"],
   builds: ['gear_pc_lab.build_page','gear_pc_lab.inspect_build'],
   buildSave: ['gear_write.build_save'],
   buildCart: ['gear_write.build_to_cart'],
@@ -72,7 +73,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema(), pollSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -97,9 +98,10 @@ export function memberSchema() {
         'gear_delivery_lab.quote_cache':'SELECT,UPDATE(expires_at)',
         'gear_calling_dev.checkout_attempts':'SELECT,UPDATE(created_at,completed_at,retain_until)',
         'gear_calling_dev.rooms':'SELECT,INSERT,UPDATE(state,budget)',
-        'gear_calling_dev.carts':'SELECT,INSERT',
         'gear_calling_dev.cart_lines':'SELECT,INSERT,UPDATE(seen_price)',
-        'gear_calling_dev.room_members':'INSERT,SELECT'
+        'gear_calling_dev.room_cohosts':'INSERT',
+        'gear_calling_dev.room_members':'INSERT,SELECT,DELETE',
+        'gear_calling_dev.carts':'SELECT,INSERT'
       }
       for (const [table,rights] of Object.entries(access)) {
         sql.push(`GRANT ${rights} ON ${table} TO '${user}'@'%';`)
@@ -282,4 +284,44 @@ function foodSchema() {
   return [local('food.sql'),'DELIMITER $$',draft,edit,'DELIMITER ;',
     "GRANT EXECUTE ON PROCEDURE gear_service.combo_draft TO 'catalog_owner'@'localhost';",
     "GRANT EXECUTE ON PROCEDURE gear_service.food_set_line TO 'cart_owner'@'localhost';"].join('\n')
+}
+
+// I4C on a fresh LAB instance only. Never enable the old single-version APPROVE path.
+function pollSchema() {
+  const room = read('modules/install/room.sql')
+  const vote = select(routines('writes.sql'),['food_poll'])
+  const oldActions = "('OPEN','VOTE','UNVOTE','CLOSE','APPROVE')"
+  const editActions = "('SET','REMOVE_OWN','REMOVE_HOST','APPROVE')"
+  const projection = 'SELECT f.id,f.closed_at,f.approved_sku,v.sku_id AS my_vote'
+  if (!vote.includes(oldActions) || !room.includes(editActions) || !room.includes(projection)) {
+    throw new Error('Review I4C poll scope')
+  }
+  const readRoom = select(room,['room_read'])
+    .replace('p_size INT)','p_size INT,p_focus BIGINT UNSIGNED)')
+    .replace('WHERE f.room_id=p_room ORDER','WHERE f.room_id=p_room AND (p_focus IS NULL OR f.id=p_focus) ORDER')
+    .replace('total_n AS total_count',`total_n AS total_count,
+      (SELECT version FROM gear_calling_dev.carts WHERE room_id=p_room AND account_id IS NULL) AS cart_version`)
+    .replace(projection,`SELECT f.id,DATE_FORMAT(f.closed_at,'%Y-%m-%dT%H:%i:%s.%fZ') AS closed_at,
+      f.approved_sku,v.sku_id AS my_vote,a AS viewer`)
+    .replace('LIMIT skip_n,p_size;',`LIMIT skip_n,p_size;
+      SELECT votes.poll_id,votes.sku_id,COUNT(*) AS tally FROM
+        (SELECT id FROM gear_calling_dev.food_polls WHERE room_id=p_room AND (p_focus IS NULL OR id=p_focus) ORDER BY id DESC LIMIT skip_n,p_size) page_ids
+        JOIN gear_calling_dev.food_votes votes ON votes.poll_id=page_ids.id
+        JOIN gear_calling_dev.room_members members ON members.room_id=p_room AND members.account_id=votes.account_id
+        GROUP BY votes.poll_id,votes.sku_id ORDER BY votes.poll_id,votes.sku_id;`)
+  const approve = select(room,['room_change']).replace(editActions,"('APPROVE')")
+    .replace('IF q>999999 OR q*price_v>999999999999999999',`IF q>999999 OR q*price_v+
+      (SELECT COALESCE(SUM(quantity*seen_price),0) FROM gear_calling_dev.cart_lines
+        WHERE cart_id=cid AND (target_line IS NULL OR id<>target_line))>999999999999999999`)
+  return [
+    room.split('DELIMITER $$')[0].replace('UPDATE(quantity,seen_price),DELETE','UPDATE(quantity,seen_price)'),
+    "GRANT INSERT(room_id),UPDATE(closed_at) ON gear_calling_dev.food_polls TO 'i4c_edit_owner'@'localhost';",
+    "GRANT INSERT,UPDATE(sku_id),DELETE ON gear_calling_dev.food_votes TO 'i4c_edit_owner'@'localhost';",
+    'DELIMITER $$',readRoom,approve,'DELIMITER ;','USE gear_write;','DELIMITER $$',
+    vote.replace("'s_social_owner'","'i4c_edit_owner'").replace(oldActions,"('OPEN','VOTE','UNVOTE','CLOSE')"),
+    'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_room_lab.room_read TO 'i4c_read_owner'@'localhost';",
+    "GRANT EXECUTE ON PROCEDURE gear_room_lab.room_change TO 'i4c_edit_owner'@'localhost';",
+    "GRANT EXECUTE ON PROCEDURE gear_write.food_poll TO 'i4c_edit_owner'@'localhost';"
+  ].join('\n')
 }
