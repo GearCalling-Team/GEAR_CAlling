@@ -1,6 +1,10 @@
-# Backend · BE-01 đến BE-16
+# Backend · BE-01 đến BE-17
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+
+## BE-17 · Reaction Time trong phòng
+
+Chạy `npm run check:backend` rồi `npm run check:db` với Docker Desktop. [T115–T123](../handoff/I7A/BE-17.md) gọi startGame, finishGame và leaderboard trong MySQL tạm. Mỗi ván nhận đúng 5 số nguyên dương theo thứ tự, tính bằng ms. Bảng hạng lấy ván tốt nhất của mỗi người. Trường rank chỉ có giá trị trên bảng hạng LAB. Chế độ memory chưa bật game.
 
 ## BE-16 · Quản lý phòng và ngân sách
 

@@ -61,7 +61,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-15](BE-15.md) · ROM-025–031 qua MySQL Linux tạm, T95–T104.
 - [x] BE-15 qua Docker Windows, T20–T104 và hồi quy đạt. Container tạm đã xóa.
 - [x] [BE-16](BE-16.md) · ROM-032–033, BUD-034–035 qua MySQL Linux tạm, T105–T114.
-- [ ] Xác nhận BE-16 trên Docker Windows. Rà couponCode, phiên bản và chính sách phí khi giỏ rỗng.
+- [x] BE-16 trên Docker Windows qua T114, 31/31 Node và 14/14 HTTP mock.
+- [ ] Rà couponCode, phiên bản và chính sách phí khi giỏ rỗng.
+- [x] [BE-17](BE-17.md) · GAM-054–056 qua MySQL Linux tạm, T115–T123.
+- [ ] Xác nhận BE-17 trên Docker Windows. Rà rank với FE, tín hiệu 2–5 giây và giới hạn dữ liệu do trình duyệt gửi.
 - [ ] Rà requestKey, recipientId, declineInvite, hiển thị lịch chơi và vai trò.
 - [ ] Rà closeFoodPoll, unvoteFood, giá khi duyệt, hiển thị phiếu và phiên bản trước khi chốt SDL.
 - [ ] Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.

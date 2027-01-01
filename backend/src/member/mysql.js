@@ -1,3 +1,4 @@
+import { gameService } from './game.js'
 import { partyService } from './party.js'
 import { pollService } from './polls.js'
 import { mysqlCatalog } from '../catalog/mysql.js'
@@ -120,7 +121,7 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
     const stock = stockService(pools, () => token)
     const admin = adminService(call, () => token)
     const polls = pollService(pools,()=>token)
-    return { party:partyService(pools,()=>token,polls), polls, menu, saveCombo:comboService(call,()=>token), builder:builderService(pools,()=>token,catalog,carts), identity, orders, lifecycle, stock, admin, catalogAdmin:catalogAdmin(pools,call,() => token), self:{me,myCart:carts.read}, carts, catalog }
+    return { game:gameService(pools,()=>token), party:partyService(pools,()=>token,polls), polls, menu, saveCombo:comboService(call,()=>token), builder:builderService(pools,()=>token,catalog,carts), identity, orders, lifecycle, stock, admin, catalogAdmin:catalogAdmin(pools,call,() => token), self:{me,myCart:carts.read}, carts, catalog }
   }
   const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
   const ordersEnabled = ['orderRead','cancel','advance'].every(name=>pools[name])
@@ -128,5 +129,5 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
   const adminEnabled = Boolean(pools.roleAdmin && pools.receive)
   const catalogEnabled = Boolean(pools.categories && pools.catalogEdit)
   const partyEnabled = ["party","roomCreate","invite","reply","leave","pollRead","roomLock","roomControl","roomRemove","budget"].every(k=>pools[k])
-  return { partyEnabled, pollsEnabled:Boolean(pools.pollRead && pools.pollWrite && pools.pollApprove), foodEnabled:Boolean(pools.food && pools.foodCart && pools.combo), builderEnabled:Boolean(pools.builds && pools.buildSave && pools.buildCart), catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  return { gameEnabled:Boolean(pools.game), partyEnabled, pollsEnabled:Boolean(pools.pollRead && pools.pollWrite && pools.pollApprove), foodEnabled:Boolean(pools.food && pools.foodCart && pools.combo), builderEnabled:Boolean(pools.builds && pools.buildSave && pools.buildCart), catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }

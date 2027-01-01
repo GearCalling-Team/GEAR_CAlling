@@ -1,6 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**01/01 · [BE-16](I7A/BE-16.md)** · ROM-032–033 và BUD-034–035. T105–T114 qua MySQL Linux tạm. Chờ Docker Windows.
+**01/01 · [BE-17](I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 qua MySQL Linux tạm. Chờ Docker Windows.
+
+**01/01 · [BE-16](I7A/BE-16.md)** · ROM-032–033 và BUD-034–035. T105–T114 qua MySQL Linux và Docker Windows.
 
 **01/01 · [BE-15](I7A/BE-15.md)** · ROM-025–031, phòng và lời mời. T95–T104 qua MySQL Linux và Docker Windows.
 

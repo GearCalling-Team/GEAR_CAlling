@@ -1,3 +1,4 @@
+import { gameMutations } from './member/game.js'
 import { partyExtension, partyMutations, partyQueries } from './member/party.js'
 import { pollExtension, pollMutations } from './member/polls.js'
 import { foodMutations } from './member/food.js'
@@ -55,6 +56,11 @@ export async function createApp(repository = memoryCatalog(), {
       Object.assign(resolvers.Query,stockQueries)
       resolvers.Mutation.adjustStock = adjustStock
       schema += stockExtension
+    }
+    if (sqlMember.gameEnabled) {
+      schema += "\nextend type GameResult { rank: Int }\n"
+      resolvers.Query.leaderboard = (_,args,ctx)=>ctx.game.board(args)
+      Object.assign(resolvers.Mutation,gameMutations)
     }
     if (sqlMember.partyEnabled) {
       schema = schema.replace('roomBudget(roomId: ID!)','roomBudget(roomId: ID!, couponCode: String)')

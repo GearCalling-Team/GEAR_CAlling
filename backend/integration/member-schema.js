@@ -16,6 +16,7 @@ function select(source, names) {
 }
 
 const permissions = {
+  game: ['gear_game_lab.play'],
   roomLock: ['gear_service.room_lock'], roomControl: ['gear_write.room_control'],
   roomRemove: ['gear_room_lab.host_remove'], budget: ['gear_room_lab.budget_read'],
   party: ["gear_room_lab.party_read"], roomCreate: ["gear_write.room_create"], invite: ["gear_write.room_invite"],
@@ -77,7 +78,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema(), pollSchema(), partySchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema(), pollSchema(), partySchema(), gameSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -88,7 +89,7 @@ export function memberSchema() {
     if (key === 'categories') sql.push(`GRANT SELECT ON gear_read_lab.public_categories TO '${user}'@'%';`)
     if (key === 'audit') {
       for (const table of ['orders','stock_moves','order_history','order_shares','checkout_attempts',
-        'delivery_snapshots','inventory','audit_events','cart_lines','combo_parts']) {
+        'delivery_snapshots','inventory','audit_events','cart_lines','combo_parts','game_results','game_attempts']) {
         sql.push(`GRANT SELECT ON gear_calling_dev.${table} TO '${user}'@'%';`)
       }
     }
@@ -380,4 +381,22 @@ function partySchema() {
     "GRANT EXECUTE ON PROCEDURE gear_write.room_control TO 's_social_owner'@'localhost';",
     readFileSync(new URL('./budget.sql',import.meta.url),'utf8'),
     readFileSync(new URL('./party.sql',import.meta.url),'utf8')].join('\n')
+}
+
+// Project the immutable result for both the original finish and its retries.
+function gameSchema() {
+  const time = "DATE_FORMAT(finished_at,'%Y-%m-%dT%H:%i:%s.%fZ') AS finished_at"
+  const result = `SELECT id,player_id,total_reaction_ms/5.0 AS average_ms,${time}
+    FROM gear_calling_dev.game_results WHERE id=ref_i AND player_id=who_i AND room_id=p_room;`
+  let sql = read('modules/install/game.sql')
+  for (const [from,to] of [
+    [",'i4i_api'@'%'",''],
+    ['id,finished_at FROM places', 'id,'+time+' FROM places'],
+    ["SELECT CONCAT('SAVED/',ref_i);",result],
+    ["SELECT CONCAT('REPLAY/',ref_i);",result]
+  ]) {
+    if (!sql.includes(from)) throw new Error('Unexpected game SQL')
+    sql = sql.replace(from,to)
+  }
+  return sql
 }
