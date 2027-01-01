@@ -16,6 +16,6 @@ export const selfResolvers = {
     myCart: (_, args, { self }) => read(self.myCart)
   },
   CartLine: {
-    sku: (line, args, { catalog }) => catalog.sku(line.skuId)
+    sku: async (line, args, { catalog, menu }) => (await catalog.sku(line.skuId)) ?? menu?.sku(line.skuId) ?? null
   }
 }

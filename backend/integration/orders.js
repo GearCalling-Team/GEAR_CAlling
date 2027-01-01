@@ -1,3 +1,4 @@
+import { verifyFood } from './food.js'
 import { verifyBuilder } from './builder.js'
 import { verifyCatalog } from './catalog.js'
 import { verifyAdmin } from './admin.js'
@@ -115,10 +116,9 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   await cancel(admin,group,'ORDER_CLOSED')
   assert.equal(await stock(104),4)
   assert.equal((await queue(staff,'CANCELLED')).pageInfo.totalCount,2)
-  // A personal FOOD line is synthetic until the menu API is wired.
-  const cart = (await staff.run('ensureMyCart')).cart
-  const {data:{me}} = await staff.post('{me{id}}')
-  await fixture.execute('INSERT INTO gear_calling_dev.cart_lines(cart_id,added_by,sku_id,quantity,seen_price) VALUES (?,?,111,1,110000)',[cart.id,me.id])
+  const foodCart = (await staff.run('ensureMyCart')).cart
+  const {cart} = await staff.run('setFoodLine',{cartId:foodCart.id,expectedCartVersion:foodCart.version,
+    skuId:'111',quantity:1,expectedUnitPrice:'110000'})
   const input = {cartId:cart.id,expectedCartVersion:cart.version,
     address:{recipient:'LAB',phone:'0000000000',address:'LAB-ZONE-A'}}
   const quote = await staff.post('query($i:CheckoutPreviewInput!){checkoutPreview(input:$i){quoteToken total deliveryFee}}',input)
@@ -134,6 +134,7 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   await verifyAdmin({admin,staff,member:a,client,enroll,fixture,audit,api})
   await verifyCatalog({admin,staff,member:a,guest:client(),audit,api})
   await verifyBuilder({admin,a,b,guest:client(),audit,api})
+  await verifyFood({admin,staff,a,guest:client(),fixture,audit,api,cancel})
   await staff.run('logout')
   await run(staff,'orderQueue',null,'UNAUTHENTICATED')
   await admin.run('logout')

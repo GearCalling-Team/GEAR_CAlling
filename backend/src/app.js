@@ -1,3 +1,4 @@
+import { foodMutations } from './member/food.js'
 import { builderQueries, builderMutations } from './member/builder.js'
 import { catalogWrites } from './catalog/admin.js'
 import { adminExtension, adminQueries, adminMutations } from './member/admin.js'
@@ -52,6 +53,10 @@ export async function createApp(repository = memoryCatalog(), {
       Object.assign(resolvers.Query,stockQueries)
       resolvers.Mutation.adjustStock = adjustStock
       schema += stockExtension
+    }
+    if (sqlMember.foodEnabled) {
+      resolvers.Query.foodMenu = (_,args,{menu})=>catalogResolvers.Query.products(_,args,{catalog:menu})
+      Object.assign(resolvers.Mutation,foodMutations)
     }
     if (sqlMember.builderEnabled) {
       Object.assign(resolvers.Query,builderQueries)

@@ -1,6 +1,12 @@
-# Backend · BE-01 đến BE-12
+# Backend · BE-01 đến BE-13
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+
+## BE-13 · Thực đơn và giỏ cá nhân
+
+Chạy `npm run check:backend` tại thư mục gốc. Khi Docker Desktop sẵn sàng ở chế độ Linux, chạy `npm run check:db`. Nếu dừng tại `FAIL Docker Desktop DOCKER_COMMAND_FAILED`, kiểm tra `docker info --format '{{.OSType}}'`. Khi kết quả là `linux`, chỉ cần chạy lại lệnh kiểm thử DB.
+
+[T76–T84](../handoff/I7A/BE-13.md) dùng thực đơn mẫu trên MySQL tạm, sửa số phần, sửa công thức combo nháp, đặt và hủy đơn. Không cần mở server riêng.
 
 ## BE-12 · PC Builder cá nhân
 

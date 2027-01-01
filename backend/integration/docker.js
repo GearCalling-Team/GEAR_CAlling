@@ -58,11 +58,14 @@ try {
   stage = 'verify Shop over HTTP and TLS'
   if (cancelled) throw new Error('CANCELLED')
   await verifyShop(port, password, ca)
-  stage = 'verify SQL member, orders, stock, roles and catalog'
+  stage = 'verify SQL member, orders, stock, roles, catalog, builder and food'
   if (cancelled) throw new Error('CANCELLED')
   await verifyMember(port, ca, password, member.logins)
 } catch (error) {
   console.error('FAIL', stage, error.code ?? error.message.split('\n')[0].slice(0,80))
+  if (stage === 'Docker Desktop' && error.message === 'DOCKER_COMMAND_FAILED') {
+    console.error("Start Docker Desktop, then check docker info --format '{{.OSType}}' and retry npm run check:db when it returns linux.")
+  }
   process.exitCode = 1
 } finally {
   if (id && /^[a-f0-9]{64}$/.test(id)) {

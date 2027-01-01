@@ -51,7 +51,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-11 qua Docker Windows, T20–T65 và hồi quy đạt, container tạm đã xóa.
 - [ ] Rà phạm vi danh mục, slug và phiên bản sản phẩm.
 - [x] [BE-12](BE-12.md) · PCB-013–017 qua MySQL Linux tạm, T66–T75.
-- [ ] Xác nhận BE-12 trên Docker Windows. Rà bộ lọc socket và giá bản nháp với FE.
+- [x] BE-12 qua Docker Windows, T20–T75 và hồi quy đạt sau khi Docker sẵn sàng.
+- [ ] Rà bộ lọc socket và giá bản nháp với FE.
+- [x] [BE-13](BE-13.md) · FOD-018, FOD-019 cá nhân và FOD-020 sửa công thức nháp. T76–T84 đạt trên MySQL Linux tạm.
+- [ ] Xác nhận Docker Windows. Rà tạo mới và duyệt combo, quyền phòng và bình chọn FOD-021–024.
 - [ ] Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.
 - [ ] Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
