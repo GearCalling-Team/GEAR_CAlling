@@ -16,6 +16,8 @@ function select(source, names) {
 }
 
 const permissions = {
+  party: ["gear_room_lab.party_read"], roomCreate: ["gear_write.room_create"], invite: ["gear_write.room_invite"],
+  reply: ["gear_write.invite_reply"], leave: ["gear_write.room_manage"],
   pollRead: ["gear_room_lab.room_read"], pollWrite: ["gear_write.food_poll"], pollApprove: ["gear_room_lab.room_change"],
   builds: ['gear_pc_lab.build_page','gear_pc_lab.inspect_build'],
   buildSave: ['gear_write.build_save'],
@@ -73,7 +75,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema(), pollSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema(), pollSchema(), partySchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -100,6 +102,8 @@ export function memberSchema() {
         'gear_calling_dev.rooms':'SELECT,INSERT,UPDATE(state,budget)',
         'gear_calling_dev.cart_lines':'SELECT,INSERT,UPDATE(seen_price)',
         'gear_calling_dev.room_cohosts':'INSERT',
+        'gear_calling_dev.room_invites':'SELECT(id,created_at,expires_at),UPDATE(created_at,expires_at)',
+        'gear_calling_dev.notifications':'SELECT(invite_id,recipient_id)',
         'gear_calling_dev.room_members':'INSERT,SELECT,DELETE',
         'gear_calling_dev.carts':'SELECT,INSERT'
       }
@@ -324,4 +328,48 @@ function pollSchema() {
     "GRANT EXECUTE ON PROCEDURE gear_room_lab.room_change TO 'i4c_edit_owner'@'localhost';",
     "GRANT EXECUTE ON PROCEDURE gear_write.food_poll TO 'i4c_edit_owner'@'localhost';"
   ].join('\n')
+}
+
+// I6F. Serialize membership and invitation writes on the same room lock.
+function partySchema() {
+  const source = routines('writes.sql')
+  const proc = name=>select(source,[name])
+  const replace = (sql,anchor,value)=>{
+    if (!sql.includes(anchor)) throw new Error('Review Party Room routines')
+    return sql.replace(anchor,()=>value)
+  }
+  const stale = "IF NOT(rv<=>p_rv) THEN ROLLBACK; SELECT 'STALE_ROOM'; LEAVE tx; END IF;"
+  const bump = 'UPDATE gear_calling_dev.rooms SET version=version+1 WHERE id=p_room;'
+  let issue = replace(proc('room_invite'),'p_to BIGINT UNSIGNED','p_rv BIGINT UNSIGNED, p_to BIGINT UNSIGNED')
+  issue = replace(issue,' SET d=UNHEX', ' '+stale+'\n SET d=UNHEX')
+  issue = replace(issue," SET response_code=CONCAT('INVITED/',ref_id);",` ${bump}
+ SET response_code=CONCAT('INVITED/',ref_id);`)
+  issue = replace(issue,'SELECT response_code;',`SELECT response_code,
+    DATE_FORMAT(IF(p_to IS NULL,issued+INTERVAL 24 HOUR,issued+INTERVAL 5 MINUTE),'%Y-%m-%dT%H:%i:%s.%fZ') expires_at;`)
+  let reply = replace(proc('invite_reply'),'p_inv BIGINT UNSIGNED','p_rv BIGINT UNSIGNED, p_inv BIGINT UNSIGNED')
+  // Resolve LINK by hash only. DIRECT IDs can be resolved only by their recipient.
+  reply = replace(reply,' SELECT r.host_id',` IF p_action IN ('JOIN','DECLINE') THEN
+    SET p_room=NULL;
+    IF p_token IS NOT NULL AND OCTET_LENGTH(p_token)=32 AND p_action='JOIN' THEN
+      SELECT room_id,id INTO p_room,p_inv FROM gear_calling_dev.room_invites
+       WHERE invite_type='LINK' AND token_hash=UNHEX(SHA2(p_token,256));
+    ELSE
+      SELECT room_id INTO p_room FROM gear_calling_dev.room_invites
+       WHERE id=p_inv AND invite_type='DIRECT' AND recipient_id=who;
+    END IF;
+    IF p_room IS NULL THEN ROLLBACK; SELECT 'DENIED'; LEAVE tx; END IF;
+ END IF;
+ SELECT r.host_id`)
+  const hostCheck = "IF who<>host_uid THEN ROLLBACK; SELECT 'DENIED'; LEAVE tx; END IF;"
+  reply = replace(reply,hostCheck,hostCheck+'\n  '+stale)
+  reply = replace(reply," SET response_code='REVOKED';",` ${bump} SET response_code='REVOKED';`)
+  reply = replace(reply," SET response_code='DECLINED';",` ${bump} SET response_code='DECLINED';`)
+  reply = replace(reply,'SELECT response_code;', 'SELECT response_code,p_room AS room_id;')
+  const leave = replace(proc('room_manage').replace("'room.create'","'room.join'"),"('BUDGET','COHOST','CLEAR','LEAVE','CANCEL')","('LEAVE')")
+  const grants = routines('writes-grants.inc').split('\n').filter(line=>
+    line.endsWith(" TO 's_social_owner'@'localhost';") &&
+    /\.(party_actor|party_right|audit_events|create_requests|accounts|rooms|room_members|room_cohosts|room_invites|notifications|carts|cart_lines|food_polls|food_votes|room_create|room_invite|invite_reply|room_manage) TO /.test(line))
+  return ["CREATE USER 's_social_owner'@'localhost' ACCOUNT LOCK;",'USE gear_write;','DELIMITER $$',
+    proc('room_create'),issue,reply,leave,'DELIMITER ;',...grants,
+    readFileSync(new URL('./party.sql',import.meta.url),'utf8')].join('\n')
 }

@@ -1,3 +1,4 @@
+import { partyExtension, partyMutations, partyQueries } from './member/party.js'
 import { pollExtension, pollMutations } from './member/polls.js'
 import { foodMutations } from './member/food.js'
 import { builderQueries, builderMutations } from './member/builder.js'
@@ -54,6 +55,11 @@ export async function createApp(repository = memoryCatalog(), {
       Object.assign(resolvers.Query,stockQueries)
       resolvers.Mutation.adjustStock = adjustStock
       schema += stockExtension
+    }
+    if (sqlMember.partyEnabled) {
+      schema = schema.replace('createInvite(input: RoomVersionInput!)','createInvite(input: RoomVersionInput!, recipientId: ID)') + partyExtension
+      Object.assign(resolvers.Query,partyQueries)
+      Object.assign(resolvers.Mutation,partyMutations)
     }
     if (sqlMember.pollsEnabled) {
       schema += pollExtension

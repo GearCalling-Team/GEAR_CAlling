@@ -70,6 +70,9 @@ export function pollService(pools,session) {
       positive(skuId),String(quantity),expectedUnitPrice)
     const status = Object.values(row)[0]
     if (!status.startsWith('CHANGED/')) problem(status)
+    return cart(roomId)
+  }
+  async function cart(roomId) {
     const [[head],lines] = await read(roomId,'CART',null,null)
     if (head.result!=='CART') problem(Object.values(head)[0])
     return {roomVersion:String(head.room_version),cart:{
@@ -78,7 +81,7 @@ export function pollService(pools,session) {
         seenPrice:String(l.seen_price),addedBy:{id:String(l.added_by)}}))
     }}
   }
-  return {list,change,approve}
+  return {list,change,approve,cart}
 }
 
 function write(action) {

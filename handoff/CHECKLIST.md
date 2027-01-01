@@ -1,6 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**01/01 · [BE-14](I7A/BE-14.md)** · Bình chọn món và duyệt vào giỏ phòng. T85–T94 qua MySQL Linux tạm. Chờ Docker Windows.
+**01/01 · [BE-15](I7A/BE-15.md)** · ROM-025–031, phòng và lời mời. T95–T104 qua MySQL Linux tạm. Chờ Docker Windows.
+
+**01/01 · [BE-14](I7A/BE-14.md)** · Bình chọn món và duyệt vào giỏ phòng. T85–T94 qua MySQL Linux và Docker Windows.
 
 **01/01 · [BE-13](I7A/BE-13.md)** · Thực đơn, giỏ cá nhân và sửa combo nháp. T76–T84 qua MySQL Linux và Docker Windows.
 
