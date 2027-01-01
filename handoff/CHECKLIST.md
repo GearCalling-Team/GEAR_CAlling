@@ -1,6 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**01/01 · [BE-10](I7A/BE-10.md)** · Vai trò và nhập kho qua T50–T57 trên Linux. Chờ Docker Windows và duyệt đầu vào bổ sung.
+**01/01 · [BE-11](I7A/BE-11.md)** · CAT-006 và CAT-010–012 đạt T58–T65 trên Linux. Chờ Docker Windows.
+
+**01/01 · [BE-10](I7A/BE-10.md)** · Vai trò và nhập kho qua T50–T57 trên Linux. Đã qua Docker Windows, chờ duyệt đầu vào bổ sung.
 
 **01/01 · [BE-09](I7A/BE-09.md)** · T42–T49 đạt trên Linux. OPS-050 dùng StockInput mở rộng riêng cho LAB. Đã qua Docker Windows.
 
