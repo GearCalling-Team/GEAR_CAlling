@@ -16,6 +16,9 @@ function select(source, names) {
 }
 
 const permissions = {
+  builds: ['gear_pc_lab.build_page','gear_pc_lab.inspect_build'],
+  buildSave: ['gear_write.build_save'],
+  buildCart: ['gear_write.build_to_cart'],
   categories: [],
   catalogEdit: ['gear_service.catalog_edit','gear_service.catalog_status'],
   roleAdmin: ['gear_iam_lab.role_action'],
@@ -69,7 +72,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -193,5 +196,51 @@ function catalogSchema() {
     'USE gear_service;', 'DELIMITER $$', status.replace(scope,"v_kind<>'GEAR'"), 'DELIMITER ;',
     routines('16_catalog_grants.inc').split('\n').filter(s=>s.endsWith("@'localhost';") && !s.includes('catalog_draft')).join('\n'),
     readFileSync(new URL('./catalog.sql',import.meta.url),'utf8')
+  ].join('\n')
+}
+
+function builderSchema() {
+  const write = routines('writes.sql')
+  const inspect = read('modules/install/builder.sql')
+  const save = select(write,['build_save'])
+  const add = select(write,['build_to_cart'])
+  const baseCheck = 'IF rev<>p_prev THEN'
+  const insertPoint = 'UPDATE gear_calling_dev.cart_lines l JOIN'
+  if (!save.includes(baseCheck) || !add.includes(insertPoint)) throw new Error('Review builder transaction')
+  // Check the public baseVersionId while holding the parent's write lock.
+  const byId = save.replace(baseCheck,`IF NOT EXISTS(SELECT 1 FROM gear_calling_dev.build_versions
+    WHERE build_id=bid AND version_no=rev AND id=p_prev) THEN`)
+  // Identify a failing line while the same version, cart and stock are locked.
+  const diagnostic = add.replace(/ROLLBACK; SELECT '(UNAVAILABLE|PRICE_CHANGED|SHORT)'; LEAVE tx;/g, (_,code)=>{
+    const condition = {
+      UNAVAILABLE:"s.status<>'LIVE' OR s.unit_price IS NULL OR t.on_hand IS NULL OR t.on_hand<i.quantity",
+      PRICE_CHANGED:'NOT(i.ref_price<=>s.unit_price) OR l.seen_price<>s.unit_price',
+      SHORT:'i.quantity+l.quantity>t.on_hand'
+    }[code]
+    return `SELECT '${code}' AS problem,MIN(i.sku_id) AS failed_sku
+      FROM gear_calling_dev.build_items i JOIN gear_calling_dev.skus s ON s.id=i.sku_id
+      LEFT JOIN gear_calling_dev.inventory t ON t.sku_id=i.sku_id
+      LEFT JOIN gear_calling_dev.cart_lines l ON l.sku_id=i.sku_id AND l.cart_id=p_cart AND l.added_by=who
+      WHERE i.version_id=p_ver AND (${condition});
+      ROLLBACK; LEAVE tx;`
+  })
+  const bounded = diagnostic.replace(insertPoint,`IF
+    (SELECT COALESCE(SUM(gear_frame.fn_line_total(seen_price,quantity)),0) FROM gear_calling_dev.cart_lines WHERE cart_id=p_cart)
+    + (SELECT SUM(gear_frame.fn_line_total(ref_price,quantity)) FROM gear_calling_dev.build_items WHERE version_id=p_ver)
+      >999999999999999999 THEN ROLLBACK; SELECT 'AMOUNT_RANGE'; LEAVE tx; END IF;
+  UPDATE gear_calling_dev.cart_lines l JOIN`)
+  return [
+    read('base/05_functions.sql'),
+    "CREATE USER 's_builder_owner'@'localhost' ACCOUNT LOCK;",
+    write.split('DELIMITER $$')[0],
+    'DELIMITER $$',byId,bounded,'DELIMITER ;',
+    ...routines('writes-grants.inc').split('\n').filter(s=>s.includes("'s_builder_owner'") && !s.includes('share')),
+    ...inspect.split('\n').filter(s=>s.startsWith('GRANT EXECUTE ON FUNCTION') && s.includes('i4h_read'))
+      .map(s=>s.replace('i4h_read','s_builder_owner')),
+    ...inspect.split('DELIMITER $$')[0].split('\n')
+      .filter(s=>s.startsWith('CREATE DATABASE') || s.startsWith('USE ') || s.includes("'i4h_read'"))
+      .map(s=>s.replace(",'i4h_clone'@'localhost'",'')),
+    'DELIMITER $$',select(inspect,['inspect_build']).replace('END AS verdict,','END AS verdict,slots_n AS slots_total,'),'DELIMITER ;',
+    readFileSync(new URL('./builder.sql',import.meta.url),'utf8')
   ].join('\n')
 }

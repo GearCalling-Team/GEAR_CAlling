@@ -48,7 +48,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-10](BE-10.md) · T50–T57 đạt trên Linux cho IAM-005 và hai đề xuất accountRoles, receiveStock.
 - [x] BE-10 đạt T50–T57 và hồi quy trên Docker Windows theo log nhóm.
 - [x] [BE-11](BE-11.md) · CAT-006 và CAT-010–012 đạt T58–T65 trên MySQL Linux tạm.
-- [ ] Xác nhận Docker Windows cho BE-11. Rà phạm vi danh mục, slug và phiên bản sản phẩm.
+- [x] BE-11 qua Docker Windows, T20–T65 và hồi quy đạt, container tạm đã xóa.
+- [ ] Rà phạm vi danh mục, slug và phiên bản sản phẩm.
+- [x] [BE-12](BE-12.md) · PCB-013–017 qua MySQL Linux tạm, T66–T75.
+- [ ] Xác nhận BE-12 trên Docker Windows. Rà bộ lọc socket và giá bản nháp với FE.
 - [ ] Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.
 - [ ] Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).

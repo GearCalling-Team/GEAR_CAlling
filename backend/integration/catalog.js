@@ -10,7 +10,7 @@ const docs = {
   receiveStock:'mutation($i:ReceiptInput!){receiveStock(input:$i){ok errors{code}}}'
 }
 
-async function run(c,name,input,error) {
+export async function run(c,name,input,error) {
   const {data,errors} = await c.post(docs[name],input)
   const result = data?.[name]
   const codes = errors?.map(e=>e.extensions.code) ?? result?.errors?.map(e=>e.code) ?? []

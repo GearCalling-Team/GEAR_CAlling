@@ -1,3 +1,4 @@
+import { verifyBuilder } from './builder.js'
 import { verifyCatalog } from './catalog.js'
 import { verifyAdmin } from './admin.js'
 import { verifyStock } from './stock.js'
@@ -132,6 +133,7 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   await verifyStock({admin,staff,member:a,guest:client(),audit,api,done})
   await verifyAdmin({admin,staff,member:a,client,enroll,fixture,audit,api})
   await verifyCatalog({admin,staff,member:a,guest:client(),audit,api})
+  await verifyBuilder({admin,a,b,guest:client(),audit,api})
   await staff.run('logout')
   await run(staff,'orderQueue',null,'UNAUTHENTICATED')
   await admin.run('logout')

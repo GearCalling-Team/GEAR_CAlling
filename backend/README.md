@@ -1,6 +1,10 @@
-# Backend · BE-01 đến BE-11
+# Backend · BE-01 đến BE-12
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+
+## BE-12 · PC Builder cá nhân
+
+Từ thư mục gốc chạy `npm run check:backend`, sau đó mở Docker và chạy `npm run check:db`. Bộ [T66–T75](../handoff/I7A/BE-12.md) tự tạo linh kiện, thử lưu phiên bản và thêm cả cấu hình vào giỏ cá nhân trên MySQL tạm. Server bộ nhớ không bật PC Builder.
 
 ## BE-11 · Danh mục và SKU
 
