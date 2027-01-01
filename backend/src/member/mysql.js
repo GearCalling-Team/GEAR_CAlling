@@ -127,6 +127,6 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
   const stockEnabled = ['stockRead','reports','adjust','sales'].every(name=>pools[name])
   const adminEnabled = Boolean(pools.roleAdmin && pools.receive)
   const catalogEnabled = Boolean(pools.categories && pools.catalogEdit)
-  const partyEnabled = ["party","roomCreate","invite","reply","leave","pollRead"].every(k=>pools[k])
+  const partyEnabled = ["party","roomCreate","invite","reply","leave","pollRead","roomLock","roomControl","roomRemove","budget"].every(k=>pools[k])
   return { partyEnabled, pollsEnabled:Boolean(pools.pollRead && pools.pollWrite && pools.pollApprove), foodEnabled:Boolean(pools.food && pools.foodCart && pools.combo), builderEnabled:Boolean(pools.builds && pools.buildSave && pools.buildCart), catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }

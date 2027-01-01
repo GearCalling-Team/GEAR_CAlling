@@ -1,3 +1,4 @@
+import { verifyBudget } from './budget.js'
 import { verifyParty } from './party.js'
 import { verifyPolls } from './polls.js'
 import { verifyFood } from './food.js'
@@ -139,6 +140,7 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   await verifyFood({admin,staff,a,guest:client(),fixture,audit,api,cancel})
   await verifyPolls({a,b,admin,guest:client(),fixture,audit,api})
   await verifyParty({a,b,admin,staff,guest:client(),fixture,api})
+  await verifyBudget({a,b,admin,staff,guest:client(),fixture,api,audit})
   await staff.run('logout')
   await run(staff,'orderQueue',null,'UNAUTHENTICATED')
   await admin.run('logout')
