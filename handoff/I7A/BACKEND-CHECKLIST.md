@@ -44,7 +44,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-08](BE-08.md) · 044–048 và T33–T41 trên MySQL tạm Linux.
 - [x] BE-08 Docker Windows qua T33–T41 và tự xóa container theo log nhóm.
 - [x] [BE-09](BE-09.md) · OPS-049–053 đạt T42–T49 trên Linux với StockInput thử nghiệm.
-- [ ] Xác nhận Docker Windows cho BE-09 và duyệt hợp đồng điều chỉnh, quyền đọc kho. Nhập phiếu và hoàn theo dòng còn riêng.
+- [x] BE-09 đạt T42–T49 và hồi quy trên Docker Windows theo log nhóm.
+- [x] [BE-10](BE-10.md) · T50–T57 đạt trên Linux cho IAM-005 và hai đề xuất accountRoles, receiveStock.
+- [ ] Xác nhận Docker Windows cho BE-10. Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.
 - [ ] Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
 

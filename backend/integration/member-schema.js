@@ -16,6 +16,8 @@ function select(source, names) {
 }
 
 const permissions = {
+  roleAdmin: ['gear_iam_lab.role_action'],
+  receive: ['gear_service.receive_stock'],
   stockRead: ['gear_reports_lab.inventory_page'],
   adjust: ['gear_reports_lab.adjust_only'],
   reports: ['gear_reports_lab.admin_page'],
@@ -65,7 +67,7 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
@@ -81,6 +83,8 @@ export function memberSchema() {
     if (key === 'fixture') {
       const access = {
         'gear_calling_dev.account_roles':'INSERT',
+        'gear_calling_dev.permissions':'SELECT(id,code)',
+        'gear_calling_dev.account_permissions':'INSERT,SELECT(account_id,permission_id),UPDATE(effect)',
         'gear_calling_dev.roles':'SELECT(id,code)',
         'gear_status_lab.fault':'UPDATE,SELECT',
         'gear_delivery_lab.quote_cache':'SELECT,UPDATE(expires_at)',
@@ -150,5 +154,20 @@ function stockSchema() {
     "GRANT EXECUTE ON PROCEDURE gear_service.stock_change TO 'movement_owner'@'localhost';",
     read('modules/install/reports.sql').replace(",'i4f_api'@'%'",''),
     readFileSync(new URL('./stock.sql',import.meta.url),'utf8')
+  ].join('\n')
+}
+
+function adminSchema() {
+  // Keep receipt balance representable in the GraphQL Int returned by inventory.
+  const receipt = select(routines('10_receipt.inc'),['receive_stock'])
+  const ceiling = 'v_old+p_qty>4294967295'
+  if (!receipt.includes(ceiling)) throw new Error('Review receipt balance bound')
+  return [
+    read('modules/install/roles.sql').replace(",'i4l_api'@'%'",''),
+    "CREATE USER 'receipt_owner'@'localhost' ACCOUNT LOCK;",
+    'USE gear_service;', 'DELIMITER $$',
+    receipt.replace(ceiling,'v_old+p_qty>2147483647'),
+    'DELIMITER ;',
+    routines('10_receipt_grants.inc').split('\n').filter(line=>!line.includes("@'%'")).join('\n')
   ].join('\n')
 }
