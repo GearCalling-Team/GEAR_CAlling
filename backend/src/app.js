@@ -1,3 +1,4 @@
+import { orderQueries, orderMutations } from './member/orders.js'
 import { readFileSync } from 'node:fs'
 import express from 'express'
 import { ApolloServer } from '@apollo/server'
@@ -33,7 +34,9 @@ export async function createApp(repository = memoryCatalog(), {
 } = {}) {
   if (sqlMember && !sqlCatalog) throw new Error('SQL member requires SQL catalog')
   const resolvers = sqlMember?.checkoutEnabled ? {
-    ...allResolvers, Query:{...allResolvers.Query,...checkoutQueries}, Mutation:{...mutations,checkout}
+    ...allResolvers, 
+    Query:{...allResolvers.Query,...checkoutQueries,...(sqlMember.ordersEnabled ? orderQueries : {})},
+    Mutation:{...mutations,checkout,...(sqlMember.ordersEnabled ? orderMutations : {})}
   } : sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
   const typeDefs = visit(parse(source), {
     ObjectTypeDefinition(node) {

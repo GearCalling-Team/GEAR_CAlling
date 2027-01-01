@@ -40,7 +40,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] Windows đã qua check:db mở rộng trên Docker Desktop và tự xóa container.
 - [x] [BE-06](BE-06.md) · Rà D6, kiểm tĩnh 4 tài liệu GraphQL, thiết kế T20–T32.
 - [x] D6 LAB được duyệt. [BE-07](BE-07.md) · 040–043 và T20–T32 đã qua trên MySQL Linux tạm.
-- [ ] Xác nhận BE-07 trên Docker Windows. Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
+- [x] BE-07 trên Docker Windows · log nhóm sau PR #31 đạt 29/29, mock 14/14, T20–T32 và tự xóa container.
+- [x] [BE-08](BE-08.md) · 044–048 và T33–T41 trên MySQL tạm Linux.
+- [ ] Chạy lại BE-08 trên Docker Windows, xác minh ba dòng PASS T33–T41.
+- [ ] Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
 
 - [ ] **18/01 · Backend và DB** · Đối soát trên đích thử độc lập đã duyệt nếu có. Kiểm tra phiên bản SQL, quyền tối thiểu và dữ liệu trước, sau. Thiếu đích thì ghi BLOCKED cho phần SQL.
