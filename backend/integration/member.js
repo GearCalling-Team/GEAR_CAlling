@@ -21,7 +21,7 @@ const documents = {
 
 function client(url) {
   let cookie = ''
-  async function post(query,i,header = cookie) {
+  async function post(query,i,header = cookie,expectedStatus = 200) {
     const res = await fetch(url+'/graphql',{method:'POST',headers:{'Content-Type':'application/json',Cookie:header},
       body:JSON.stringify({query,variables:{i}}),signal:AbortSignal.timeout(15000)})
     const set = res.headers.get('set-cookie')
@@ -30,7 +30,7 @@ function client(url) {
       cookie = set.split(';')[0]
     }
     const body = await res.json()
-    assert.equal(res.status,200)
+    assert.equal(res.status,expectedStatus)
     return body
   }
   async function run(op,input,error) {

@@ -1,3 +1,4 @@
+import { stockService } from './stock.js'
 import { orderService } from './orders.js'
 import { checkoutService } from './checkout.js'
 import crypto from 'node:crypto'
@@ -108,9 +109,11 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
     const carts = sqlCarts(call, () => token, catalog)
     const orders = checkoutService(pools, () => token, simulate)
     const lifecycle = orderService(pools, () => token)
-    return { identity, orders, lifecycle, self:{me,myCart:carts.read}, carts, catalog }
+    const stock = stockService(pools, () => token)
+    return { identity, orders, lifecycle, stock, self:{me,myCart:carts.read}, carts, catalog }
   }
   const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
   const ordersEnabled = ['orderRead','cancel','advance'].every(name=>pools[name])
-  return { ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  const stockEnabled = ['stockRead','reports','adjust','sales'].every(name=>pools[name])
+  return { stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }

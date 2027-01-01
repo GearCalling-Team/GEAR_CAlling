@@ -1,3 +1,4 @@
+import { stockQueries, adjustStock, stockExtension } from './member/stock.js'
 import { orderQueries, orderMutations } from './member/orders.js'
 import { readFileSync } from 'node:fs'
 import express from 'express'
@@ -33,12 +34,13 @@ export async function createApp(repository = memoryCatalog(), {
   self = memorySelf(), sessionFor, now = Date.now, sqlCatalog, sqlMember
 } = {}) {
   if (sqlMember && !sqlCatalog) throw new Error('SQL member requires SQL catalog')
+  const stock = sqlMember?.stockEnabled && sqlMember.checkoutEnabled
   const resolvers = sqlMember?.checkoutEnabled ? {
-    ...allResolvers, 
-    Query:{...allResolvers.Query,...checkoutQueries,...(sqlMember.ordersEnabled ? orderQueries : {})},
-    Mutation:{...mutations,checkout,...(sqlMember.ordersEnabled ? orderMutations : {})}
+    ...allResolvers,
+    Query:{...allResolvers.Query,...checkoutQueries,...(stock ? stockQueries : {}),...(sqlMember.ordersEnabled ? orderQueries : {})},
+    Mutation:{...mutations,checkout,...(stock ? {adjustStock} : {}),...(sqlMember.ordersEnabled ? orderMutations : {})}
   } : sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
-  const typeDefs = visit(parse(source), {
+  const typeDefs = visit(parse(stock ? source + stockExtension : source), {
     ObjectTypeDefinition(node) {
       if (['Query', 'Mutation'].includes(node.name.value)) {
         if (!resolvers[node.name.value]) return null
