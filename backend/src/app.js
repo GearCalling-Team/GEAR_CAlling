@@ -1,3 +1,4 @@
+import { catalogWrites } from './catalog/admin.js'
 import { adminExtension, adminQueries, adminMutations } from './member/admin.js'
 import { stockQueries, adjustStock, stockExtension } from './member/stock.js'
 import { orderQueries, orderMutations } from './member/orders.js'
@@ -50,6 +51,10 @@ export async function createApp(repository = memoryCatalog(), {
       Object.assign(resolvers.Query,stockQueries)
       resolvers.Mutation.adjustStock = adjustStock
       schema += stockExtension
+    }
+    if (sqlMember.catalogEnabled) {
+      resolvers.Query.categories = (_,args,ctx)=>ctx.catalogAdmin.categories()
+      Object.assign(resolvers.Mutation,catalogWrites)
     }
     if (sqlMember.adminEnabled) {
       Object.assign(resolvers.Query,adminQueries)

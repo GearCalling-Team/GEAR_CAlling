@@ -16,6 +16,8 @@ function select(source, names) {
 }
 
 const permissions = {
+  categories: [],
+  catalogEdit: ['gear_service.catalog_edit','gear_service.catalog_status'],
   roleAdmin: ['gear_iam_lab.role_action'],
   receive: ['gear_service.receive_stock'],
   stockRead: ['gear_reports_lab.inventory_page'],
@@ -67,13 +69,14 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
     const password = randomBytes(32).toString('hex')
     logins[key] = { user,password, ...(key==='reports' ? {dateStrings:true} : {}) }
     sql.push(`CREATE USER '${user}'@'%' IDENTIFIED BY '${password}' REQUIRE SSL;`)
+    if (key === 'categories') sql.push(`GRANT SELECT ON gear_read_lab.public_categories TO '${user}'@'%';`)
     if (key === 'audit') {
       for (const table of ['orders','stock_moves','order_history','order_shares','checkout_attempts',
         'delivery_snapshots','inventory','audit_events','cart_lines']) {
@@ -169,5 +172,26 @@ function adminSchema() {
     receipt.replace(ceiling,'v_old+p_qty>2147483647'),
     'DELIMITER ;',
     routines('10_receipt_grants.inc').split('\n').filter(line=>!line.includes("@'%'")).join('\n')
+  ].join('\n')
+}
+
+function catalogSchema() {
+  const status = select(routines('16_catalog.inc'),['catalog_status'])
+  const scope = "v_kind NOT IN ('GEAR','FOOD')"
+  if (!status.includes(scope)) throw new Error('Review catalog scope')
+  const trigger = read('base/04_triggers.inc').split("CREATE DEFINER='sku_owner'")[1]
+  if (!trigger?.includes('trg_04_sku_identity')) throw new Error('Review SKU trigger')
+  return [
+    read('modules/install/categories.sql').split('GRANT SELECT ON gear_read_lab.public_categories')[0],
+    "CREATE USER 'sku_owner'@'localhost' ACCOUNT LOCK;",
+    "CREATE USER 'catalog_owner'@'localhost' ACCOUNT LOCK;",
+    // Empty by design. No login can grant a code rename.
+    'CREATE DATABASE ops005_lab;',
+    'CREATE TABLE ops005_lab.rename_permit(sku_id BIGINT UNSIGNED,conn_id BIGINT UNSIGNED,from_version BIGINT UNSIGNED,next_code VARBINARY(96));',
+    read('base/03_trigger_grants.inc').split('\n').filter(s=>s.includes('sku_owner')).join('\n'),
+    'USE gear_calling_dev;', 'DELIMITER $$', "CREATE DEFINER='sku_owner'"+trigger,
+    'USE gear_service;', 'DELIMITER $$', status.replace(scope,"v_kind<>'GEAR'"), 'DELIMITER ;',
+    routines('16_catalog_grants.inc').split('\n').filter(s=>s.endsWith("@'localhost';") && !s.includes('catalog_draft')).join('\n'),
+    readFileSync(new URL('./catalog.sql',import.meta.url),'utf8')
   ].join('\n')
 }

@@ -1,3 +1,4 @@
+import { catalogAdmin } from '../catalog/admin.js'
 import { adminService } from './admin.js'
 import { stockService } from './stock.js'
 import { orderService } from './orders.js'
@@ -112,11 +113,12 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
     const lifecycle = orderService(pools, () => token)
     const stock = stockService(pools, () => token)
     const admin = adminService(call, () => token)
-    return { identity, orders, lifecycle, stock, admin, self:{me,myCart:carts.read}, carts, catalog }
+    return { identity, orders, lifecycle, stock, admin, catalogAdmin:catalogAdmin(pools,call,() => token), self:{me,myCart:carts.read}, carts, catalog }
   }
   const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
   const ordersEnabled = ['orderRead','cancel','advance'].every(name=>pools[name])
   const stockEnabled = ['stockRead','reports','adjust','sales'].every(name=>pools[name])
   const adminEnabled = Boolean(pools.roleAdmin && pools.receive)
-  return { adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  const catalogEnabled = Boolean(pools.categories && pools.catalogEdit)
+  return { catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }
