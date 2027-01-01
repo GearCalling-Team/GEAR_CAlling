@@ -1,6 +1,10 @@
-# Backend · BE-01 đến BE-15
+# Backend · BE-01 đến BE-16
 
 Đợt I7A có máy chủ GraphQL chạy cục bộ trên Node.js, Express 5 và Apollo Server 5. Mã JavaScript dùng ES Modules. Nguồn dữ liệu giả trong bộ nhớ phục vụ năm truy vấn và sáu thao tác ghi A2. Không cần Docker, tài khoản, tệp môi trường hay kết nối MySQL.
+
+## BE-16 · Quản lý phòng và ngân sách
+
+Chạy `npm run check:backend` rồi `npm run check:db` từ thư mục gốc với Docker Desktop sẵn sàng. [T105–T114](../handoff/I7A/BE-16.md) kiểm tra quyền Host, hai phiên bản khi xóa dòng, ngân sách và phân bổ tiền. Đối chiếu với checkout trước khi đặt. Giỏ phòng trống có phí dự kiến bằng 0 trong LAB.
 
 ## BE-15 · Party Room và lời mời
 

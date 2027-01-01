@@ -57,7 +57,8 @@ export async function createApp(repository = memoryCatalog(), {
       schema += stockExtension
     }
     if (sqlMember.partyEnabled) {
-      schema = schema.replace('createInvite(input: RoomVersionInput!)','createInvite(input: RoomVersionInput!, recipientId: ID)') + partyExtension
+      schema = schema.replace('roomBudget(roomId: ID!)','roomBudget(roomId: ID!, couponCode: String)')
+        .replace('createInvite(input: RoomVersionInput!)','createInvite(input: RoomVersionInput!, recipientId: ID)') + partyExtension
       Object.assign(resolvers.Query,partyQueries)
       Object.assign(resolvers.Mutation,partyMutations)
     }

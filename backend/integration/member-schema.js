@@ -16,6 +16,8 @@ function select(source, names) {
 }
 
 const permissions = {
+  roomLock: ['gear_service.room_lock'], roomControl: ['gear_write.room_control'],
+  roomRemove: ['gear_room_lab.host_remove'], budget: ['gear_room_lab.budget_read'],
   party: ["gear_room_lab.party_read"], roomCreate: ["gear_write.room_create"], invite: ["gear_write.room_invite"],
   reply: ["gear_write.invite_reply"], leave: ["gear_write.room_manage"],
   pollRead: ["gear_room_lab.room_read"], pollWrite: ["gear_write.food_poll"], pollApprove: ["gear_room_lab.room_change"],
@@ -102,7 +104,7 @@ export function memberSchema() {
         'gear_calling_dev.rooms':'SELECT,INSERT,UPDATE(state,budget)',
         'gear_calling_dev.cart_lines':'SELECT,INSERT,UPDATE(seen_price)',
         'gear_calling_dev.room_cohosts':'INSERT',
-        'gear_calling_dev.room_invites':'SELECT(id,created_at,expires_at),UPDATE(created_at,expires_at)',
+        'gear_calling_dev.room_invites':'SELECT(id,created_at,expires_at,status),UPDATE(created_at,expires_at)',
         'gear_calling_dev.notifications':'SELECT(invite_id,recipient_id)',
         'gear_calling_dev.room_members':'INSERT,SELECT,DELETE',
         'gear_calling_dev.carts':'SELECT,INSERT'
@@ -133,8 +135,8 @@ function checkoutSchema() {
     'DELIMITER ;','USE gear_service;', 'DELIMITER $$',
     select(routines('11_movement.inc'),['post_move']),
     select(routines('13_checkout.inc'),['checkout_sale']),
-    select(routines('14_party.inc'),['room_sale']),
-    'DELIMITER ;', ...grants, ...modules,
+    select(routines('14_party.inc'),['room_sale','room_lock']),
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.room_lock TO 'party_owner'@'localhost';", ...grants, ...modules,
     readFileSync(new URL('./checkout.sql',import.meta.url),'utf8')
   ].join('\n')
 }
@@ -313,15 +315,17 @@ function pollSchema() {
         JOIN gear_calling_dev.food_votes votes ON votes.poll_id=page_ids.id
         JOIN gear_calling_dev.room_members members ON members.room_id=p_room AND members.account_id=votes.account_id
         GROUP BY votes.poll_id,votes.sku_id ORDER BY votes.poll_id,votes.sku_id;`)
+  const remove = select(room,['room_change']).replace(editActions,"('REMOVE_HOST')")
+    .replace('PROCEDURE room_change','PROCEDURE host_remove')
   const approve = select(room,['room_change']).replace(editActions,"('APPROVE')")
     .replace('IF q>999999 OR q*price_v>999999999999999999',`IF q>999999 OR q*price_v+
       (SELECT COALESCE(SUM(quantity*seen_price),0) FROM gear_calling_dev.cart_lines
         WHERE cart_id=cid AND (target_line IS NULL OR id<>target_line))>999999999999999999`)
   return [
-    room.split('DELIMITER $$')[0].replace('UPDATE(quantity,seen_price),DELETE','UPDATE(quantity,seen_price)'),
+    room.split('DELIMITER $$')[0],
     "GRANT INSERT(room_id),UPDATE(closed_at) ON gear_calling_dev.food_polls TO 'i4c_edit_owner'@'localhost';",
     "GRANT INSERT,UPDATE(sku_id),DELETE ON gear_calling_dev.food_votes TO 'i4c_edit_owner'@'localhost';",
-    'DELIMITER $$',readRoom,approve,'DELIMITER ;','USE gear_write;','DELIMITER $$',
+    'DELIMITER $$',readRoom,approve,remove,'DELIMITER ;',"GRANT EXECUTE ON PROCEDURE gear_room_lab.host_remove TO 'i4c_edit_owner'@'localhost';",'USE gear_write;','DELIMITER $$',
     vote.replace("'s_social_owner'","'i4c_edit_owner'").replace(oldActions,"('OPEN','VOTE','UNVOTE','CLOSE')"),
     'DELIMITER ;',
     "GRANT EXECUTE ON PROCEDURE gear_room_lab.room_read TO 'i4c_read_owner'@'localhost';",
@@ -365,11 +369,15 @@ function partySchema() {
   reply = replace(reply," SET response_code='REVOKED';",` ${bump} SET response_code='REVOKED';`)
   reply = replace(reply," SET response_code='DECLINED';",` ${bump} SET response_code='DECLINED';`)
   reply = replace(reply,'SELECT response_code;', 'SELECT response_code,p_room AS room_id;')
+  const control = replace(proc('room_manage'),"('BUDGET','COHOST','CLEAR','LEAVE','CANCEL')","('BUDGET','CANCEL')")
+    .replace('PROCEDURE room_manage','PROCEDURE room_control')
   const leave = replace(proc('room_manage').replace("'room.create'","'room.join'"),"('BUDGET','COHOST','CLEAR','LEAVE','CANCEL')","('LEAVE')")
   const grants = routines('writes-grants.inc').split('\n').filter(line=>
     line.endsWith(" TO 's_social_owner'@'localhost';") &&
     /\.(party_actor|party_right|audit_events|create_requests|accounts|rooms|room_members|room_cohosts|room_invites|notifications|carts|cart_lines|food_polls|food_votes|room_create|room_invite|invite_reply|room_manage) TO /.test(line))
   return ["CREATE USER 's_social_owner'@'localhost' ACCOUNT LOCK;",'USE gear_write;','DELIMITER $$',
-    proc('room_create'),issue,reply,leave,'DELIMITER ;',...grants,
+    proc('room_create'),issue,reply,leave,control,'DELIMITER ;',...grants,
+    "GRANT EXECUTE ON PROCEDURE gear_write.room_control TO 's_social_owner'@'localhost';",
+    readFileSync(new URL('./budget.sql',import.meta.url),'utf8'),
     readFileSync(new URL('./party.sql',import.meta.url),'utf8')].join('\n')
 }
