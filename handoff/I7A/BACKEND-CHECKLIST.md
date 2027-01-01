@@ -57,7 +57,10 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-13 qua Docker Windows, T20–T84 và hồi quy đạt. Container tạm đã xóa.
 - [ ] Rà tạo mới và duyệt combo.
 - [x] [BE-14](BE-14.md) · FOD-021–024 qua MySQL Linux tạm, T85–T94.
-- [ ] Xác nhận Docker Windows. Rà closeFoodPoll, unvoteFood, giá khi duyệt, hiển thị phiếu và phiên bản trước khi chốt SDL.
+- [x] BE-14 qua Docker Windows, T20–T94 và hồi quy đạt. Container tạm đã xóa.
+- [x] [BE-15](BE-15.md) · ROM-025–031 qua MySQL Linux tạm, T95–T104.
+- [ ] Xác nhận BE-15 trên Docker Windows. Rà requestKey, recipientId, declineInvite, hiển thị lịch chơi và vai trò.
+- [ ] Rà closeFoodPoll, unvoteFood, giá khi duyệt, hiển thị phiếu và phiên bản trước khi chốt SDL.
 - [ ] Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.
 - [ ] Rà lỗi từng dòng preview, hạn phiên và chính sách đăng ký trước tích hợp chung.
 - [ ] Sau khi ghép thành công, triển khai [tự động hóa Postman](POSTMAN-PLAN.md).
