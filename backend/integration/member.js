@@ -16,6 +16,8 @@ const documents = {
   logout: 'mutation{logout{ok errors{code}}}',
   ensureMyCart: 'mutation{ensureMyCart{'+fields+'}}',
   setCartLine: 'mutation($i:CartLineInput!){setCartLine(input:$i){'+fields+'}}',
+  setFoodLine: 'mutation($i:CartLineInput!){setFoodLine(input:$i){'+fields+'}}',
+  saveCombo: 'mutation($i:ComboInput!){saveCombo(input:$i){ok errors{code}}}',
   removeCartLine: 'mutation($i:RemoveLineInput!){removeCartLine(input:$i){'+fields+'}}'
 }
 

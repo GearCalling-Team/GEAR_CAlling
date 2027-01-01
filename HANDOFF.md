@@ -1,6 +1,8 @@
 # GEAR_CAlling · 01/01/2027
 
-**01/01 · [BE-12](handoff/I7A/BE-12.md)** · PC Builder cá nhân, PCB-013–017. T66–T75 qua MySQL Linux tạm. Chờ Docker Windows. Dev43 vẫn HOLD.
+**01/01 · [BE-13](handoff/I7A/BE-13.md)** · Thực đơn, giỏ cá nhân và sửa combo nháp. T76–T84 qua MySQL Linux tạm. Chờ Docker Windows.
+
+**01/01 · [BE-12](handoff/I7A/BE-12.md)** · PC Builder cá nhân, PCB-013–017. T66–T75 qua MySQL Linux và Docker Windows. Dev43 vẫn HOLD.
 
 **01/01 · [BE-11](handoff/I7A/BE-11.md)** · CAT-006 và CAT-010–012 đạt T58–T65 trên Linux và Docker Windows.
 

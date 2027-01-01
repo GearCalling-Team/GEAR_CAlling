@@ -34,7 +34,7 @@ const permissions = {
   preview: ['gear_delivery_lab.checkout_preview'],
   submit: ['gear_service.quoted_order','gear_service.quoted_room','gear_status_lab.host_room','gear_status_lab.receipt'],
   status: ['gear_status_lab.checkout_status'],
-  fixture: [],
+  fixture: ['gear_service.seed_menu'], food: [], foodCart: ['gear_service.food_set_line'], combo: ['gear_service.combo_draft'],
   audit: [],
   enroll: ['gear_identity.enroll_member'],
   verify: ['gear_identity.redeem_link'],
@@ -72,17 +72,18 @@ export function memberSchema() {
     select(routines('identity.sql'), ['enroll_member','redeem_link','credential_snapshot','open_session']),
     'DELIMITER ;','USE gear_read_lab;','DELIMITER $$',
     select(contract,['me_read','my_cart_read']),
-    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema()
+    'DELIMITER ;', "GRANT EXECUTE ON PROCEDURE gear_service.check_quantity TO 'gear_view_owner'@'localhost';", ...grants, checkoutSchema(), orderSchema(), stockSchema(), adminSchema(), catalogSchema(), builderSchema(), foodSchema()
   ]
   for (const [key,names] of Object.entries(permissions)) {
     const user = 'be05_' + key
     const password = randomBytes(32).toString('hex')
     logins[key] = { user,password, ...(key==='reports' ? {dateStrings:true} : {}) }
     sql.push(`CREATE USER '${user}'@'%' IDENTIFIED BY '${password}' REQUIRE SSL;`)
+    if (key === 'food') sql.push(`GRANT SELECT ON gear_read_lab.food_live TO '${user}'@'%';`)
     if (key === 'categories') sql.push(`GRANT SELECT ON gear_read_lab.public_categories TO '${user}'@'%';`)
     if (key === 'audit') {
       for (const table of ['orders','stock_moves','order_history','order_shares','checkout_attempts',
-        'delivery_snapshots','inventory','audit_events','cart_lines']) {
+        'delivery_snapshots','inventory','audit_events','cart_lines','combo_parts']) {
         sql.push(`GRANT SELECT ON gear_calling_dev.${table} TO '${user}'@'%';`)
       }
     }
@@ -243,4 +244,42 @@ function builderSchema() {
     'DELIMITER $$',select(inspect,['inspect_build']).replace('END AS verdict,','END AS verdict,slots_n AS slots_total,'),'DELIMITER ;',
     readFileSync(new URL('./builder.sql',import.meta.url),'utf8')
   ].join('\n')
+}
+
+function foodSchema() {
+  const local = name=>readFileSync(new URL('./'+name,import.meta.url),'utf8')
+  const cart = select(routines('15_cart.inc'),['cart_set_line'])
+  const combo = select(routines('catalog.sql'),['combo_draft'])
+  const guard = 'IF v_ver=18446744073709551615'
+  const start = combo.indexOf(' SET p_name=TRIM')
+  const end = combo.indexOf('  SELECT JSON_ARRAYAGG',start)
+  if (start<0 || end<=start || !cart.includes(guard)) throw new Error('Review food procedures')
+  // The SDL supplies a combo SKU ID, never a product ID or new product metadata.
+  const draft = combo.slice(0,start)
+    .replace("'y_catalog_owner'","'catalog_owner'")
+    .replace(/IN p_category .* IN p_version/,'IN p_combo BIGINT UNSIGNED, IN p_version')+
+    ` IF p_version IS NULL OR p_version=0 OR JSON_VALID(p_parts)<>1 THEN ROLLBACK; SELECT 'INVALID'; LEAVE tx; END IF;
+      SET v_parts=CAST(p_parts AS JSON);
+      IF JSON_TYPE(v_parts)<>'ARRAY' OR JSON_LENGTH(v_parts) NOT BETWEEN 1 AND 64 THEN ROLLBACK; SELECT 'INVALID'; LEAVE tx; END IF;
+      SELECT s.id,s.status,s.version INTO v_id,v_state,v_version
+        FROM gear_calling_dev.skus s JOIN gear_calling_dev.products p ON p.id=s.product_id
+        WHERE s.id=p_combo AND p.kind='COMBO' FOR UPDATE;
+      IF v_id IS NULL THEN ROLLBACK; SELECT 'NO_DATA'; LEAVE tx; END IF;
+      IF v_version<>p_version THEN ROLLBACK; SELECT 'STALE_SKU'; LEAVE tx; END IF;
+      IF v_state<>'DRAFT' THEN ROLLBACK; SELECT 'RECIPE_LOCKED'; LEAVE tx; END IF;
+    `+combo.slice(end).replace(' END IF;\n WHILE v_pos',' WHILE v_pos')
+      .replace("p.kind='FOOD' FOR SHARE","p.kind='FOOD' AND s.unit_price IS NOT NULL FOR SHARE")
+  const edit = cart.replace('PROCEDURE cart_set_line','PROCEDURE food_set_line')
+    .replace("p.kind IN ('GEAR','FOOD','COMBO')","p.kind IN ('FOOD','COMBO')")
+    .replace(' IF v_qty=0 THEN',` IF v_qty=0 AND NOT EXISTS(
+      SELECT 1 FROM gear_calling_dev.skus s JOIN gear_calling_dev.products p ON p.id=s.product_id
+      WHERE s.id=p_sku AND p.kind IN ('FOOD','COMBO'))
+      THEN ROLLBACK; SELECT 'UNAVAILABLE'; LEAVE edit_tx; END IF;
+ IF v_qty=0 THEN`)
+    .replace(guard,local('food-demand.sql')+'\n'+guard)
+  if (!draft.includes('IN p_combo BIGINT UNSIGNED') || draft.includes('IF p_version=0 THEN') ||
+      !edit.includes('IF v_qty=0 AND NOT EXISTS') || edit.includes("'GEAR'")) throw new Error('Review Food SQL scope')
+  return [local('food.sql'),'DELIMITER $$',draft,edit,'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_service.combo_draft TO 'catalog_owner'@'localhost';",
+    "GRANT EXECUTE ON PROCEDURE gear_service.food_set_line TO 'cart_owner'@'localhost';"].join('\n')
 }

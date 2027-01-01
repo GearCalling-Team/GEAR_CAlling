@@ -4,7 +4,7 @@ import { fail } from './payload.js'
 const unsigned = s => typeof s === 'string' && /^[1-9][0-9]{0,19}$/.test(s) && BigInt(s)<=18446744073709551615n
 const status = rows => Object.values(rows[0] ?? {})[0]
 
-export function sqlCarts(call, session, catalog) {
+export function sqlCarts(call, session, catalog, menu) {
   async function read() {
     const rows = await call('self','CALL gear_read_lab.my_cart_read(?)',[session()])
     const head = rows[0]
@@ -26,7 +26,8 @@ export function sqlCarts(call, session, catalog) {
       throw error
     }
   }
-  async function edit(input, remove) {
+  async function edit(input, remove, food=false) {
+    const source = food ? menu : catalog
     const cart = await current()
     if (!cart || input.expectedRoomVersion != null || cart.id !== input.cartId) fail('FORBIDDEN')
     if (cart.version !== input.expectedCartVersion) fail('VERSION_CONFLICT','expectedCartVersion')
@@ -40,19 +41,23 @@ export function sqlCarts(call, session, catalog) {
       fail('INVALID_INPUT','expectedUnitPrice')
     }
     if (qty > 0) {
-      const sku = await catalog.sku(id)
+      const sku = await source.sku(id)
       if (!sku) fail('NOT_FOUND','skuId')
       if (price !== sku.unitPrice) fail('PRICE_CHANGED','expectedUnitPrice',{currentUnitPrice:sku.unitPrice})
-      const [stock] = await call('cart','CALL gear_service.check_quantity(?,?)',[id,qty])
-      if (Number(stock.enough) !== 1) fail('OUT_OF_STOCK','quantity')
+      if (!food) {
+        const [stock] = await call('cart','CALL gear_service.check_quantity(?,?)',[id,qty])
+        if (Number(stock.enough) !== 1) fail('OUT_OF_STOCK','quantity')
+      }
       const others = cart.lines.reduce((sum,l)=>l===line ? sum : sum+BigInt(l.quantity)*BigInt(l.seenPrice),0n)
       if (others+BigInt(qty)*BigInt(price)>999999999999999999n) fail('INVALID_INPUT','quantity')
     }
-    const rows = await call('cart','CALL gear_service.cart_set_line(?,?,?,?,?,?)',
+    const rows = await call(food?'foodCart':'cart',
+      food?'CALL gear_service.food_set_line(?,?,?,?,?,?)':'CALL gear_service.cart_set_line(?,?,?,?,?,?)',
       [session(),cart.id,cart.version,id,String(qty),price])
     const code = status(rows)
+    if (code === 'SHORT') fail('OUT_OF_STOCK','quantity')
     if (code === 'STALE_CART') fail('VERSION_CONFLICT','expectedCartVersion')
-    if (code === 'PRICE_CHANGED') fail('PRICE_CHANGED','expectedUnitPrice',{currentUnitPrice:(await catalog.sku(id))?.unitPrice})
+    if (code === 'PRICE_CHANGED') fail('PRICE_CHANGED','expectedUnitPrice',{currentUnitPrice:(await source.sku(id))?.unitPrice})
     if (code === 'UNAVAILABLE') fail('NOT_FOUND','skuId')
     if (!/^(CHANGED|UNCHANGED)\/[0-9]+$/.test(code)) fail('FORBIDDEN')
     return current()
@@ -66,6 +71,7 @@ export function sqlCarts(call, session, catalog) {
       }
       return current()
     },
+    setFood: input=>edit(input,false,true),
     set: (_,input) => edit(input,false),
     remove: (_,input) => edit(input,true)
   }

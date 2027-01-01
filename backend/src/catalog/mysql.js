@@ -31,16 +31,18 @@ function group(rows) {
   return [...products.values()]
 }
 
-export function mysqlCatalog(pool) {
+export function mysqlCatalog(pool, food=false) {
+  const view = food ? 'gear_read_lab.food_live' : 'gear_read_lab.shop_live'
+  const query = listing.replaceAll('gear_read_lab.shop_live',view)
   async function product(id) {
     if (!validId(id)) return null
     const [rows] = await pool.execute(
-      'SELECT * FROM gear_read_lab.shop_live WHERE product_id=CAST(? AS UNSIGNED) ORDER BY sku_id', [id])
+      `SELECT * FROM ${view} WHERE product_id=CAST(? AS UNSIGNED) ORDER BY sku_id`, [id])
     return group(rows)[0] ?? null
   }
   return {
     async check() {
-      await pool.execute('SELECT product_id FROM gear_read_lab.shop_live LIMIT 1')
+      await pool.execute(`SELECT product_id FROM ${view} LIMIT 1`)
     },
     async products({ filter, page }) {
       const f = filter ?? {}
@@ -50,7 +52,7 @@ export function mysqlCatalog(pool) {
       const max = f.maxPrice == null ? null : amount(f.maxPrice)
       if (min != null && max != null && min > max) throw new InvalidInput('Invalid price range')
       if ([f.categoryId, f.brandId].some(id => id != null && !validId(id))) return { items: [], pageInfo }
-      const [rows] = await pool.execute(listing, [
+      const [rows] = await pool.execute(query, [
         f.search?.trim() || null, f.categoryId ?? null, f.brandId ?? null,
         f.minPrice ?? null, f.maxPrice ?? null, f.inStock == null ? null : Number(f.inStock),
         f.sort ?? 'NEWEST', size, (number - 1) * size
@@ -64,7 +66,7 @@ export function mysqlCatalog(pool) {
     async sku(id) {
       if (!validId(id)) return null
       const [rows] = await pool.execute(
-        'SELECT * FROM gear_read_lab.shop_live WHERE product_id=(SELECT product_id FROM gear_read_lab.shop_live WHERE sku_id=CAST(? AS UNSIGNED)) ORDER BY sku_id', [id])
+        `SELECT * FROM ${view} WHERE product_id=(SELECT product_id FROM ${view} WHERE sku_id=CAST(? AS UNSIGNED)) ORDER BY sku_id`, [id])
       const item = group(rows)[0]
       const sku = item?.skus.find(s => s.id === id)
       return sku ? { ...sku, product: item } : null

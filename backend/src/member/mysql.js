@@ -1,3 +1,5 @@
+import { mysqlCatalog } from '../catalog/mysql.js'
+import { comboService } from './food.js'
 import { builderService } from './builder.js'
 import { catalogAdmin } from '../catalog/admin.js'
 import { adminService } from './admin.js'
@@ -109,17 +111,18 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
         if (!ok) fail('UNAUTHENTICATED')
       }
     }
-    const carts = sqlCarts(call, () => token, catalog)
+    const menu = pools.food && mysqlCatalog(pools.food,true)
+    const carts = sqlCarts(call, () => token, catalog, menu)
     const orders = checkoutService(pools, () => token, simulate)
     const lifecycle = orderService(pools, () => token)
     const stock = stockService(pools, () => token)
     const admin = adminService(call, () => token)
-    return { builder:builderService(pools,()=>token,catalog,carts), identity, orders, lifecycle, stock, admin, catalogAdmin:catalogAdmin(pools,call,() => token), self:{me,myCart:carts.read}, carts, catalog }
+    return { menu, saveCombo:comboService(call,()=>token), builder:builderService(pools,()=>token,catalog,carts), identity, orders, lifecycle, stock, admin, catalogAdmin:catalogAdmin(pools,call,() => token), self:{me,myCart:carts.read}, carts, catalog }
   }
   const checkoutEnabled = ['delivery','preview','submit','status'].every(name=>pools[name])
   const ordersEnabled = ['orderRead','cancel','advance'].every(name=>pools[name])
   const stockEnabled = ['stockRead','reports','adjust','sales'].every(name=>pools[name])
   const adminEnabled = Boolean(pools.roleAdmin && pools.receive)
   const catalogEnabled = Boolean(pools.categories && pools.catalogEdit)
-  return { builderEnabled:Boolean(pools.builds && pools.buildSave && pools.buildCart), catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
+  return { foodEnabled:Boolean(pools.food && pools.foodCart && pools.combo), builderEnabled:Boolean(pools.builds && pools.buildSave && pools.buildCart), catalogEnabled, adminEnabled, stockEnabled, ordersEnabled, checkoutEnabled, forRequest, check: () => Promise.all(Object.values(pools).map(pool=>pool.query('SELECT 1'))) }
 }
