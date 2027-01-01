@@ -1,6 +1,8 @@
 # GEAR_CAlling · 01/01/2027
 
-**01/01 · [BE-09](handoff/I7A/BE-09.md)** · T42–T49 đạt trên Linux. OPS-050 dùng StockInput mở rộng riêng cho LAB. Chờ Docker Windows.
+**01/01 · [BE-10](handoff/I7A/BE-10.md)** · Vai trò và nhập kho qua T50–T57 trên Linux. Chờ Docker Windows và duyệt đầu vào bổ sung.
+
+**01/01 · [BE-09](handoff/I7A/BE-09.md)** · T42–T49 đạt trên Linux. OPS-050 dùng StockInput mở rộng riêng cho LAB. Đã qua Docker Windows.
 
 **01/01 · [BE-08](handoff/I7A/BE-08.md)** · Đọc, xử lý và hủy đơn trên MySQL tạm. Đã qua T33–T41 trên Docker Windows. Dev43 vẫn HOLD.
 

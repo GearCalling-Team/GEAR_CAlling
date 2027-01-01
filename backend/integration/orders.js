@@ -1,3 +1,4 @@
+import { verifyAdmin } from './admin.js'
 import { verifyStock } from './stock.js'
 import assert from 'node:assert/strict'
 
@@ -128,6 +129,7 @@ export async function verifyOrders({a,b,fixture,audit,api,placed,enroll,client})
   assert.equal((await run(a,'myOrders',{foodOnly:true})).pageInfo.totalCount,0)
   console.log('PASS T39–T41 version race, ordered transitions, Staff cancellation and terminal states')
   await verifyStock({admin,staff,member:a,guest:client(),audit,api,done})
+  await verifyAdmin({admin,staff,member:a,client,enroll,fixture,audit,api})
   await staff.run('logout')
   await run(staff,'orderQueue',null,'UNAUTHENTICATED')
   await admin.run('logout')

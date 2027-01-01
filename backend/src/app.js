@@ -1,3 +1,4 @@
+import { adminExtension, adminQueries, adminMutations } from './member/admin.js'
 import { stockQueries, adjustStock, stockExtension } from './member/stock.js'
 import { orderQueries, orderMutations } from './member/orders.js'
 import { readFileSync } from 'node:fs'
@@ -34,13 +35,29 @@ export async function createApp(repository = memoryCatalog(), {
   self = memorySelf(), sessionFor, now = Date.now, sqlCatalog, sqlMember
 } = {}) {
   if (sqlMember && !sqlCatalog) throw new Error('SQL member requires SQL catalog')
-  const stock = sqlMember?.stockEnabled && sqlMember.checkoutEnabled
-  const resolvers = sqlMember?.checkoutEnabled ? {
-    ...allResolvers,
-    Query:{...allResolvers.Query,...checkoutQueries,...(stock ? stockQueries : {}),...(sqlMember.ordersEnabled ? orderQueries : {})},
-    Mutation:{...mutations,checkout,...(stock ? {adjustStock} : {}),...(sqlMember.ordersEnabled ? orderMutations : {})}
-  } : sqlCatalog && !sqlMember ? catalogResolvers : allResolvers
-  const typeDefs = visit(parse(stock ? source + stockExtension : source), {
+  const resolvers = sqlCatalog && !sqlMember ? catalogResolvers : {
+    ...allResolvers, Query:{...allResolvers.Query}, Mutation:{...mutations}
+  }
+  let schema = source
+  if (sqlMember?.checkoutEnabled) {
+    Object.assign(resolvers.Query,checkoutQueries)
+    resolvers.Mutation.checkout = checkout
+    if (sqlMember.ordersEnabled) {
+      Object.assign(resolvers.Query,orderQueries)
+      Object.assign(resolvers.Mutation,orderMutations)
+    }
+    if (sqlMember.stockEnabled) {
+      Object.assign(resolvers.Query,stockQueries)
+      resolvers.Mutation.adjustStock = adjustStock
+      schema += stockExtension
+    }
+    if (sqlMember.adminEnabled) {
+      Object.assign(resolvers.Query,adminQueries)
+      Object.assign(resolvers.Mutation,adminMutations)
+      schema += adminExtension
+    }
+  }
+  const typeDefs = visit(parse(schema), {
     ObjectTypeDefinition(node) {
       if (['Query', 'Mutation'].includes(node.name.value)) {
         if (!resolvers[node.name.value]) return null
