@@ -22,6 +22,9 @@ const permissions = {
   party: ["gear_room_lab.party_read"], roomCreate: ["gear_write.room_create"], invite: ["gear_write.room_invite"],
   reply: ["gear_write.invite_reply"], leave: ["gear_write.room_manage"],
   pollRead: ["gear_room_lab.room_read"], pollWrite: ["gear_write.food_poll"], pollApprove: ["gear_room_lab.room_change"],
+  shareWrite: ['gear_pc_lab.manage_share'],
+  shareRead: ['gear_pc_lab.public_build'],
+  cloneBuild: ['gear_pc_lab.clone_draft'],
   builds: ['gear_pc_lab.build_page','gear_pc_lab.inspect_build'],
   buildSave: ['gear_write.build_save'],
   buildCart: ['gear_write.build_to_cart'],
@@ -251,7 +254,12 @@ function builderSchema() {
       .filter(s=>s.startsWith('CREATE DATABASE') || s.startsWith('USE ') || s.includes("'i4h_read'"))
       .map(s=>s.replace(",'i4h_clone'@'localhost'",'')),
     'DELIMITER $$',select(inspect,['inspect_build']).replace('END AS verdict,','END AS verdict,slots_n AS slots_total,'),'DELIMITER ;',
-    readFileSync(new URL('./builder.sql',import.meta.url),'utf8')
+    readFileSync(new URL('./builder.sql',import.meta.url),'utf8'),
+    ...inspect.split('DELIMITER $$')[0].split('\n').filter(s=>s.includes("'i4h_clone'"))
+      .map(s=>s.replace("'i4h_read'@'localhost',",'')),
+    'DELIMITER $$',select(inspect,['clone_draft']),'DELIMITER ;',
+    "GRANT EXECUTE ON PROCEDURE gear_pc_lab.clone_draft TO 'i4h_clone'@'localhost';",
+    readFileSync(new URL('./social.sql',import.meta.url),'utf8')
   ].join('\n')
 }
 

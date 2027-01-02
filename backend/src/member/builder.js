@@ -38,14 +38,21 @@ function report(row,changed,hidden) {
     ramSlotsFree:int(row.free_slots),ramTotalGb:int(row.ram_gb)}
 }
 
+function decodeLink(value) {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(value)) return null
+  const bytes = Buffer.from(value,'base64url')
+  return bytes.toString('base64url')===value ? bytes : null
+}
+
 function problem(status) {
+  if (status==='REQUEST_CONFLICT') reject(status)
   if (status==='DENIED') reject('FORBIDDEN')
   if (status==='STALE_BUILD' || status==='STALE_CART') reject('VERSION_CONFLICT')
   if (['UNAVAILABLE','PRICE_CHANGED','SHORT','INCOMPATIBLE','AMOUNT_RANGE'].includes(status)) reject(status)
   reject('INVALID_INPUT')
 }
 
-export function builderService(pools,session,catalog,carts) {
+export function builderService(pools,session,catalog,carts,requestKey) {
   async function call(pool,sql,...params) {
     const token = session()
     if (token?.length!==32) reject('UNAUTHENTICATED')
@@ -90,6 +97,37 @@ export function builderService(pools,session,catalog,carts) {
   }
   return {
     check, list:input=>page('LIST',null,input ?? undefined), detail:id=>page('DETAIL',positive(id)),
+    async share({versionId}) {
+      const token = randomBytes(32)
+      const [[row]] = await call('shareWrite','CALL gear_pc_lab.manage_share(?,?,?)',positive(versionId),token)
+      if (row.result!=='OK') problem(row.result)
+      return {share:{id:String(row.share_id),token:token.toString('base64url')}}
+    },
+    async revoke({id}) {
+      const [[row]] = await call('shareWrite','CALL gear_pc_lab.manage_share(?,?,NULL)',positive(id))
+      if (row.result!=='OK') problem(row.result)
+      return {ok:true}
+    },
+    async shared(value) {
+      const token = decodeLink(value)
+      if (!token) return null
+      const [[rows]] = await pools.shareRead.execute('CALL gear_pc_lab.public_build(?)',[token])
+      if (!rows.length) return null
+      return {name:rows[0].title,items:rows.map(row=>({
+        label:row.label_text,quantity:Number(row.quantity),indicativePrice:String(row.unit_price)
+      }))}
+    },
+    async clone({token}) {
+      const bytes = decodeLink(token)
+      if (!bytes) reject('FORBIDDEN')
+      // The SQL request table scopes retries by actor and operation.
+      if (requestKey!=null && !/^[A-Za-z0-9._:-]{1,96}$/.test(requestKey)) reject('INVALID_INPUT')
+      const key = requestKey ?? 'link/'+token
+      const [[row]] = await call('cloneBuild','CALL gear_pc_lab.clone_draft(?,?,?)',bytes,key)
+      const result = Object.values(row)[0]
+      if (!/^(CREATED|REPLAY)\/[0-9]+$/.test(result)) problem(result)
+      return {build:await page('SAVED',result.split('/')[1])}
+    },
     async save({name,buildId,baseVersionId,items}) {
       if ((buildId==null)!==(baseVersionId==null) || !name.trim() || [...name.trim()].length>180) reject('INVALID_INPUT')
       const [[row]] = await call('buildSave','CALL gear_write.build_save(?,?,?,?,?,?)',
@@ -123,3 +161,11 @@ export const builderQueries = {
   checkBuild:(_,args,ctx)=>ctx.builder.check(args.items)
 }
 export const builderMutations = {saveBuild:write('save'),addBuildToCart:write('add')}
+
+const revoke = write('revoke')
+const clone = write('clone')
+export const socialMutations = {
+  shareBuild:write('share'),
+  revokeShare:(_,args,ctx)=>revoke(_,{input:args},ctx),
+  cloneSharedBuild:(_,args,ctx)=>clone(_,{input:args},ctx)
+}
