@@ -12,6 +12,7 @@
     "check:procedures:dev43": "node backend/integration/procedures-dev43.js",
     "check:dev43": "powershell.exe -NoProfile -File backend/integration/check-dev43.ps1",
     "check:dev43:lab": "powershell.exe -NoProfile -File backend/integration/rehearse-dev43.ps1",
+    "check:dev43:restore": "powershell.exe -NoProfile -File backend/integration/restore-dev43.ps1",
     "check:migration:lab": "node backend/integration/docker.js --be22c",
     "check:db": "node backend/integration/docker.js"
   }
