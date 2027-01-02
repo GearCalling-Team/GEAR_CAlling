@@ -1,27 +1,11 @@
+import {verifyInventoryWait} from './be22h.js'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {gearCartProcedure} from './gear-cart.js'
 
 // Clone only. Build a separate GEAR procedure from the reviewed reference.
 // Keep the original procedure and the independent food route intact.
 export function guardedSQL() {
-  const source=readFileSync(new URL('../../database/lab/I5C/base/routines/15_cart.inc',import.meta.url),'utf8').replaceAll('\r','')
-  const original=source.match(/^CREATE DEFINER=.*? PROCEDURE cart_set_line\([\s\S]*?^END\$\$/m)?.[0]
-  assert.ok(original)
-  let sql=original
-  for(const [from,to] of [
-    ['PROCEDURE cart_set_line(', 'PROCEDURE be22g_cart_set_line('],
-    ["p.kind IN ('GEAR','FOOD','COMBO')", "p.kind='GEAR'"],
-    ['DECLARE v_missing BOOLEAN', 'DECLARE v_available BIGINT UNSIGNED DEFAULT NULL;\n DECLARE v_missing BOOLEAN'],
-    ['IF v_old_qty IS NULL THEN\n   INSERT',`SELECT on_hand INTO v_available FROM gear_calling_dev.inventory WHERE sku_id=p_sku FOR SHARE;
-  IF v_available IS NULL OR v_available<v_qty THEN
-    ROLLBACK; SELECT 'SHORT'; LEAVE edit_tx;
-  END IF;
-  IF v_old_qty IS NULL THEN
-   INSERT`]
-  ]) {
-    assert.equal(sql.split(from).length,2,'Review the cart SQL before applying the LAB guard')
-    sql=sql.replace(from,to)
-  }
+  const sql=gearCartProcedure().replace('PROCEDURE cart_set_line(', 'PROCEDURE be22g_cart_set_line(')
   return `USE gear_service;
 DELIMITER $$
 ${sql}
@@ -56,7 +40,7 @@ export function probePool(pool) {
   }
 }
 
-export async function verifyStockChange({root,stage,probe,a,b,args,other,sql,stock}) {
+export async function verifyStockChange({root,stage,probe,a,b,args,other,sql,stock,port,ca}) {
   const id=args.skuId
   assert.match(id,/^[1-9]\d*$/)
   const initial=stock()
@@ -119,6 +103,8 @@ export async function verifyStockChange({root,stage,probe,a,b,args,other,sql,sto
   assert.equal(stock(),initial)
   assert.deepEqual(await b('myCart'),other)
   console.log('PASS BE-22G candidate | stale add and edit rejected, exact stock accepted, removal OK')
+  await verifyInventoryWait({root,port,ca,stage,a,args,sql,stock})
+  assert.deepEqual(await b('myCart'),other)
   stage('BE-22G remove guard and restore grants')
   root(`DROP PROCEDURE gear_service.be22g_cart_set_line;
     REVOKE SELECT(sku_id,on_hand) ON gear_calling_dev.inventory FROM 'cart_owner'@'localhost';
