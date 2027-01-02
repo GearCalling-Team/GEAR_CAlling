@@ -1,3 +1,4 @@
+import {withRoom,verifyRoom} from './be22l.js'
 import {verifyPersonal,withCheckout} from './be22k.js'
 import {withPreview,verifyPreview} from './be22j.js'
 import {verifyInventoryWait} from './be22h.js'
@@ -46,10 +47,10 @@ export function checkDependencies(root,stage) {
 const cart='id version subtotal lines{id skuId quantity seenPrice addedBy{id}}'
 const payload='cart{'+cart+'} errors{code}'
 const docs={
-  checkout:'mutation($i:CheckoutInput!){checkout(input:$i){order{id state total deliveryFee delivery{recipient phone address fee} lines{skuId quantity unitPrice}} errors{code}}}',
+  checkout:'mutation($i:CheckoutInput!){checkout(input:$i){order{id state total deliveryFee shares{account{id} amount} delivery{recipient phone address fee} lines{skuId quantity unitPrice}} errors{code}}}',
   checkoutStatus:'query($i:String!){checkoutStatus(requestKey:$i){state orderId}}',
   deliveryQuote:'query($i:DeliveryQuoteInput!){deliveryQuote(input:$i){fee mode requiresApproval}}',
-  checkoutPreview:'query($i:CheckoutPreviewInput!){checkoutPreview(input:$i){cartId cartVersion subtotal deliveryFee discount total quoteToken}}',
+  checkoutPreview:'query($i:CheckoutPreviewInput!){checkoutPreview(input:$i){cartId cartVersion subtotal deliveryFee discount total quoteToken shares{account{id} amount}}}',
   login:'mutation($i:LoginInput!){login(input:$i){account{id} errors{code}}}',
   logout:'mutation{logout{ok errors{code}}}',
   ensureMyCart:'mutation{ensureMyCart{'+payload+'}}',
@@ -170,6 +171,9 @@ async function exercise({root,seed,stage,probe,port,ca},url) {
   else {
     await verifyInventoryWait({root,port,ca,stage,a,args,sql,stock})
     await verifyPersonal({root,stage,a,b,other})
+    await withRoom({root,stage,port,seed},()=>verifyRoom({
+      root,stage,host:b,member:a,hostId:second.id,memberId:first.id
+    }))
   }
 }
 

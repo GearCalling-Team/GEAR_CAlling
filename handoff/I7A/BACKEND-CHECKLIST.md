@@ -90,7 +90,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-22J · Tái hiện MYSQL_1449 với trigger SKU và đối chiếu checkout_order với quoted_order trong mã SQL.
 - [x] BE-22J Windows đạt trigger SKU, báo phí, xem trước và dọn quyền.
 - [x] [BE-22K](BE-22K.md) · Linux đạt gửi đơn cá nhân, tra cứu và gửi lại một lần xuất kho.
-- [ ] Xác nhận chữ ký nguồn và BE-22K trên bản sao Windows.
+- [x] BE-22K Windows đạt chữ ký nền 7 và 13 tham số, đặt đơn cá nhân và gửi lại.
+- [x] [BE-22L](BE-22L.md) · Linux đạt đơn phòng, phí cố định, trần, phần dư và hoàn tác quyền.
+- [ ] Chờ Windows xác nhận BE-22L trên bản sao.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
