@@ -1,6 +1,8 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22N](handoff/I7A/BE-22N.md)** · Thử hủy đơn, hoàn kho và chuyển trạng thái trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
+**02/01 · [BE-22O](handoff/I7A/BE-22O.md)** · Đối chiếu 10 chữ ký, chủ thủ tục và 7 tài khoản API trước khi gỡ quyền trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
+
+**02/01 · [BE-22N](handoff/I7A/BE-22N.md)** · Windows đạt hủy đơn, hoàn kho, chuyển trạng thái và gỡ quyền.
 
 **02/01 · [BE-22M](handoff/I7A/BE-22M.md)** · Windows đạt tra cứu đơn, phân quyền, giá chốt và dọn quyền.
 

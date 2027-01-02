@@ -97,7 +97,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-22M Windows đạt 64/64 Node, 14/14 mock, tra cứu đơn và dọn quyền.
 - [ ] Rà cách xem riêng phần tiền đã chốt cho thành viên.
 - [x] BE-22N Linux đạt 67/67 Node, 14/14 mock và bốn bước SQL trên bản sao mẫu.
-- [ ] [BE-22N](BE-22N.md) · Xác nhận Windows cho hủy đơn, hoàn kho, chuyển trạng thái và gỡ quyền.
+- [x] [BE-22N](BE-22N.md) · Windows đạt 67/67 Node, 14/14 mock, hủy đơn, hoàn kho, chuyển trạng thái và gỡ quyền.
+- [x] BE-22O Linux đạt 70/70 Node, 14/14 mock và hai bước đối chiếu trên MySQL mẫu.
+- [ ] [BE-22O](BE-22O.md) · Xác nhận Windows cho 10 chữ ký, chủ thủ tục, quyền của 7 tài khoản và hoàn tác trên bản sao.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.

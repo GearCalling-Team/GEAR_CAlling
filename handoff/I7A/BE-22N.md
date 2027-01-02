@@ -49,4 +49,4 @@ Hai thủ tục nền checkout_order và checkout_room có chữ ký khác bản
 
 ## Bằng chứng
 
-Linux đạt 67/67 Node, 14/14 HTTP mock và khớp 60 mã. Hai MySQL 8.0.46 với Docker CLI mô phỏng, nguồn dựng từ SQL nền có order_stock và trigger kho, đã qua bốn dòng PASS BE-22N và dọn quyền. Chờ xác nhận Windows với bản sao từ Dev43.
+Linux đạt 67/67 Node, 14/14 HTTP mock và khớp 60 mã. Hai MySQL 8.0.46 với Docker CLI mô phỏng, nguồn dựng từ SQL nền có order_stock và trigger kho, đã qua bốn dòng PASS BE-22N và dọn quyền. Windows đã đạt 67/67 Node, 14/14 HTTP mock, cả bốn bước BE-22N và dọn container. Nguồn vẫn báo 0/10. Tiếp tục [BE-22O](BE-22O.md).

@@ -1,3 +1,4 @@
+import {auditCheckout,beforeCheckout} from './be22o.js'
 import {lifecycleDocs,verifyLifecycle,withOrderWrites} from './be22n.js'
 import {orderDocs,verifyOrders,withOrderRead} from './be22m.js'
 import {withRoom,verifyRoom} from './be22l.js'
@@ -179,9 +180,10 @@ async function exercise({root,seed,stage,probe,port,ca},url) {
   else {
     await verifyInventoryWait({root,port,ca,stage,a,args,sql,stock})
     await verifyPersonal({root,stage,a,b,other})
-    await withRoom({root,stage,port,seed},()=>verifyRoom({
-      root,stage,host:b,member:a,hostId:second.id,memberId:first.id
-    }))
+    await withRoom({root,stage,port,seed},async()=>{
+      auditCheckout(root,stage)
+      await verifyRoom({root,stage,host:b,member:a,hostId:second.id,memberId:first.id})
+    })
     async function operator(role) {
       assert.ok(['STAFF','ADMIN'].includes(role))
       const user=browser(url)
@@ -240,6 +242,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
       }
     }
     await run(false)
+    const verifyRollback=beforeCheckout(root,stage)
     await rehearseV2({root,stage,pool:pools.cart,exercise:()=>withPreview({root,port,seed,stage},async()=>{
       await assert.rejects(pools.preview.query('SELECT * FROM gear_delivery_lab.quote_cache LIMIT 0'),{errno:1142})
       await withCheckout({root,port,seed,stage},async()=>{
@@ -249,6 +252,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
           withOrderWrites({root,port,seed,stage,pools},()=>run(true)))
       })
     })})
+    verifyRollback()
   } finally {
     await Promise.all(Object.values(pools).map(p=>p.end()))
   }
