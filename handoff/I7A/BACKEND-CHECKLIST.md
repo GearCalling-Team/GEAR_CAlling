@@ -74,6 +74,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-22B](BE-22B.md) · Dev43 có 4 phụ thuộc IAM/SESSION, 3 chữ ký lệch và 13 tên chưa thấy.
 - [x] [BE-22C](BE-22C.md) · Thử đọc tài khoản, giỏ, tồn và hoàn tác trên MySQL 8.0.46 Linux cách ly.
 - [x] Docker Windows đạt `npm run check:migration:lab` đến T132 và hoàn tác hai lần. Shop đọc lại Dev43 thành công.
+- [x] [BE-22D](BE-22D.md) · Đã thử công cụ trên hai MySQL Linux cách ly với dữ liệu giả và Docker CLI mô phỏng.
+- [ ] Windows chạy `npm run check:dev43:lab` và rà chênh lệch nếu có.
 - [ ] BE-22D · Kiểm tra quyền và dữ liệu IAM, giỏ và tồn trên bản sao cách ly sau seed. Chưa triển khai BE-22C lên Dev43.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
