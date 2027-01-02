@@ -28,4 +28,18 @@ Từ thư mục gốc trên Windows, mở Docker Desktop ở chế độ Linux v
 ## Bằng chứng
 
 
-Linux Node 24.24.0 đạt 36/36 Node, 14/14 mock, khớp 60 mã. Đã thử với hai MySQL Community 8.0.46 dùng dữ liệu giả trên loopback. Trình điều phối Node chạy qua Docker CLI mô phỏng, thực thi SQL thật qua TCP. Đạt đối chiếu, tách chủ, từ chối đọc trực tiếp, thu hồi phiên và hoàn tác. Chưa thử PowerShell, Docker Desktop, socket trong container hoặc Dev43 thật. Chờ nhóm xác nhận trên Windows.
+Linux Node 24.24.0 đạt 36/36 Node, 14/14 mock, khớp 60 mã. Đã thử với hai MySQL Community 8.0.46 dùng dữ liệu giả trên loopback. Trình điều phối Node chạy qua Docker CLI mô phỏng, thực thi SQL thật qua TCP. Đạt đối chiếu, tách chủ, từ chối đọc trực tiếp, thu hồi phiên và hoàn tác. Chưa thử PowerShell, Docker Desktop, socket trong container hoặc Dev43 thật. Đã nhận kết quả Windows bên dưới.
+
+### Windows · 02/01/2027
+
+Chủ dự án chạy 36/36 Node, không bỏ qua ca nào. Khớp 60 mã và tên trường, 14/14 HTTP mock đạt. Log không ghi SHA máy chạy.
+
+- Trên Dev43, `npm run check:dev43:lab` xác nhận nguồn chỉ đọc, 43 bảng, SKU mẫu và quyền MEMBER. Đối chiếu contract đạt theo phạm vi mục 2.
+- Trong MySQL tạm, ownership, revocation và rollback đều đạt. Đã xóa container. Hai tài khoản và phiên là dữ liệu giả.
+- Lần chạy này chưa kiểm tra toàn bộ quyền của tài khoản dịch vụ, trigger và dữ liệu sau khôi phục. Chưa gọi GraphQL me và myCart trên Dev43.
+
+### BE-22E · Đề xuất kiểm tra bản sao sau seed
+
+Xác nhận bản sao phục hồi độc lập, khác ID máy chủ và volume nguồn, không trỏ 3309. Đối chiếu số bảng, trigger, thủ tục và quyền với nguồn trước khi cài thử. Nếu thiếu dữ liệu hoặc quyền thì ghi BLOCKED kèm tên đối tượng, giữ nguyên quyền trên nguồn.
+
+Kiểm tra bằng HTTP POST GraphQL với hai phiên giả riêng. So me và myCart với SQL trước và sau khi tạo giỏ A. Giỏ B vẫn rỗng, đọc không tạo giỏ. Sau khi thu hồi phiên A, từ chối đọc dữ liệu riêng của A và giữ phiên B hoạt động. Xác nhận backend dùng MySQL, không chuyển sang bộ nhớ khi mất kết nối. Hoàn tác trên bản sao, so lại quyền và thủ tục. Không ghi dữ liệu đăng nhập hoặc bản sao vào Git.
