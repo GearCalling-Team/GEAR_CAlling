@@ -92,7 +92,7 @@ async function fixture(root,label) {
   return {id,input}
 }
 
-async function exercise({root,seed,stage,probe},url) {
+async function exercise({root,seed,stage,probe,port,ca},url) {
   const a=browser(url), b=browser(url)
   const first=await fixture(root,'A'),second=await fixture(root,'B')
   const skuId=root("SELECT id FROM gear_calling_dev.skus WHERE code='GC21-CPU-A';")
@@ -153,7 +153,7 @@ async function exercise({root,seed,stage,probe},url) {
   compare((await a('removeCartLine',remove)).cart,0,4)
   assert.deepEqual(await b('myCart'),other)
   console.log('PASS BE-22F edit, logout, replay denied, login again, remove and unchanged stock')
-  await verifyStockChange({root,stage,probe,a,b,args,other,sql,stock})
+  await verifyStockChange({root,stage,probe,a,b,args,other,sql,stock,port,ca})
 }
 
 export async function verifyWrites({root,seed,stage,port,ca}) {
@@ -190,7 +190,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     stop=app.stop
     server=app.app.listen(0,'127.0.0.1')
     await once(server,'listening')
-    await exercise({root,seed,stage,probe},'http://127.0.0.1:'+server.address().port+'/graphql')
+    await exercise({root,seed,stage,probe,port,ca},'http://127.0.0.1:'+server.address().port+'/graphql')
   } finally {
     if (server) await new Promise(resolve=>server.close(resolve))
     if (stop) await stop()

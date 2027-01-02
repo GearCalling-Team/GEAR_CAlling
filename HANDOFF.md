@@ -1,6 +1,8 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22G](handoff/I7A/BE-22G.md)** · Tái hiện tồn thay đổi khi ghi giỏ trên Linux. Thủ tục thử nghiệm đã chặn. Chờ Windows chạy `npm run check:dev43:cart`.
+**02/01 · [BE-22H](handoff/I7A/BE-22H.md)** · LAB mặc định kiểm tra lại tồn khi ghi giỏ GEAR. Chờ Windows xác nhận hai giao dịch. Dev43 vẫn chỉ đọc.
+
+**02/01 · [BE-22G](handoff/I7A/BE-22G.md)** · Windows tái hiện lỗi trên thủ tục phục hồi. Ứng viên đã chặn và được gỡ sau thử.
 
 **02/01 · [BE-22F](handoff/I7A/BE-22F.md)** · Đăng nhập và ghi giỏ qua GraphQL trên bản sao. Đạt trên Docker Windows với tồn cố định. Dev43 vẫn chỉ đọc.
 

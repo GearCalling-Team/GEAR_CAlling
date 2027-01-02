@@ -1,3 +1,4 @@
+import { gearCartProcedure } from './gear-cart.js'
 import { readFileSync } from 'node:fs'
 import { randomBytes } from 'node:crypto'
 
@@ -56,6 +57,7 @@ const permissions = {
 export function memberSchema() {
   const owners = ['party_owner','cart_owner','session_owner','u_member_owner','u_auth_owner','i4_self_owner']
   const grants = [
+    "GRANT SELECT(sku_id,on_hand) ON gear_calling_dev.inventory TO 'cart_owner'@'localhost';",
     routines('identity-grants.inc'), routines('15_cart_grants.inc'),
     routines('17_sessions_grants.inc'), routines('14_party_grants.inc'), contract
   ].join('\n').split('\n').filter(line => {
@@ -71,7 +73,7 @@ export function memberSchema() {
     'CREATE DATABASE gear_identity CHARACTER SET utf8mb4;',
     'USE gear_service;', 'DELIMITER $$',
     select(routines('14_party.inc'), ['party_actor','party_right']),
-    select(routines('15_cart.inc'), ['cart_open','cart_set_line']),
+    select(routines('15_cart.inc'), ['cart_open']), gearCartProcedure(),
     select(routines('17_sessions.inc'), ['session_logout']),
     // shop_live exposes only a boolean. Check quantity without exposing precise inventory to GraphQL.
     `CREATE DEFINER='gear_view_owner'@'localhost' PROCEDURE check_quantity(IN sku BIGINT UNSIGNED, IN qty INT)

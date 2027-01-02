@@ -20,7 +20,6 @@ WHERE p.kind IN ('FOOD','COMBO') AND s.status='LIVE' AND s.unit_price IS NOT NUL
 
 GRANT SELECT,INSERT,DELETE ON gear_calling_dev.combo_parts TO 'catalog_owner'@'localhost';
 GRANT SELECT ON gear_calling_dev.combo_parts TO 'cart_owner'@'localhost';
-GRANT SELECT(sku_id,on_hand) ON gear_calling_dev.inventory TO 'cart_owner'@'localhost';
 USE gear_service;
 DELIMITER $$
 -- Seed after the Shop tests to keep their data independent.

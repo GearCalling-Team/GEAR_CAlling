@@ -19,3 +19,7 @@ Linux có 45/45 Node, khớp 60 mã và 14/14 HTTP mock. Hai MySQL Community 8.0
 ## Tiếp theo
 
 Nếu tái hiện trên bản sao Windows, đối chiếu thân thủ tục và thứ tự khóa với checkout trước khi đề xuất migration. Thử tranh chấp với giao dịch bán hàng và kiểm tra deadlock. Đối chiếu các thao tác báo giá, xem trước, tạo đơn và tra cứu trạng thái theo [BE-22B](BE-22B.md). Không suy ra checkout đạt từ kết quả giỏ.
+
+## Windows · 02/01/2027
+
+Chủ dự án báo 45/45 Node, 14/14 mock, khớp 60 mã. Trên bản sao sau seed, REPRO xác nhận cart_set_line gốc nhận số lượng vượt tồn mới. Ứng viên chặn thêm và sửa, cho phép đúng tồn và xóa. Đã hoàn tác, gỡ tài khoản và xóa container. Chưa sửa nguồn. Theo dõi [BE-22H](BE-22H.md).

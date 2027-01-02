@@ -125,7 +125,18 @@ export async function verifyMember(port,ca,password,logins,be22c=false) {
     await a.run('setCartLine',{...input,skuId:'102',expectedUnitPrice:'20000'},'OUT_OF_STOCK')
     await a.run('setCartLine',{...input,skuId:'111'},'NOT_FOUND')
     assert.deepEqual((await a.run('ensureMyCart')).cart,cart)
+    // BE-22H · bypass the HTTP precheck to prove the default procedure enforces stock.
+    async function rejectShort(view) {
+      const session = Buffer.from(a.cookie().split('=')[1],'hex')
+      const [sets] = await api.cart.execute('CALL gear_service.cart_set_line(?,?,?,?,?,?)',
+        [session,view.id,view.version,input.skuId,'5',input.expectedUnitPrice])
+      assert.equal(Object.values(sets[0][0])[0],'SHORT')
+      assert.deepEqual((await a.run('ensureMyCart')).cart,view)
+    }
+    await rejectShort(cart)
     const saved = (await a.run('setCartLine',input)).cart
+    await rejectShort(saved)
+    console.log('PASS BE-22H default cart_set_line | short add and edit denied without API precheck')
     assert.equal(saved.subtotal,'20000')
     assert.equal(saved.lines[0].addedBy.id,first.id)
     await a.run('setCartLine',input,'VERSION_CONFLICT')
