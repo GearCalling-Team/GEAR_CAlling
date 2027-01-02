@@ -1,6 +1,6 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-21](handoff/I7A/BE-21.md)** · Shop đọc Dev43 qua GraphQL thành công sau khi nhập mẫu. [BE-21B](handoff/I7A/BE-21B.md) đạt trên Windows. [BE-22A](handoff/I7A/BE-22A.md) chờ kiểm tra 23 thủ tục trên Dev43.
+**02/01 · [BE-21](handoff/I7A/BE-21.md)** · Shop đọc Dev43 qua GraphQL thành công sau khi nhập mẫu. [BE-21B](handoff/I7A/BE-21B.md) đạt trên Windows. [BE-22A](handoff/I7A/BE-22A.md) đã kiểm tra Dev43, 14 khớp, 3 lệch, 6 chưa thấy. [BE-22B](handoff/I7A/BE-22B.md) rà tham số và phụ thuộc, giữ chỉ đọc.
 
 **02/01 · [BE-18](handoff/I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên Linux và Docker Windows. [BE-19 và BE-20](handoff/I7A/BE-19-20.md) đang rà P0. BE-20B còn thiếu kiểm kê quản trị cho các thủ tục.
 
