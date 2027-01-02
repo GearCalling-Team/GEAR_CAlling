@@ -45,7 +45,7 @@ function client(url) {
   return {run,post,cookie:()=>cookie}
 }
 
-export async function verifyMember(port,ca,password,logins) {
+export async function verifyMember(port,ca,password,logins,be22c=false) {
   assert.ok(Number.isInteger(port) && port>=1024 && port<=65535 && ![3306,3308,3309].includes(port))
   const connect = config => mysql.createPool({host:'127.0.0.1',port,ssl:{ca,rejectUnauthorized:true},
     bigNumberStrings:true,supportBigNumbers:true,connectionLimit:3,connectTimeout:5000,...config})
@@ -58,7 +58,7 @@ export async function verifyMember(port,ca,password,logins) {
   try {
     const app = await createApp(undefined,{
       sqlCatalog:mysqlCatalog(shop),sqlMember:mysqlMember(api,(email,ticket)=>mailbox.set(email,ticket),
-        key=>declines.has(key) ? 'FAILURE' : 'SUCCESS')
+        key=>declines.has(key) ? 'FAILURE' : 'SUCCESS',{be22c})
     })
     stop = app.stop
     server = app.app.listen(0,'127.0.0.1')
@@ -100,6 +100,19 @@ export async function verifyMember(port,ca,password,logins) {
     const first = await enroll(a,'alpha')
     const second = await enroll(b,'beta')
     assert.notEqual(first.id,second.id)
+    if (be22c) {
+      await assert.rejects(api.self.query('SELECT email FROM gear_calling_dev.accounts'),{errno:1142})
+      await assert.rejects(api.self.query('CALL gear_read_lab.me_read(NULL)'),{errno:1370})
+      await assert.rejects(api.self.query('CALL gear_read_lab.my_cart_read(NULL)'),{errno:1370})
+      await assert.rejects(api.cart.query('CALL gear_service.check_quantity(101,1)'),{errno:1370})
+      await assert.rejects(api.cart.query('SELECT on_hand FROM gear_calling_dev.inventory'),{errno:1142})
+      const session = Buffer.from(a.cookie().split('=')[1],'hex')
+      for (const [id,qty,enough] of [[101,4,1],[101,5,0],[101,0,0],[102,1,0],[111,1,0],[112,1,0],[202,1,0]]) {
+        const [sets] = await api.cart.execute('CALL gear_service.be22c_quantity(?,?,?)',[session,id,qty])
+        assert.deepEqual(sets[0],[{enough:String(enough)}])
+      }
+      console.log('PASS BE-22C | denied base and legacy access, stock boundaries and visibility')
+    }
     console.log('PASS SQL register, one-use verification fixture, login, me, least privilege')
     const [one,two] = await Promise.all([a.run('ensureMyCart'),a.run('ensureMyCart')])
     assert.deepEqual(one.cart,two.cart)
@@ -121,6 +134,13 @@ export async function verifyMember(port,ca,password,logins) {
     const old = a.cookie()
     assert.ok(old)
     assert.equal((await a.run('logout')).ok,true)
+    if (be22c) {
+      const revoked = Buffer.from(old.split('=')[1],'hex')
+      const [cartSets] = await api.self.execute('CALL gear_service.be22c_cart(?)',[revoked])
+      const [qtySets] = await api.cart.execute('CALL gear_service.be22c_quantity(?,101,1)',[revoked])
+      for (const sets of [cartSets,qtySets]) assert.deepEqual(sets[0],[{result:'UNAUTHENTICATED'}])
+      console.log('PASS BE-22C | revoked session denied cart and quantity')
+    }
     const replay = await a.post('{me{id}}',undefined,old)
     assert.equal(replay.errors[0].extensions.code,'UNAUTHENTICATED')
     assert.equal((await b.post(query)).data.me.id,second.id)

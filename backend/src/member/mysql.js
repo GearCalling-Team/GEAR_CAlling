@@ -47,7 +47,7 @@ function readCookie(req) {
 }
 
 // Deliver is a private test mailbox callback. No HTTP route returns a verification token.
-export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
+export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS', {be22c=false} = {}) {
   async function call(key, statement, params) {
     const [sets] = await pools[key].execute(statement,params)
     return sets[0]
@@ -70,7 +70,7 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
     let token = readCookie(req)
     async function me() {
       if (token === null) return null
-      const rows = await call('self','CALL gear_read_lab.me_read(?)',[token])
+      const rows = await call('self',be22c ? 'CALL gear_service.be22c_me(?)' : 'CALL gear_read_lab.me_read(?)',[token])
       const first = rows[0]
       if (first?.result !== 'ME') throw new Unauthenticated()
       return {id:String(first.id),email:first.email,displayName:first.display_name,
@@ -115,7 +115,7 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS') {
       }
     }
     const menu = pools.food && mysqlCatalog(pools.food,true)
-    const carts = sqlCarts(call, () => token, catalog, menu)
+    const carts = sqlCarts(call, () => token, catalog, menu, be22c)
     const orders = checkoutService(pools, () => token, simulate)
     const lifecycle = orderService(pools, () => token)
     const stock = stockService(pools, () => token)

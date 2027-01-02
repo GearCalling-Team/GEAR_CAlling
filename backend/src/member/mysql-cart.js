@@ -4,9 +4,9 @@ import { fail } from './payload.js'
 const unsigned = s => typeof s === 'string' && /^[1-9][0-9]{0,19}$/.test(s) && BigInt(s)<=18446744073709551615n
 const status = rows => Object.values(rows[0] ?? {})[0]
 
-export function sqlCarts(call, session, catalog, menu) {
+export function sqlCarts(call, session, catalog, menu, be22c=false) {
   async function read() {
-    const rows = await call('self','CALL gear_read_lab.my_cart_read(?)',[session()])
+    const rows = await call('self',be22c ? 'CALL gear_service.be22c_cart(?)' : 'CALL gear_read_lab.my_cart_read(?)',[session()])
     const head = rows[0]
     if (head?.result === 'NO_CART') return null
     if (head?.result === 'UNAUTHENTICATED') throw new Unauthenticated()
@@ -45,7 +45,10 @@ export function sqlCarts(call, session, catalog, menu) {
       if (!sku) fail('NOT_FOUND','skuId')
       if (price !== sku.unitPrice) fail('PRICE_CHANGED','expectedUnitPrice',{currentUnitPrice:sku.unitPrice})
       if (!food) {
-        const [stock] = await call('cart','CALL gear_service.check_quantity(?,?)',[id,qty])
+        const [stock] = be22c
+          ? await call('cart','CALL gear_service.be22c_quantity(?,?,?)',[session(),id,qty])
+          : await call('cart','CALL gear_service.check_quantity(?,?)',[id,qty])
+        if (stock.result === 'UNAUTHENTICATED' || stock.result === 'FORBIDDEN') fail(stock.result)
         if (Number(stock.enough) !== 1) fail('OUT_OF_STOCK','quantity')
       }
       const others = cart.lines.reduce((sum,l)=>l===line ? sum : sum+BigInt(l.quantity)*BigInt(l.seenPrice),0n)

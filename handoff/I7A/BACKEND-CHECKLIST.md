@@ -71,7 +71,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-21](BE-21.md) · Windows kết nối đạt, danh mục trống. Product và SKU bị chặn do thiếu dữ liệu.
 - [x] [BE-21B](BE-21B.md) · Windows nhập mẫu, đối chiếu danh sách và một sản phẩm, SKU, giá và tình trạng còn hàng đạt.
 - [x] [BE-22A](BE-22A.md) · Dev43 kiểm tra 23 thủ tục. 14 khớp, 3 lệch, 6 chưa thấy.
-- [ ] [BE-22B](BE-22B.md) · Chờ thông số Dev43 cho 9 mục cần rà và 11 phụ thuộc. Chưa thử ghi.
+- [x] [BE-22B](BE-22B.md) · Dev43 có 4 phụ thuộc IAM/SESSION, 3 chữ ký lệch và 13 tên chưa thấy.
+- [x] [BE-22C](BE-22C.md) · Thử đọc tài khoản, giỏ, tồn và hoàn tác trên MySQL 8.0.46 Linux cách ly.
+- [ ] Chạy npm run check:migration:lab bằng Docker Desktop. Chưa triển khai BE-22C lên Dev43.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
