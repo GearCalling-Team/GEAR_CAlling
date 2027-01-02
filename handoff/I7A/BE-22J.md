@@ -29,4 +29,14 @@ Phí giỏ cá nhân ở tuyến LAB mẫu là 0 đ. Cần thử phí cấu hìn
 
 Từ gốc repo với Docker Desktop Linux, chạy `npm run check:backend` rồi `npm run check:dev43:cart`. Nhập mật khẩu tại máy. Giữ điều kiện seed của [BE-22I](BE-22I.md). Xem [bộ thử](../../backend/integration/be22j.js). Nếu REVIEW vẫn là 0/10, ghi nhận riêng với kết quả của bản sao.
 
-Linux đạt 53/53 Node, 14/14 mock, 60 mã khớp. Hai MySQL 8.0.46 với Docker CLI mô phỏng và nguồn mẫu thu gọn đã qua báo phí, xem trước, dọn dữ liệu và hoàn tác v2. Chờ kết quả Windows. Bước tiếp theo đối chiếu luồng gửi đơn cá nhân và tra cứu sau khi mất phản hồi.
+Linux đạt 53/53 Node, 14/14 mock, 60 mã khớp. Hai MySQL 8.0.46 với Docker CLI mô phỏng và nguồn mẫu thu gọn đã qua báo phí, xem trước, dọn dữ liệu và hoàn tác v2. Lần thử đầu dùng nguồn rút gọn thiếu trigger cập nhật SKU.
+
+## Sửa lỗi phục hồi MYSQL_1449 · FR-CAT-006, FR-IAM-005
+
+Windows đạt 53/53 Node, 14/14 mock. Bản sao dừng ở bước đổi giá hoặc tồn. Trên MySQL 8.0.46 đã tái hiện lỗi 1449 khi cập nhật giá với [trigger SKU](../../database/lab/I5C/base/04_triggers.inc). Bản xuất giữ DEFINER nhưng không sao chép tài khoản hệ thống. Dòng REPRO BE-22G là thử nghiệm khác.
+
+- Chỉ sau kiểm tra cổng và UUID bản sao, đối chiếu trigger BEFORE UPDATE, chủ sku_owner@localhost, quyền tồn dư và bốn cột rename_permit. Sai điều kiện thì dừng trước khi tạo tài khoản. Không sửa trigger, tài khoản hay quyền trên Dev43.
+- Tạo tài khoản khóa đăng nhập trên bản sao. Chỉ cho đọc skus và rename_permit, chạy trigger và cập nhật code_locked, version. Sau đổi và trả giá, kiểm tra giá gốc và phiên bản tăng đúng hai lần. Gỡ tài khoản và kiểm tra không còn quyền bảng hoặc cột. Nếu lỗi, container tạm được dọn theo BE-22E.
+- Windows thấy 8 tên liên quan, gồm checkout_order và checkout_room. Theo [SQL nền](../../database/lab/I5C/base/routines/13_checkout.inc), checkout_order có 7 tham số. [quoted_order](../../database/lab/I5C/modules/install/consume.sql) có 12, bổ sung người nhận, điện thoại, địa chỉ, phí và token. Cần xác minh chữ ký thực tế trên Dev43 trước khi thử gửi đơn. Không thay tên trực tiếp.
+
+Sau sửa, Linux đạt 55/55 Node, 14/14 mock. Hai MySQL 8.0.46 với Docker CLI mô phỏng và trigger SKU thật đã qua báo phí, xem trước, kiểm tra khóa, gỡ quyền và hoàn tác. Chờ xác nhận lại trên Windows.

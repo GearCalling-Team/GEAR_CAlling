@@ -1,6 +1,6 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22J](handoff/I7A/BE-22J.md)** · Chờ Windows chạy `npm run check:dev43:cart` để thử báo phí và xem trước giỏ cá nhân trên bản sao. Dev43 gốc chỉ đọc.
+**02/01 · [BE-22J](handoff/I7A/BE-22J.md)** · Windows gặp MYSQL_1449 khi đổi giá hoặc tồn. Đã bổ sung chủ trigger SKU trên bản sao. Chờ chạy lại `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
 
 **02/01 · [BE-22I](handoff/I7A/BE-22I.md)** · Thử migration giỏ v2 trên bản sao và kiểm kê 10 thủ tục Checkout, Order. Windows đạt v2. Nguồn báo 10 UNSEEN.
 
