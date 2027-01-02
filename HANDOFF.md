@@ -1,6 +1,8 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22L](handoff/I7A/BE-22L.md)** · Thử đặt đơn phòng, phí và chia tiền trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
+**02/01 · [BE-22M](handoff/I7A/BE-22M.md)** · Kiểm tra tra cứu đơn và quyền riêng tư trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
+
+**02/01 · [BE-22L](handoff/I7A/BE-22L.md)** · Windows đạt đơn phòng, quyền Host, trần, phí và chia tiền. Đã khôi phục quyền.
 
 **02/01 · [BE-22K](handoff/I7A/BE-22K.md)** · Windows đạt đơn cá nhân, tra cứu, gửi lại và dọn quyền. Hai chữ ký nền khớp 7 và 13 tham số. Vẫn còn 10 UNSEEN.
 

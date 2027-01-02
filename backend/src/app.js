@@ -52,8 +52,8 @@ export async function createApp(repository = memoryCatalog(), {
   if (sqlMember?.checkoutEnabled) {
     Object.assign(resolvers.Query,checkoutQueries)
     resolvers.Mutation.checkout = checkout
+    if (sqlMember.orderReadEnabled || sqlMember.ordersEnabled) Object.assign(resolvers.Query,orderQueries)
     if (sqlMember.ordersEnabled) {
-      Object.assign(resolvers.Query,orderQueries)
       Object.assign(resolvers.Mutation,orderMutations)
     }
     if (sqlMember.stockEnabled) {

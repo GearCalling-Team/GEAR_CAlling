@@ -17,7 +17,7 @@ Chạy `npm run check:backend` rồi `npm run check:dev43:cart` từ gốc repo 
 
 ## Triển khai và kiểm chứng
 
-Linux đạt 61/61 Node, 14/14 mock và 60 mã khớp. Hai MySQL 8.0.46 với Docker CLI mô phỏng và nguồn mẫu có room_sale đạt kiểm thử HTTP, đối chiếu SQL, khôi phục quyền và hoàn tác. Đơn và lịch sử tồn trên bản sao mất khi hủy container. Chờ Windows xác nhận hai dòng PASS BE-22L và dọn dẹp.
+Linux đạt 61/61 Node, 14/14 mock và 60 mã khớp. Hai MySQL 8.0.46 với Docker CLI mô phỏng và nguồn mẫu có room_sale đạt kiểm thử HTTP, đối chiếu SQL, khôi phục quyền và hoàn tác. Đơn và lịch sử tồn trên bản sao mất khi hủy container. Windows đạt 61/61 Node, 14/14 mock và cả hai dòng PASS BE-22L. Đã xác nhận dọn quyền và hủy container. Tiếp tục [BE-22M](BE-22M.md).
 
 ## Điểm chưa chốt
 
