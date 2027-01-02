@@ -1,3 +1,4 @@
+import {verifyWrites} from './be22f.js'
 import {spawnSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {randomBytes} from 'node:crypto'
@@ -66,12 +67,12 @@ try {
   root(copy.dump)
   copy.dump=null
   const ca=lab('cat /var/lib/mysql/ca.pem')
-  await verifyClone({root,seed:copy.seed,port,ca,stage:name=>{
+  await verifyClone({root,verifyWrites:process.argv.includes('--be22f')?verifyWrites:null,seed:copy.seed,port,ca,stage:name=>{
     step=name
     if (name.startsWith('install')) testing=true
   }})
 } catch (e) {
-  console.error((testing?'FAIL':'BLOCKED')+' BE-22E | '+step+' | '+(e.code??'CHECK_FAILED'))
+  console.error((testing && !step.startsWith('BE-22F dependencies')?'FAIL':'BLOCKED')+' restore | '+step+' | '+(e.code??'CHECK_FAILED'))
   process.exitCode=1
 } finally {
   if (valid(target) && target!==source) {

@@ -18,7 +18,7 @@ import { sqlCarts } from './mysql-cart.js'
 // SQL fixture format is pinned. Never accept arbitrary resource parameters from stored data.
 const prefix = '$argon2id$v=19$m=19456,t=2,p=1$'
 const encode = data => data.toString('base64').replace(/=+$/, '')
-async function digest(password, nonce) {
+export async function digest(password, nonce) {
   const hash = await promisify(crypto.argon2)('argon2id', {
     message:Buffer.from(password), nonce, memory:19456, passes:2, parallelism:1, tagLength:32
   })

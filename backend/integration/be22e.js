@@ -60,7 +60,7 @@ const absent=`SELECT (SELECT COUNT(*) FROM mysql.user WHERE user IN ('be22e_api'
 const metadata=sourceSQL.slice(sourceSQL.indexOf('SELECT TABLE_NAME'),sourceSQL.indexOf('ROLLBACK;'))
 const token=()=>randomBytes(32).toString('hex')
 
-export async function verifyClone({root,seed,port,ca,stage}) {
+export async function verifyClone({root,seed,port,ca,stage,verifyWrites}) {
   stage('compare restored data, objects and party grants')
   assert.equal(root(inventory),seed.inventory)
   const sku = "SELECT s.unit_price,i.on_hand FROM gear_calling_dev.skus s JOIN gear_calling_dev.inventory i ON i.sku_id=s.id WHERE s.code='GC21-CPU-A';"
@@ -149,6 +149,7 @@ SELECT cart_id,sku_id,seen_price FROM cart_lines WHERE cart_id=@cart;`).split('\
     if (stop) await stop()
     if (!closed) await pool.end()
   }
+  if (verifyWrites) await verifyWrites({root,seed,port,ca,stage})
   stage('rollback candidate and verify privileges')
   root("DROP USER 'be22e_api'@'%';")
   root(read('migrations/be22c/down.sql'))
