@@ -1,6 +1,6 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**02/01 · [BE-18](I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên MySQL Linux tạm. Chờ Docker Windows. [BE-19 và BE-20](I7A/BE-19-20.md) đang rà P0 và metadata. Dev43 chỉ đọc.
+**02/01 · [BE-18](I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên Linux và Docker Windows. [BE-19 và BE-20](I7A/BE-19-20.md) đang rà P0. Chờ đối chiếu BE-20B trước khi nối Dev43.
 
 **02/01 · [DB-17](I7A/BE-17.md)** · SQL LAB đạt đến T123 trên MySQL 8.0.46. Docker Windows đạt, container tạm đã xóa. Chuyển LAB sang bảo trì. Dev43 chỉ đọc.
 
