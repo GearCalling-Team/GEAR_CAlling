@@ -88,7 +88,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-22I Windows đạt v2, 10 thủ tục Checkout, Order đều UNSEEN. Chưa triển khai v2 lên Dev43.
 - [x] [BE-22J](BE-22J.md) · Thử API-DEL-040 và API-ORD-041 trên bản sao Linux với chính sách mẫu.
 - [x] BE-22J · Tái hiện MYSQL_1449 với trigger SKU và đối chiếu checkout_order với quoted_order trong mã SQL.
-- [ ] Chạy lại BE-22J Windows sau sửa tài khoản trigger trên bản sao. Chưa gửi đơn.
+- [x] BE-22J Windows đạt trigger SKU, báo phí, xem trước và dọn quyền.
+- [x] [BE-22K](BE-22K.md) · Linux đạt gửi đơn cá nhân, tra cứu và gửi lại một lần xuất kho.
+- [ ] Xác nhận chữ ký nguồn và BE-22K trên bản sao Windows.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.

@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs'
+
 // Fixed source query. Compare names, input modes, order and SQL types only.
 const targets=[
   'gear_delivery_lab.delivery_quote','gear_delivery_lab.checkout_preview',
@@ -5,17 +7,31 @@ const targets=[
   'gear_status_lab.host_room','gear_status_lab.receipt','gear_status_lab.orders_page',
   'gear_status_lab.cancel_order','gear_ops_lab.advance_order'
 ]
+const legacy=['gear_service.checkout_order','gear_service.checkout_room']
 export const checkoutMetadata=`START TRANSACTION READ ONLY;
 SELECT CONCAT(r.routine_schema,'.',r.routine_name),p.ordinal_position,p.parameter_mode,p.parameter_name,p.dtd_identifier
 FROM information_schema.routines r LEFT JOIN information_schema.parameters p
  ON p.specific_schema=r.routine_schema AND p.specific_name=r.routine_name AND p.routine_type='PROCEDURE'
-WHERE r.routine_type='PROCEDURE' AND CONCAT(r.routine_schema,'.',r.routine_name) IN (${targets.map(t=>"'"+t+"'").join(',')})
+WHERE r.routine_type='PROCEDURE' AND CONCAT(r.routine_schema,'.',r.routine_name) IN (${[...targets,...legacy].map(t=>"'"+t+"'").join(',')})
 ORDER BY 1,2;
 ROLLBACK;`
 
 export function assessCheckout(sql,output) {
+  return compare(sql,output,targets)
+}
+
+export function legacyCheckout(output) {
+  const sql=['13_checkout','14_party'].map(name=>readFileSync(
+    new URL('../../database/lab/I5C/base/routines/'+name+'.inc',import.meta.url),'utf8')).join('\n')
+  return compare(sql,output,legacy).map(([name,state])=>{
+    const count=output.split(/\r?\n/).filter(row=>row.startsWith(name+'\t')).length
+    return name+'('+count+')='+state
+  }).join(' ')
+}
+
+function compare(sql,output,names) {
   const rows=output.trim().split(/\r?\n/).map(line=>line.split('\t'))
-  return targets.map(target=>{
+  return names.map(target=>{
     const name=target.split('.')[1]
     const begin=' PROCEDURE '+name+'('
     const parts=sql.split(begin)
@@ -34,6 +50,7 @@ export function assessCheckout(sql,output) {
 }
 
 export function reportCheckout(sql,output) {
+  console.log('INFO BE-22K legacy signatures only | '+legacyCheckout(output))
   const result=assessCheckout(sql,output)
   const missing=result.filter(([,state])=>state!=='MATCH')
   console.log('INFO Checkout/Order signatures | '+(result.length-missing.length)+'/10 match | execution NOT RUN')
