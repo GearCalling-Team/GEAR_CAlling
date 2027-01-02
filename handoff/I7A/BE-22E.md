@@ -28,4 +28,26 @@ Nếu BLOCKED ở nguồn, kiểm tra đăng nhập root, tình trạng khóa gh
 
 ## Bằng chứng
 
-Linux đạt 39/39 Node, 14/14 HTTP mock, khớp 60 mã. Thử qua Docker CLI mô phỏng điều phối hai MySQL Community 8.0.46 thật trên TCP, dùng mysqldump, seed BE-21B, IAM và tập đối tượng mẫu gồm hai thủ tục party và một trigger. HTTP GraphQL, TLS, hai chủ, thu hồi, đóng pool và hoàn tác đạt. Chưa chạy PowerShell, Docker Desktop và bộ đối tượng Dev43 đầy đủ trên Windows. Bước tiếp theo là đối chiếu log Windows trước khi đề xuất triển khai. Dev43 vẫn chỉ đọc.
+Linux đạt 39/39 Node, 14/14 HTTP mock, khớp 60 mã. Thử qua Docker CLI mô phỏng điều phối hai MySQL Community 8.0.46 thật trên TCP, dùng mysqldump, seed BE-21B, IAM và tập đối tượng mẫu gồm hai thủ tục party và một trigger. HTTP GraphQL, TLS, hai chủ, thu hồi, đóng pool và hoàn tác đạt. Xem kết quả Windows bên dưới.
+
+### Windows · 02/01/2027
+
+Theo log chủ dự án gửi, 39/39 bài Node đạt, không bỏ qua hoặc hủy. Khớp 60 mã và tên trường, 14/14 HTTP mock đạt. Log không ghi SHA máy chạy.
+
+| Môi trường | Bằng chứng |
+|---|---|
+| Dev43 gốc | Đọc seed và xuất logic thành công khi khóa ghi. Không cài thủ tục hoặc tạo tài khoản trên nguồn. |
+| MySQL tạm phục hồi | Đối chiếu số dòng, danh sách đối tượng và metadata trong phạm vi kiểm tra đạt. GraphQL me và myCart trả đúng hai chủ giỏ và giá SQL. |
+| Thu hồi và mất kết nối | Phiên A bị từ chối, B vẫn truy cập được. Đóng pool trả readiness 503, không dùng dữ liệu bộ nhớ. |
+| Hoàn tác | Gỡ ứng viên BE-22C và tài khoản API tạm, đối chiếu lại danh sách đối tượng đạt. Đã xóa container. |
+
+### BE-22F · Đề xuất P0 trước khi ghi Dev43
+
+Khoảng trống sau BE-22E là hai phiên và dòng giỏ đều được tạo qua SQL. Kiểm tra FR-IAM-003/004/005, FR-ORD-001 và FR-CAT-005/006 trên bản sao phục hồi mới với cùng khóa bảo vệ nguồn.
+
+1. Đối chiếu quyền và phụ thuộc của đăng nhập, mở giỏ, ghi dòng và kiểm tra tồn. Nếu thiếu thủ tục, tài khoản sở hữu hoặc quyền, ghi BLOCKED kèm đối tượng cụ thể. Không cấp root cho API.
+2. Dùng hai tài khoản giả, đăng nhập bằng GraphQL và giữ cookie riêng. Thử ensureMyCart, setCartLine, myCart và removeCartLine qua HTTP. SQL chỉ dùng để chuẩn bị tài khoản và kiểm chứng trạng thái.
+3. Kiểm tra B không sửa được giỏ A. Từ chối phiên bản cũ, giá chưa được xác nhận và số lượng vượt tồn. Đối chiếu dòng, tổng tiền, phiên bản và tồn trước và sau yêu cầu bị từ chối.
+4. Đăng xuất A, kiểm tra phiên cũ bị từ chối, đăng nhập lại và đọc đúng giỏ đã lưu trước khi xóa dòng. Xác minh tồn không bị trừ khi sửa giỏ. Hoàn tác và dọn bản sao.
+
+Chưa nghiệm thu đăng nhập hoặc ghi giỏ trực tiếp trên Dev43.
