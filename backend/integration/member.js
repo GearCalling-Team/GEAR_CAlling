@@ -23,8 +23,8 @@ const documents = {
 
 function client(url) {
   let cookie = ''
-  async function post(query,i,header = cookie,expectedStatus = 200) {
-    const res = await fetch(url+'/graphql',{method:'POST',headers:{'Content-Type':'application/json',Cookie:header},
+  async function post(query,i,header = cookie,expectedStatus = 200, extraHeaders = {}) {
+    const res = await fetch(url+'/graphql',{method:'POST',headers:{'Content-Type':'application/json',Cookie:header,...extraHeaders},
       body:JSON.stringify({query,variables:{i}}),signal:AbortSignal.timeout(15000)})
     const set = res.headers.get('set-cookie')
     if (set) {

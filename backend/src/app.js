@@ -2,7 +2,7 @@ import { gameMutations } from './member/game.js'
 import { partyExtension, partyMutations, partyQueries } from './member/party.js'
 import { pollExtension, pollMutations } from './member/polls.js'
 import { foodMutations } from './member/food.js'
-import { builderQueries, builderMutations } from './member/builder.js'
+import { builderQueries, builderMutations, socialMutations } from './member/builder.js'
 import { catalogWrites } from './catalog/admin.js'
 import { adminExtension, adminQueries, adminMutations } from './member/admin.js'
 import { stockQueries, adjustStock, stockExtension } from './member/stock.js'
@@ -78,6 +78,10 @@ export async function createApp(repository = memoryCatalog(), {
       Object.assign(resolvers.Mutation,foodMutations)
     }
     if (sqlMember.builderEnabled) {
+      if (sqlMember.socialEnabled) {
+        resolvers.Query.sharedBuild = (_,args,ctx)=>ctx.builder.shared(args.token)
+        Object.assign(resolvers.Mutation,socialMutations)
+      }
       Object.assign(resolvers.Query,builderQueries)
       Object.assign(resolvers.Mutation,builderMutations)
     }
@@ -148,7 +152,7 @@ export async function createApp(repository = memoryCatalog(), {
       res.set('Access-Control-Allow-Origin', origin)
       res.set('Access-Control-Allow-Credentials', 'true')
       res.set('Access-Control-Allow-Methods', 'POST')
-      res.set('Access-Control-Allow-Headers', 'Content-Type')
+      res.set('Access-Control-Allow-Headers', sqlMember?.socialEnabled ? 'Content-Type, Idempotency-Key' : 'Content-Type')
     }
     if (req.method === 'OPTIONS') return res.sendStatus(204)
     if (req.method !== 'POST') return res.set('Allow', 'POST, OPTIONS').sendStatus(405)
