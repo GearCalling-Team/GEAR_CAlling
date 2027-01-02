@@ -76,7 +76,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] Docker Windows đạt `npm run check:migration:lab` đến T132 và hoàn tác hai lần. Shop đọc lại Dev43 thành công.
 - [x] [BE-22D](BE-22D.md) · Đã thử công cụ trên hai MySQL Linux cách ly với dữ liệu giả và Docker CLI mô phỏng.
 - [x] Windows đạt `npm run check:dev43:lab` với một SKU mẫu, hai chủ giỏ giả, thu hồi phiên và hoàn tác. Đã xóa container tạm.
-- [ ] BE-22E (đề xuất) · Kiểm tra trên bản sao đầy đủ sau seed, đối chiếu GraphQL me và myCart với SQL bằng tài khoản dịch vụ. Chưa triển khai BE-22C lên Dev43.
+- [x] [BE-22E](BE-22E.md) · Phục hồi theo seed và kiểm tra HTTP GraphQL me, myCart trên hai MySQL Linux với Docker CLI mô phỏng.
+- [ ] Xác nhận `npm run check:dev43:restore` trên Windows với bộ đối tượng Dev43. Chưa triển khai BE-22C lên Dev43.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
