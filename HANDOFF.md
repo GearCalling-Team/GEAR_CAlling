@@ -1,6 +1,6 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22E](handoff/I7A/BE-22E.md)** · Phục hồi logic theo seed và đọc me, myCart qua GraphQL trên bản sao. Chờ Windows chạy `npm run check:dev43:restore`. Dev43 vẫn chỉ đọc.
+**02/01 · [BE-22E](handoff/I7A/BE-22E.md)** · Phục hồi logic theo seed và đọc me, myCart qua GraphQL trên bản sao. Đạt trên Docker Windows, gồm thu hồi phiên, mất kết nối và hoàn tác. Dev43 vẫn chỉ đọc.
 
 **02/01 · [BE-22D](handoff/I7A/BE-22D.md)** · Đối chiếu Dev43 chỉ đọc và thử IAM, giỏ, tồn với một SKU mẫu trong LAB. Đạt trên Docker Windows, gồm kiểm tra quyền, thu hồi phiên và hoàn tác. Dev43 vẫn chỉ đọc.
 
