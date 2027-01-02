@@ -47,6 +47,12 @@ WITH expected AS (
  UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_room_lab' AS db_name, 'host_remove' AS object_name
  UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_room_lab' AS db_name, 'party_read' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_room_lab' AS db_name, 'room_change' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_room_lab' AS db_name, 'room_read' AS object_name
+ UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_service' AS db_name, 'cart_open' AS object_name
  UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_service' AS db_name, 'cart_set_line' AS object_name
@@ -85,7 +91,17 @@ WITH expected AS (
  UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'build_to_cart' AS object_name
  UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'food_poll' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'invite_reply' AS object_name
+ UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_control' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_create' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_invite' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_manage' AS object_name
  UNION ALL
  SELECT 'VIEW' AS kind, 'gear_read_lab' AS db_name, 'shop_live' AS object_name
  UNION ALL

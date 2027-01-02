@@ -8,6 +8,7 @@
     "check:backend": "npm run local && npm test && npm run test:mock",
     "check:seed:dev43": "powershell.exe -NoProfile -File database/seed/be21b/apply.ps1 -CheckOnly",
     "seed:dev43": "powershell.exe -NoProfile -File database/seed/be21b/apply.ps1",
+    "check:procedures:dev43": "node backend/integration/procedures-dev43.js",
     "check:dev43": "powershell.exe -NoProfile -File backend/integration/check-dev43.ps1",
     "check:db": "node backend/integration/docker.js"
   }

@@ -27,3 +27,7 @@ Chỉ dùng cho Dev43 cá nhân có danh mục trống. Đóng phiên quản tr�
 9 danh mục, 5 hãng, 15 sản phẩm, 18 SKU. 13 sản phẩm công khai cho 2 trang 9 và 4. 16 SKU LIVE gồm 2 hết hàng. 1 HIDDEN và 1 DRAFT không công khai. 103 đơn vị tồn với 14 phiếu nhập và 15 nhật ký. Mẫu AM5 và DDR5 có linh kiện đồng bộ, kèm bo AM4 và RAM DDR4 để thử sai tương thích.
 
 Kiểm tra MySQL 8.0.46 Linux cách ly với 43 bảng và 7 trigger dùng definer của LAB. Đã thử rollback, lỗi ở chốt cuối, nhập hợp lệ, chặn nhập lại, đối chiếu 103 đơn vị, GraphQL ShopFirstPage/ProductDetail/SkuDetail, khôi phục bản sao trước nhập vào máy tạm khác được 43 bảng, 7 trigger và 0 sản phẩm. Dùng trình giả lập Docker CLI chuyển sang MySQL TCP cục bộ, mật khẩu thử và schema phụ rỗng. Chưa chạy PowerShell, Docker Desktop hoặc ghi Dev43 của chủ dự án.
+
+## Xác nhận Windows ngày 02/01/2027
+
+Theo log chủ dự án, seed:dev43 đã xác thực, lưu backup và nhập 15 sản phẩm, 18 SKU, 103 đơn vị và 14 phiếu nhập. Hai cờ chỉ đọc đều bằng 1. Một số lần check:dev43 bị từ chối ở bước đăng nhập. Lần cuối PASS qua gear_dev, đối chiếu tổng danh sách và một mẫu product, SKU, giá, còn hàng qua GraphQL với SQL. Phạm vi CAT-007–009. Không suy ra đã kiểm mọi SKU hoặc đã chạy mutation trên Dev. Không nhập mẫu lần nữa. Chưa có SHA máy chạy trong log.
