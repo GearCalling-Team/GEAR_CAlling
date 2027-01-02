@@ -95,7 +95,7 @@ export async function verifyPersonal({root,stage,a,b,other}) {
   assert.equal(counts(),after)
   stage('BE-22K replay and conflict')
   const {order}=await a('checkout',input)
-  assert.deepEqual(order,{id:status.orderId,state:'PENDING',total:String(2n*BigInt(price)),deliveryFee:'0',
+  assert.deepEqual(order,{id:status.orderId,state:'PENDING',total:String(2n*BigInt(price)),deliveryFee:'0',shares:[],
     delivery:{...address,fee:'0'},lines:[{skuId,quantity:2,unitPrice:price}]})
   await a('checkout',{...input,approvedTotal:'1'},'REQUEST_CONFLICT')
   assert.equal(counts(),after)

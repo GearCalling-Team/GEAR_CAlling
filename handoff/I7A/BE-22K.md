@@ -23,4 +23,4 @@ Chỉ mô phỏng mất nội dung phản hồi sau HTTP 200. Chưa ngắt kết
 
 ## Triển khai và kiểm chứng
 
-Linux đạt 58/58 Node, 14/14 mock, 60 mã khớp. Hai máy chủ MySQL 8.0.46, Docker CLI mô phỏng, nguồn Linux dựng từ SQL nền và seed mẫu. Hai chữ ký nền khớp 7 và 13 tham số. Lượt đầu gặp lỗi nội bộ khi gọi thủ tục. Sau khi bổ sung quyền EXECUTE cho chủ quoted_order và receipt, quy trình đã qua kiểm tra HTTP, đối chiếu SQL và gỡ đối tượng tạm. Chờ Windows xác nhận trên bản sao từ Dev43 thực tế.
+Linux đạt 58/58 Node, 14/14 mock, 60 mã khớp. Hai máy chủ MySQL 8.0.46, Docker CLI mô phỏng, nguồn Linux dựng từ SQL nền và seed mẫu. Hai chữ ký nền khớp 7 và 13 tham số. Lượt đầu gặp lỗi nội bộ khi gọi thủ tục. Sau khi bổ sung quyền EXECUTE cho chủ quoted_order và receipt, quy trình đã qua kiểm tra HTTP, đối chiếu SQL và gỡ đối tượng tạm. Windows đạt 58/58 Node, 14/14 mock và toàn bộ luồng đơn cá nhân trên bản sao. Nguồn khớp checkout_order(7) và checkout_room(13), 10 thủ tục tích hợp vẫn UNSEEN. Tiếp tục [BE-22L](BE-22L.md).

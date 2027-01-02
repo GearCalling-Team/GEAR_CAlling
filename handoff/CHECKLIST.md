@@ -1,6 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**02/01 · [BE-22K](I7A/BE-22K.md)** · Chờ Windows chạy `npm run check:dev43:cart` để đối chiếu chữ ký nguồn và thử đặt đơn cá nhân trên bản sao. Giữ Dev43 gốc chỉ đọc.
+**02/01 · [BE-22L](I7A/BE-22L.md)** · Thử đặt đơn phòng, phí và chia tiền trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 gốc chỉ đọc.
+
+**02/01 · [BE-22K](I7A/BE-22K.md)** · Windows đạt đơn cá nhân, tra cứu, gửi lại và dọn quyền. Hai chữ ký nền khớp 7 và 13 tham số. Vẫn còn 10 UNSEEN.
 
 **02/01 · [BE-22J](I7A/BE-22J.md)** · Windows đạt 55/55 Node và 14/14 mock. Qua kiểm tra trigger SKU, báo phí, xem trước và dọn quyền.
 
