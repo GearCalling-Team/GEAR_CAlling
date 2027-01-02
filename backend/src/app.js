@@ -45,6 +45,10 @@ export async function createApp(repository = memoryCatalog(), {
     ...allResolvers, Query:{...allResolvers.Query}, Mutation:{...mutations}
   }
   let schema = source
+  if (sqlMember?.previewEnabled) {
+    resolvers.Query.deliveryQuote = checkoutQueries.deliveryQuote
+    resolvers.Query.checkoutPreview = checkoutQueries.checkoutPreview
+  }
   if (sqlMember?.checkoutEnabled) {
     Object.assign(resolvers.Query,checkoutQueries)
     resolvers.Mutation.checkout = checkout

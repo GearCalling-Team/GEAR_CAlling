@@ -29,4 +29,4 @@ MATCH chỉ xác nhận tên, thứ tự, hướng và kiểu tham số. UNSEEN 
 
 ## Bằng chứng
 
-Linux đạt 50/50 Node, 14/14 HTTP mock và khớp 60 mã. MySQL 8.0.46 LAB đầy đủ khớp 10/10 chữ ký. Môi trường phục hồi Linux có bộ thủ tục mẫu thu gọn, báo 10 UNSEEN đúng dự kiến. Hai MySQL thật với Docker CLI mô phỏng đạt hai chu kỳ cài và gỡ, ghi giỏ qua GraphQL và hai nhánh chờ khóa. Chờ Windows xác nhận v2 và báo cáo nguồn Dev43.
+Linux đạt 50/50 Node, 14/14 HTTP mock và khớp 60 mã. MySQL 8.0.46 LAB đầy đủ khớp 10/10 chữ ký. Môi trường phục hồi Linux có bộ thủ tục mẫu thu gọn, báo 10 UNSEEN đúng dự kiến. Hai MySQL thật với Docker CLI mô phỏng đạt hai chu kỳ cài và gỡ, ghi giỏ qua GraphQL và hai nhánh chờ khóa. Windows đạt 50/50 Node, 14/14 mock, hai lượt cài và gỡ v2, kiểm tra khóa và khôi phục quyền. Nguồn báo 0/10, tất cả UNSEEN. Xem [BE-22J](BE-22J.md).

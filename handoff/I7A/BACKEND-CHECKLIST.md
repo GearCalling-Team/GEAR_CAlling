@@ -85,7 +85,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-22H](BE-22H.md) · LAB mặc định trả SHORT khi vượt tồn. MySQL Linux xác nhận chờ khóa, commit và rollback.
 - [x] BE-22H Windows qua check:db và check:dev43:cart, xác nhận chờ khóa, COMMIT và ROLLBACK.
 - [x] [BE-22I](BE-22I.md) · Thử hai lượt cài và gỡ v2 trên MySQL Linux, kiểm thử HTTP khi không có quyền gọi v1.
-- [ ] Xác nhận BE-22I Windows và rà báo cáo 10 thủ tục Checkout, Order. Chưa triển khai v2 lên Dev43.
+- [x] BE-22I Windows đạt v2, 10 thủ tục Checkout, Order đều UNSEEN. Chưa triển khai v2 lên Dev43.
+- [x] [BE-22J](BE-22J.md) · Thử API-DEL-040 và API-ORD-041 trên bản sao Linux với chính sách mẫu.
+- [ ] Xác nhận BE-22J Windows và rà các tên liên quan trước khi thử gửi đơn.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
