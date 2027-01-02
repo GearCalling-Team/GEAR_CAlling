@@ -1,3 +1,4 @@
+import {probePool,verifyStockChange} from './be22g.js'
 import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
 import {once} from 'node:events'
@@ -62,7 +63,10 @@ function browser(url) {
       if (expected) assert.equal(value,null)
     } else {
       assert.equal(errors,undefined)
-      assert.deepEqual(value.errors.map(e=>e.code),expected?[expected]:[])
+      if (Array.isArray(expected)) {
+        assert.ok(value.errors.length<=1 && expected.includes(value.errors[0]?.code??null))
+        expected=value.errors[0]?.code
+      } else assert.deepEqual(value.errors.map(e=>e.code),expected?[expected]:[])
       if (expected) assert.ok(value.cart==null && value.account==null)
     }
     // Keep the pre-logout cookie for the explicit replay check.
@@ -88,7 +92,7 @@ async function fixture(root,label) {
   return {id,input}
 }
 
-async function exercise({root,seed,stage},url) {
+async function exercise({root,seed,stage,probe},url) {
   const a=browser(url), b=browser(url)
   const first=await fixture(root,'A'),second=await fixture(root,'B')
   const skuId=root("SELECT id FROM gear_calling_dev.skus WHERE code='GC21-CPU-A';")
@@ -149,6 +153,7 @@ async function exercise({root,seed,stage},url) {
   compare((await a('removeCartLine',remove)).cart,0,4)
   assert.deepEqual(await b('myCart'),other)
   console.log('PASS BE-22F edit, logout, replay denied, login again, remove and unchanged stock')
+  await verifyStockChange({root,stage,probe,a,b,args,other,sql,stock})
 }
 
 export async function verifyWrites({root,seed,stage,port,ca}) {
@@ -179,12 +184,13 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     }
     await assert.rejects(pools.self.query('CALL gear_service.cart_open(NULL)'),{errno:1370})
     await assert.rejects(pools.cart.query("CALL gear_identity.credential_snapshot('')"),{errno:1370})
+    const probe=probePool(pools.cart)
     const app=await createApp(undefined,{sqlCatalog:readOnlyShop(pools.shop),
-      sqlMember:mysqlMember(pools,undefined,undefined,{be22c:true})})
+      sqlMember:mysqlMember({...pools,cart:probe.adapter},undefined,undefined,{be22c:true})})
     stop=app.stop
     server=app.app.listen(0,'127.0.0.1')
     await once(server,'listening')
-    await exercise({root,seed,stage},'http://127.0.0.1:'+server.address().port+'/graphql')
+    await exercise({root,seed,stage,probe},'http://127.0.0.1:'+server.address().port+'/graphql')
   } finally {
     if (server) await new Promise(resolve=>server.close(resolve))
     if (stop) await stop()

@@ -24,3 +24,7 @@ Kiểm tra giá dùng giá gửi lên khác giá SQL. Kiểm tra tồn dùng t�
 ## Bằng chứng
 
 Linux đạt 42/42 Node, 14/14 HTTP mock, khớp 60 mã. Hai MySQL Community 8.0.46 dùng seed BE-21B, các thủ tục tham chiếu, Docker CLI mô phỏng, mysqldump và GraphQL HTTP thật qua Express. Đạt AC-01 đến AC-03, gỡ quyền và hoàn tác SQL. Chưa xác nhận PowerShell, Docker Desktop, dọn container thật hoặc bộ thủ tục Windows. Chưa mở ghi trên Dev43.
+
+## Xác nhận Windows 02/01/2027
+
+Log chủ dự án đạt 42/42 Node, 14/14 HTTP mock, khớp 60 mã. BE-22E và BE-22F đạt trên Docker Desktop, gồm đăng nhập, giỏ riêng, giá, phiên bản, tồn cố định, đăng nhập lại, xóa dòng, gỡ quyền và hoàn tác. Container tạm đã xóa. Log không ghi SHA. Không ghi IAM hoặc giỏ lên nguồn. Xem [BE-22G](BE-22G.md) cho thay đổi tồn giữa hai lệnh.
