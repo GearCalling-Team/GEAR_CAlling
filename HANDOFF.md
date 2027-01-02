@@ -1,6 +1,6 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-21](handoff/I7A/BE-21.md)** · Đã đối chiếu quyền gear_dev. Thử Shop chỉ đọc trên LAB đạt. Dev43 chờ chạy trên máy Windows.
+**02/01 · [BE-21](handoff/I7A/BE-21.md)** · Đã đối chiếu quyền gear_dev. Thử Shop chỉ đọc trên LAB đạt. Windows kết nối Dev43 đạt, danh mục trống. [BE-21B](handoff/I7A/BE-21B.md) đã thử trên LAB, chờ nhập mẫu vào Dev43.
 
 **02/01 · [BE-18](handoff/I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên Linux và Docker Windows. [BE-19 và BE-20](handoff/I7A/BE-19-20.md) đang rà P0. BE-20B còn thiếu kiểm kê quản trị cho các thủ tục.
 
