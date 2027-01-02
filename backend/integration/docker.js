@@ -33,16 +33,20 @@ try {
     image,'--mysqlx=OFF'], { env: { ...process.env, MYSQL_ROOT_PASSWORD:secret() }, timeout:90000 })
   if (!/^[a-f0-9]{64}$/.test(id)) throw new Error('UNKNOWN_CONTAINER')
   console.log('Temporary Shop MySQL:', id.slice(0,12))
-  stage = 'wait for MySQL TCP'
+  stage = 'wait for authenticated MySQL 8.0.46'
   let ready = false
   for (let attempt = 0; attempt < 90 && !cancelled; attempt++) {
     try {
-      docker(['exec',id,'mysqladmin','--protocol=tcp','-h127.0.0.1','--connect-timeout=2','ping'],{timeout:5000})
-      ready = true
-      break
-    } catch {
-      await delay(1000)
-    }
+      // The image starts a socket-only server during initialization.
+      const status = docker(['exec',id,'sh','-c',
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --protocol=socket -uroot -NBe "SELECT VERSION(), @@GLOBAL.skip_networking"'],
+        {timeout:5000})
+      if (/^8\.0\.46\b\S*\s+0$/.test(status)) {
+        ready = true
+        break
+      }
+    } catch { /* MySQL may still be initializing. */ }
+    await delay(1000)
   }
   if (!ready || cancelled) throw new Error('NOT_READY')
   const address = docker(['port', id, '3306/tcp'])
@@ -58,12 +62,14 @@ try {
   stage = 'verify Shop over HTTP and TLS'
   if (cancelled) throw new Error('CANCELLED')
   await verifyShop(port, password, ca)
-  stage = 'verify SQL member, orders, stock, roles, catalog, builder and food'
+  stage = 'verify SQL member, orders, stock, roles, catalog, builder, food, rooms, budget and game'
   if (cancelled) throw new Error('CANCELLED')
   await verifyMember(port, ca, password, member.logins)
 } catch (error) {
   console.error('FAIL', stage, error.code ?? error.message.split('\n')[0].slice(0,80))
-  if (stage === 'Docker Desktop' && error.message === 'DOCKER_COMMAND_FAILED') {
+  if (stage === 'Docker Desktop' && error.message === 'ENOENT') {
+    console.error('Docker CLI not found. Check PATH with docker --version before retrying npm run check:db.')
+  } else if (stage === 'Docker Desktop' && error.message === 'DOCKER_COMMAND_FAILED') {
     console.error("Start Docker Desktop, then check docker info --format '{{.OSType}}' and retry npm run check:db when it returns linux.")
   }
   process.exitCode = 1
