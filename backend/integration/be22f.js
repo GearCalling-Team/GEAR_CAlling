@@ -1,3 +1,4 @@
+import {lifecycleDocs,verifyLifecycle,withOrderWrites} from './be22n.js'
 import {orderDocs,verifyOrders,withOrderRead} from './be22m.js'
 import {withRoom,verifyRoom} from './be22l.js'
 import {verifyPersonal,withCheckout} from './be22k.js'
@@ -48,7 +49,7 @@ export function checkDependencies(root,stage) {
 const cart='id version subtotal lines{id skuId quantity seenPrice addedBy{id}}'
 const payload='cart{'+cart+'} errors{code}'
 const docs={
-  ...orderDocs,
+  ...orderDocs,...lifecycleDocs,
   checkout:'mutation($i:CheckoutInput!){checkout(input:$i){order{id state total deliveryFee shares{account{id} amount} delivery{recipient phone address fee} lines{skuId quantity unitPrice}} errors{code}}}',
   checkoutStatus:'query($i:String!){checkoutStatus(requestKey:$i){state orderId}}',
   deliveryQuote:'query($i:DeliveryQuoteInput!){deliveryQuote(input:$i){fee mode requiresApproval}}',
@@ -73,6 +74,11 @@ function browser(url) {
     }
     const {data,errors}=await res.json()
     const value=data?.[op]
+    if (op==='cancelOrder' && expected==='INTERNAL_SERVER_ERROR') {
+      assert.equal(data,null)
+      assert.deepEqual(errors.map(e=>e.extensions.code),[expected])
+      return
+    }
     if (Object.hasOwn(orderDocs,op) || ['myCart','checkoutStatus','deliveryQuote','checkoutPreview'].includes(op)) {
       assert.deepEqual(errors?.map(e=>e.extensions.code)??[],expected?[expected]:[])
       if (expected) assert.equal(['myCart','order','checkoutStatus'].includes(op)?value:data,null)
@@ -186,6 +192,7 @@ async function exercise({root,seed,stage,probe,port,ca},url) {
       return user
     }
     await verifyOrders({root,stage,a,b,guest:browser(url),operator})
+    await verifyLifecycle({root,stage,a,b,operator})
   }
 }
 
@@ -193,7 +200,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
   targetPort('127.0.0.1:'+port)
   checkDependencies(root,stage)
   stage('BE-22F dependencies and isolated grants')
-  const credentials=Object.fromEntries([...Object.keys(routes),'shop','delivery','preview','submit','status','orderRead'].map(role=>[role,secret()]))
+  const credentials=Object.fromEntries([...Object.keys(routes),'shop','delivery','preview','submit','status','orderRead','cancel','advance'].map(role=>[role,secret()]))
   const users=Object.keys(credentials).map(key=>"'be22f_"+key+"'@'%'")
   const names=[...owners,...Object.keys(credentials).map(key=>'be22f_'+key)].map(s=>"'"+s+"'").join(',')
   const absent=()=>assert.equal(root(`SELECT (SELECT COUNT(*) FROM mysql.user WHERE User IN (${names})),
@@ -218,7 +225,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     await assert.rejects(pools.cart.query("CALL gear_identity.credential_snapshot('')"),{errno:1370})
     async function run(cartV2) {
       const probe=cartV2?null:probePool(pools.cart)
-      const {submit,status,orderRead,...cartPools}=pools
+      const {submit,status,orderRead,cancel,advance,...cartPools}=pools
       const app=await createApp(undefined,{sqlCatalog:readOnlyShop(pools.shop),
         sqlMember:{...mysqlMember(probe?{...cartPools,cart:probe.adapter}:pools,undefined,undefined,{be22c:true,cartV2}),previewEnabled:cartV2,orderReadEnabled:cartV2}})
       let server
@@ -238,7 +245,8 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
       await withCheckout({root,port,seed,stage},async()=>{
         await assert.rejects(pools.submit.query('SELECT id FROM gear_calling_dev.orders LIMIT 0'),{errno:1142})
         await assert.rejects(pools.status.query('CALL gear_status_lab.receipt(NULL,1)'),{errno:1370})
-        await withOrderRead({root,port,seed,stage,pool:pools.orderRead},()=>run(true))
+        await withOrderRead({root,port,seed,stage,pool:pools.orderRead},()=>
+          withOrderWrites({root,port,seed,stage,pools},()=>run(true)))
       })
     })})
   } finally {
