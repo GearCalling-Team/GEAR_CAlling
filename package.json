@@ -6,6 +6,7 @@
     "test": "npm --prefix backend test",
     "test:mock": "npm --prefix backend run test:mock",
     "check:backend": "npm run local && npm test && npm run test:mock",
+    "check:seed:dev43": "powershell.exe -NoProfile -File database/seed/be21b/apply.ps1 -CheckOnly",
     "seed:dev43": "powershell.exe -NoProfile -File database/seed/be21b/apply.ps1",
     "check:dev43": "powershell.exe -NoProfile -File backend/integration/check-dev43.ps1",
     "check:db": "node backend/integration/docker.js"
