@@ -19,7 +19,21 @@ Chạy `npm run check:migration:lab` từ gốc với Docker Desktop Linux conta
 
 [Trình thử](../../backend/integration/be22c.js) kiểm tra tên trước khi [cài](../../database/migrations/be22c/up.sql), chuyển quyền của be05_self và be05_cart trong LAB, rồi [gỡ](../../database/migrations/be22c/down.sql) sau khi cài đủ. Tài khoản sở hữu gc_be22c_owner bị khóa đăng nhập. DDL gồm nhiều lệnh riêng, có thể dừng giữa chừng. Nếu lỗi, hủy môi trường tạm và chạy lại từ đầu. Không chạy hai tệp SQL trực tiếp trên Dev43.
 
-AC-01 đến AC-03 đạt trong backend/integration/member.js, AC-04 đạt hai lần trên MySQL Linux cách ly qua CLI trực tiếp. Đã chạy Shop và luồng SQL đến T132. Backend 33/33, mock HTTP 14/14. Chưa chạy Docker Desktop của nhóm. LAB dùng định nghĩa từ kho mã, chưa kiểm tra cùng dữ liệu và quyền của bản sao Dev43 sau seed.
+AC-01 đến AC-03 đạt trong backend/integration/member.js, AC-04 đạt hai lần trên MySQL Linux cách ly qua CLI trực tiếp. Đã chạy Shop và luồng SQL đến T132. Backend 33/33, mock HTTP 14/14. LAB dùng định nghĩa từ kho mã, chưa kiểm tra cùng dữ liệu và quyền của bản sao Dev43 sau seed.
+
+## Xác nhận Windows ngày 02/01/2027
+
+Theo log của chủ dự án, không có SHA máy chạy trong bằng chứng.
+
+- Backend đạt 33/33, không bỏ qua ca nào. 60 mã và tên trường khớp, 14/14 HTTP mock đạt.
+- `npm run check:db` đạt hai lần qua T132. `npm run check:migration:lab` đạt qua T132, chặn đọc trực tiếp bảng và đường cũ, kiểm tra mức tồn và SKU hiển thị, từ chối phiên bị thu hồi. Hai lần hoàn tác đều gỡ thủ tục và chủ sở hữu thử nghiệm, khôi phục quyền cũ. Cả ba container tạm đã được xóa.
+- `npm run check:dev43` lần đầu bị chặn với ER_ACCESS_DENIED_ERROR. Chạy lại đạt đối chiếu tổng danh sách, sản phẩm mẫu, SKU, giá và khả dụng qua GraphQL chỉ đọc. Chưa xác định nguyên nhân lần đầu. Kết quả trên Dev43 chỉ bao phủ Shop.
+
+## BE-22D · Đề xuất thử trên bản sao sau seed
+
+1. Xác nhận bản sao độc lập với nguồn 3309, đúng phiên bản, dữ liệu mẫu và các quyền cần kiểm tra. Nếu thiếu tài khoản thử, phiên hoặc SKU hợp lệ, ghi BLOCKED kèm dữ liệu cần bổ sung.
+2. Chạy AC-01 đến AC-03 với hai người dùng giả và tài khoản dịch vụ trên bản sao. Đối chiếu me, myCart, cờ đủ hàng và quyền từ chối với SQL. Nếu sai, ghi thủ tục, quyền, kết quả mong đợi và thực tế, không lưu phiên hay mật khẩu.
+3. Chạy AC-04, so lại quyền và đối tượng trước và sau. Nếu lệch, dừng đề xuất triển khai và sửa kịch bản hoàn tác trên bản sao trước.
 
 ## Điểm chưa chốt
 
