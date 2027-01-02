@@ -28,4 +28,4 @@ Truy vấn order trả null cho thành viên không sở hữu đơn phòng. C�
 
 ## Triển khai và kiểm chứng
 
-Linux đạt 64/64 Node, 14/14 mock, 60 mã khớp. Hai máy chủ MySQL 8.0.46 với Docker CLI mô phỏng và dữ liệu mẫu đạt cả bốn dòng PASS BE-22M, gồm gỡ thủ tục và quyền. Chờ xác nhận bản sao Windows. Dev43 gốc vẫn chỉ đọc.
+Linux đạt 64/64 Node, 14/14 mock, 60 mã khớp. Hai máy chủ MySQL 8.0.46 với Docker CLI mô phỏng và dữ liệu mẫu đạt cả bốn dòng PASS BE-22M, gồm gỡ thủ tục và quyền. Windows đạt 64/64 Node, 14/14 mock, cả bốn dòng PASS BE-22M và dọn container. Tiếp tục [BE-22N](BE-22N.md). Dev43 gốc vẫn chỉ đọc.
