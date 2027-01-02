@@ -40,7 +40,17 @@ WITH scope AS (
  UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'build_to_cart' AS object_name
  UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'food_poll' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'invite_reply' AS object_name
+ UNION ALL
  SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_control' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_create' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_invite' AS object_name
+ UNION ALL
+ SELECT 'PROCEDURE' AS kind, 'gear_write' AS db_name, 'room_manage' AS object_name
 ), objects AS (
  SELECT r.ROUTINE_TYPE AS kind,r.ROUTINE_SCHEMA AS db_name,r.ROUTINE_NAME AS object_name
  FROM information_schema.ROUTINES r JOIN scope s ON r.ROUTINE_SCHEMA=s.db_name

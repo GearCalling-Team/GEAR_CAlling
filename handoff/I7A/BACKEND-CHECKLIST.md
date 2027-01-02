@@ -69,7 +69,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-18 trên Docker Windows đạt đến T132, đã xóa container tạm.
 - [x] BE-21 · Đối chiếu quyền 5 bảng Shop, thử có và thiếu dữ liệu trên MySQL Linux.
 - [x] [BE-21](BE-21.md) · Windows kết nối đạt, danh mục trống. Product và SKU bị chặn do thiếu dữ liệu.
-- [ ] [BE-21B](BE-21B.md) · Nhập mẫu một lần và chạy lại check:dev43 trên Windows.
+- [x] [BE-21B](BE-21B.md) · Windows nhập mẫu, đối chiếu danh sách và một sản phẩm, SKU, giá và tình trạng còn hàng đạt.
+- [ ] [BE-22A](BE-22A.md) · Đối chiếu 23 thủ tục bằng metadata Dev43, chưa cấp quyền hoặc gọi thủ tục.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
