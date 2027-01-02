@@ -32,17 +32,34 @@ function group(rows) {
 }
 
 export function mysqlCatalog(pool, food=false) {
-  const view = food ? 'gear_read_lab.food_live' : 'gear_read_lab.shop_live'
+  return catalogFrom(pool,food ? 'gear_read_lab.food_live' : 'gear_read_lab.shop_live')
+}
+
+// BE-21 diagnostic only. Same public projection and filters as I5C shop_live.
+export function readOnlyShop(connection) {
+  return catalogFrom(connection,`(
+    SELECT p.id product_id,p.name product_name,p.image_url,c.id category_id,c.slug category_slug,c.name category_name,
+      b.id brand_id,b.name brand_name,s.id sku_id,s.code,s.variant,s.specs,s.unit_price,s.status,s.version sku_version,
+      (COALESCE(i.on_hand,0)>0) available
+    FROM gear_calling_dev.products p JOIN gear_calling_dev.categories c ON c.id=p.category_id
+    JOIN gear_calling_dev.skus s ON s.product_id=p.id
+    LEFT JOIN gear_calling_dev.brands b ON b.id=p.brand_id
+    LEFT JOIN gear_calling_dev.inventory i ON i.sku_id=s.id
+    WHERE p.kind='GEAR' AND s.status='LIVE' AND s.unit_price IS NOT NULL
+  )`)
+}
+
+function catalogFrom(pool,view) {
   const query = listing.replaceAll('gear_read_lab.shop_live',view)
   async function product(id) {
     if (!validId(id)) return null
     const [rows] = await pool.execute(
-      `SELECT * FROM ${view} WHERE product_id=CAST(? AS UNSIGNED) ORDER BY sku_id`, [id])
+      `SELECT * FROM ${view} AS source WHERE product_id=CAST(? AS UNSIGNED) ORDER BY sku_id`, [id])
     return group(rows)[0] ?? null
   }
   return {
     async check() {
-      await pool.execute(`SELECT product_id FROM ${view} LIMIT 1`)
+      await pool.execute(`SELECT product_id FROM ${view} AS source LIMIT 1`)
     },
     async products({ filter, page }) {
       const f = filter ?? {}
@@ -66,7 +83,7 @@ export function mysqlCatalog(pool, food=false) {
     async sku(id) {
       if (!validId(id)) return null
       const [rows] = await pool.execute(
-        `SELECT * FROM ${view} WHERE product_id=(SELECT product_id FROM ${view} WHERE sku_id=CAST(? AS UNSIGNED)) ORDER BY sku_id`, [id])
+        `SELECT * FROM ${view} AS source WHERE product_id=(SELECT product_id FROM ${view} AS source WHERE sku_id=CAST(? AS UNSIGNED)) ORDER BY sku_id`, [id])
       const item = group(rows)[0]
       const sku = item?.skus.find(s => s.id === id)
       return sku ? { ...sku, product: item } : null

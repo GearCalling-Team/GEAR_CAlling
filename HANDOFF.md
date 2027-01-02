@@ -1,6 +1,8 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-18](handoff/I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên Linux và Docker Windows. [BE-19 và BE-20](handoff/I7A/BE-19-20.md) đang rà P0. Chờ đối chiếu BE-20B trước khi nối Dev43.
+**02/01 · [BE-21](handoff/I7A/BE-21.md)** · Đã đối chiếu quyền gear_dev. Thử Shop chỉ đọc trên LAB đạt. Dev43 chờ chạy trên máy Windows.
+
+**02/01 · [BE-18](handoff/I7A/BE-18.md)** · SOC-057–060 đạt T124–T132 trên Linux và Docker Windows. [BE-19 và BE-20](handoff/I7A/BE-19-20.md) đang rà P0. BE-20B còn thiếu kiểm kê quản trị cho các thủ tục.
 
 **02/01 · [BE-17](handoff/I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 đạt trên MySQL Linux và Docker Windows. Chốt SQL + Docker LAB, Dev43 vẫn chỉ đọc.
 

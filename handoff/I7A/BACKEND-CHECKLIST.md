@@ -67,6 +67,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] Xác nhận BE-17 trên Docker Windows ngày 02/01, T115–T123 đạt và container tạm đã xóa.
 - [x] [BE-18](BE-18.md) · SOC-057–060 qua MySQL Linux tạm, T124–T132.
 - [x] BE-18 trên Docker Windows đạt đến T132, đã xóa container tạm.
+- [x] BE-21 · Đối chiếu quyền 5 bảng Shop, thử có và thiếu dữ liệu trên MySQL Linux.
+- [ ] [BE-21](BE-21.md) · Chạy npm run check:dev43 trên Windows, ghi riêng kết quả môi trường và dữ liệu.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
