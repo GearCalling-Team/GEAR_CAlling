@@ -1,8 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**02/01 · [DB-17](I7A/BE-17.md)** · SQL LAB đạt đến T123 trên MySQL 8.0.46. Đã sửa bước chờ Docker. Chờ xác nhận lại trên Docker Desktop Windows. Dev43 chỉ đọc.
+**02/01 · [DB-17](I7A/BE-17.md)** · SQL LAB đạt đến T123 trên MySQL 8.0.46. Docker Windows đạt, container tạm đã xóa. Chuyển LAB sang bảo trì. Dev43 chỉ đọc.
 
-**01/01 · [BE-17](I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 qua MySQL Linux tạm. Chờ Docker Windows.
+**02/01 · [BE-17](I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 đạt trên MySQL Linux và Docker Windows. Chốt SQL + Docker LAB, Dev43 vẫn chỉ đọc.
 
 **01/01 · [BE-16](I7A/BE-16.md)** · ROM-032–033 và BUD-034–035. T105–T114 qua MySQL Linux và Docker Windows.
 
