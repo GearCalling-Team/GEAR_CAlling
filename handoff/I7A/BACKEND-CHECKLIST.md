@@ -64,7 +64,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] BE-16 trên Docker Windows qua T114, 31/31 Node và 14/14 HTTP mock.
 - [ ] Rà couponCode, phiên bản và chính sách phí khi giỏ rỗng.
 - [x] [BE-17](BE-17.md) · GAM-054–056 qua MySQL Linux tạm, T115–T123.
-- [ ] Xác nhận BE-17 trên Docker Windows. Rà rank với FE, tín hiệu 2–5 giây và giới hạn dữ liệu do trình duyệt gửi.
+- [x] Xác nhận BE-17 trên Docker Windows ngày 02/01, T115–T123 đạt và container tạm đã xóa.
+- [ ] Rà rank với FE, tín hiệu 2–5 giây và giới hạn dữ liệu do trình duyệt gửi.
 - [ ] Rà requestKey, recipientId, declineInvite, hiển thị lịch chơi và vai trò.
 - [ ] Rà closeFoodPoll, unvoteFood, giá khi duyệt, hiển thị phiếu và phiên bản trước khi chốt SDL.
 - [ ] Duyệt RoleInput, StockInput và hợp đồng đề xuất. Rà quyền kho riêng và hoàn theo dòng.
