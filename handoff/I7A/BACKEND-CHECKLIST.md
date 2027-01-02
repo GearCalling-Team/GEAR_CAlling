@@ -65,6 +65,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [ ] Rà couponCode, phiên bản và chính sách phí khi giỏ rỗng.
 - [x] [BE-17](BE-17.md) · GAM-054–056 qua MySQL Linux tạm, T115–T123.
 - [x] Xác nhận BE-17 trên Docker Windows ngày 02/01, T115–T123 đạt và container tạm đã xóa.
+- [x] [BE-18](BE-18.md) · SOC-057–060 qua MySQL Linux tạm, T124–T132.
+- [ ] Xác nhận BE-18 trên Docker Windows và rà Idempotency-Key với FE.
+- [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
 - [ ] Rà rank với FE, tín hiệu 2–5 giây và giới hạn dữ liệu do trình duyệt gửi.
 - [ ] Rà requestKey, recipientId, declineInvite, hiển thị lịch chơi và vai trò.
 - [ ] Rà closeFoodPoll, unvoteFood, giá khi duyệt, hiển thị phiếu và phiên bản trước khi chốt SDL.
