@@ -79,7 +79,9 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] [BE-22E](BE-22E.md) · Phục hồi theo seed và kiểm tra HTTP GraphQL me, myCart trên hai MySQL Linux với Docker CLI mô phỏng.
 - [x] Windows đạt `npm run check:dev43:restore` theo phạm vi seed Dev43. Kiểm tra HTTP trên bản sao, đã hoàn tác và xóa container.
 - [x] [BE-22F](BE-22F.md) · Đăng nhập, sửa giỏ, từ chối sai chủ, giá và tồn, đăng nhập lại, gỡ quyền trên MySQL Linux với Docker CLI mô phỏng.
-- [ ] Windows chạy `npm run check:dev43:cart`. Rà nguy cơ tồn thay đổi sau kiểm tra trước khi ghi. Chưa cài BE-22C lên Dev43.
+- [x] BE-22F Windows qua đăng nhập, giỏ, giới hạn tồn cố định, thu hồi, gỡ quyền và hoàn tác.
+- [x] [BE-22G](BE-22G.md) · Tái hiện chênh tồn trên thủ tục tham chiếu Linux và thử khóa dòng tồn kho.
+- [ ] Windows chạy lại `npm run check:dev43:cart`, ghi riêng kết quả thủ tục phục hồi và ứng viên. Chưa triển khai thay đổi lên Dev43.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.

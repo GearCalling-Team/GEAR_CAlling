@@ -1,6 +1,8 @@
 # Tuần 53 · 28/12/2026–03/01/2027
 
-**02/01 · [BE-22F](I7A/BE-22F.md)** · Đăng nhập và ghi giỏ qua GraphQL trên bản sao. Chờ Windows chạy `npm run check:dev43:cart`. Dev43 vẫn chỉ đọc.
+**02/01 · [BE-22G](I7A/BE-22G.md)** · Tái hiện tồn thay đổi khi ghi giỏ trên Linux. Thủ tục thử nghiệm đã chặn. Chờ Windows chạy `npm run check:dev43:cart`.
+
+**02/01 · [BE-22F](I7A/BE-22F.md)** · Đăng nhập và ghi giỏ qua GraphQL trên bản sao. Đạt trên Docker Windows với tồn cố định. Dev43 vẫn chỉ đọc.
 
 **02/01 · [BE-22E](I7A/BE-22E.md)** · Phục hồi logic theo seed và đọc me, myCart qua GraphQL trên bản sao. Đạt trên Docker Windows, gồm thu hồi phiên, mất kết nối và hoàn tác. Dev43 vẫn chỉ đọc.
 
