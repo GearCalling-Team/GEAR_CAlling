@@ -1,6 +1,6 @@
 # GEAR_CAlling · 02/01/2027
 
-**02/01 · [BE-22D](handoff/I7A/BE-22D.md)** · Đối chiếu Dev43 chỉ đọc và thử IAM, giỏ, tồn với một SKU mẫu trong LAB. Chờ Windows chạy `npm run check:dev43:lab`.
+**02/01 · [BE-22D](handoff/I7A/BE-22D.md)** · Đối chiếu Dev43 chỉ đọc và thử IAM, giỏ, tồn với một SKU mẫu trong LAB. Đạt trên Docker Windows, gồm kiểm tra quyền, thu hồi phiên và hoàn tác. Dev43 vẫn chỉ đọc.
 
 **02/01 · [BE-21](handoff/I7A/BE-21.md)** · Shop đọc Dev43 qua GraphQL thành công sau khi nhập mẫu. [BE-21B](handoff/I7A/BE-21B.md) đạt trên Windows. [BE-22A](handoff/I7A/BE-22A.md) đã kiểm tra Dev43, 14 khớp, 3 lệch, 6 chưa thấy. [BE-22B](handoff/I7A/BE-22B.md) đã rà 20 mục trên Dev43. [BE-22C](handoff/I7A/BE-22C.md) đạt trên Docker Windows, gồm hai lần hoàn tác trong LAB. Shop đọc lại Dev43 thành công. Dev43 vẫn chỉ đọc.
 
