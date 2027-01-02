@@ -24,3 +24,7 @@ Chỉ cấp quyền SELECT và UPDATE theo cột cho tài khoản tạm be22h_wr
 ## Kết quả Linux
 
 Node 47/47, mock HTTP 14/14, khớp 60 mã. MySQL Community 8.0.46 qua TCP/TLS chạy hồi quy LAB đến T132. Hai máy chủ thử với seed BE-21B và thủ tục tham chiếu qua Docker CLI mô phỏng đã tái hiện lỗi cũ, xác nhận chờ khóa thật ở cả hai nhánh, gỡ quyền và hoàn tác. Chưa chạy Docker Windows cho BE-22H.
+
+## Windows · 02/01/2027
+
+Log chủ dự án đạt Node 47/47, HTTP mock 14/14, khớp 60 mã, hồi quy LAB đến T132. Gọi thẳng cart_set_line trong LAB từ chối thêm và sửa vượt tồn. Bản sao Dev43 vẫn tái hiện lỗi thủ tục gốc. Ứng viên chờ khóa, từ chối sau COMMIT và nhận đúng tồn sau ROLLBACK. Đã gỡ quyền, hoàn tác và xóa hai container tạm. Tiếp theo [BE-22I](BE-22I.md).

@@ -1,3 +1,5 @@
+import {checkoutMetadata,reportCheckout} from './checkout-contract.js'
+import {memberSchema} from './member-schema.js'
 import {verifyWrites} from './be22f.js'
 import {spawnSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
@@ -25,6 +27,10 @@ function capture() {
   step='read-only source, six schemas and BE-21B seed only'
   const before=read(mysql,preflight)
   const seed=checkSeed(before)
+  if (process.argv.includes('--be22f')) {
+    step='read-only Checkout and Order signatures'
+    reportCheckout(memberSchema().sql,read(mysql,checkoutMetadata))
+  }
   step='logical export in memory'
   // Only the approved seed tables carry rows. Auxiliary schemas supply definitions.
   const options='mysqldump --no-defaults --protocol=socket -uroot --default-character-set=utf8mb4 '+

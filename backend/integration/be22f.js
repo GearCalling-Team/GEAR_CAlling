@@ -1,3 +1,5 @@
+import {verifyInventoryWait} from './be22h.js'
+import {rehearseV2} from './be22i.js'
 import {probePool,verifyStockChange} from './be22g.js'
 import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
@@ -153,7 +155,8 @@ async function exercise({root,seed,stage,probe,port,ca},url) {
   compare((await a('removeCartLine',remove)).cart,0,4)
   assert.deepEqual(await b('myCart'),other)
   console.log('PASS BE-22F edit, logout, replay denied, login again, remove and unchanged stock')
-  await verifyStockChange({root,stage,probe,a,b,args,other,sql,stock,port,ca})
+  if (probe) await verifyStockChange({root,stage,probe,a,b,args,other,sql,stock,port,ca})
+  else await verifyInventoryWait({root,port,ca,stage,a,args,sql,stock})
 }
 
 export async function verifyWrites({root,seed,stage,port,ca}) {
@@ -172,7 +175,6 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     ...Object.entries(routes).flatMap(([key,procs])=>procs.map(p=>"GRANT EXECUTE ON PROCEDURE "+p+" TO 'be22f_"+key+"'@'%';")),
     ...shop.map(g=>"GRANT SELECT "+g+" TO 'be22f_shop'@'%';")].join('\n'))
   const pools={}
-  let server,stop
   try {
     for (const [key,password] of Object.entries(credentials)) {
       const pool=pools[key]=mysql.createPool({host:'127.0.0.1',port,ssl:{ca,rejectUnauthorized:true},
@@ -184,16 +186,24 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     }
     await assert.rejects(pools.self.query('CALL gear_service.cart_open(NULL)'),{errno:1370})
     await assert.rejects(pools.cart.query("CALL gear_identity.credential_snapshot('')"),{errno:1370})
-    const probe=probePool(pools.cart)
-    const app=await createApp(undefined,{sqlCatalog:readOnlyShop(pools.shop),
-      sqlMember:mysqlMember({...pools,cart:probe.adapter},undefined,undefined,{be22c:true})})
-    stop=app.stop
-    server=app.app.listen(0,'127.0.0.1')
-    await once(server,'listening')
-    await exercise({root,seed,stage,probe,port,ca},'http://127.0.0.1:'+server.address().port+'/graphql')
+    async function run(cartV2) {
+      const probe=cartV2?null:probePool(pools.cart)
+      const app=await createApp(undefined,{sqlCatalog:readOnlyShop(pools.shop),
+        sqlMember:mysqlMember(probe?{...pools,cart:probe.adapter}:pools,undefined,undefined,{be22c:true,cartV2})})
+      let server
+      try {
+        server=app.app.listen(0,'127.0.0.1')
+        await once(server,'listening')
+        const progress=step=>stage(cartV2?'BE-22I v2 '+step:step)
+        await exercise({root,seed,stage:progress,probe,port,ca},'http://127.0.0.1:'+server.address().port+'/graphql')
+      } finally {
+        if (server) await new Promise(resolve=>server.close(resolve))
+        await app.stop()
+      }
+    }
+    await run(false)
+    await rehearseV2({root,stage,pool:pools.cart,exercise:()=>run(true)})
   } finally {
-    if (server) await new Promise(resolve=>server.close(resolve))
-    if (stop) await stop()
     await Promise.all(Object.values(pools).map(p=>p.end()))
   }
   stage('BE-22F remove clone-only grants')

@@ -47,7 +47,7 @@ function readCookie(req) {
 }
 
 // Deliver is a private test mailbox callback. No HTTP route returns a verification token.
-export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS', {be22c=false} = {}) {
+export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS', {be22c=false,cartV2=false} = {}) {
   async function call(key, statement, params) {
     const [sets] = await pools[key].execute(statement,params)
     return sets[0]
@@ -115,7 +115,7 @@ export function mysqlMember(pools, deliver, simulate = () => 'SUCCESS', {be22c=f
       }
     }
     const menu = pools.food && mysqlCatalog(pools.food,true)
-    const carts = sqlCarts(call, () => token, catalog, menu, be22c)
+    const carts = sqlCarts(call, () => token, catalog, menu, be22c, cartV2)
     const orders = checkoutService(pools, () => token, simulate)
     const lifecycle = orderService(pools, () => token)
     const stock = stockService(pools, () => token)

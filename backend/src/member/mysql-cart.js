@@ -4,7 +4,7 @@ import { fail } from './payload.js'
 const unsigned = s => typeof s === 'string' && /^[1-9][0-9]{0,19}$/.test(s) && BigInt(s)<=18446744073709551615n
 const status = rows => Object.values(rows[0] ?? {})[0]
 
-export function sqlCarts(call, session, catalog, menu, be22c=false) {
+export function sqlCarts(call, session, catalog, menu, be22c=false, cartV2=false) {
   async function read() {
     const rows = await call('self',be22c ? 'CALL gear_service.be22c_cart(?)' : 'CALL gear_read_lab.my_cart_read(?)',[session()])
     const head = rows[0]
@@ -55,7 +55,8 @@ export function sqlCarts(call, session, catalog, menu, be22c=false) {
       if (others+BigInt(qty)*BigInt(price)>999999999999999999n) fail('INVALID_INPUT','quantity')
     }
     const rows = await call(food?'foodCart':'cart',
-      food?'CALL gear_service.food_set_line(?,?,?,?,?,?)':'CALL gear_service.cart_set_line(?,?,?,?,?,?)',
+      food?'CALL gear_service.food_set_line(?,?,?,?,?,?)':
+        cartV2?'CALL gear_service.cart_set_line_v2(?,?,?,?,?,?)':'CALL gear_service.cart_set_line(?,?,?,?,?,?)',
       [session(),cart.id,cart.version,id,String(qty),price])
     const code = status(rows)
     if (code === 'SHORT') fail('OUT_OF_STOCK','quantity')
