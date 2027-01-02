@@ -22,3 +22,13 @@ Trong PowerShell ở gốc repo, chạy npm run check:procedures:dev43. Nhập m
 | TARGET_MISMATCH | Dừng. Đối chiếu phiên, cổng nội bộ 3306, MySQL 8.0.46, hai cờ chỉ đọc và scheduler OFF. |
 
 Trên Linux, 32/32 Node, 14/14 HTTP mock và 60 mã khớp. MySQL LAB 8.0.46 chạy BE-20 đủ 52 tên, BE-20B đủ 23 hàng API, BE-22A có 23 SIGNATURE_MATCH khi đúng cờ và 23 TARGET_MISMATCH khi scheduler ON. Lệnh npm đã thử với Docker CLI mô phỏng chuyển tới mysql TCP cục bộ. Chưa chạy Docker Desktop trên Dev43. Tiếp theo ưu tiên IAM, giỏ, đơn hàng và kho.
+
+## Windows · develop a32b28f · 02/01/2027
+
+Log của chủ dự án xác nhận đã kiểm tra 23 tên trên Dev43. Không có TARGET_MISMATCH. Có 14 SIGNATURE_MATCH, 3 REVIEW_PARAMETERS và 6 MISSING_OR_NOT_VISIBLE. [Phân tích và bước tiếp](BE-22B.md).
+
+- gear_identity khớp credential_snapshot, enroll_member, open_session.
+- gear_service khớp cart_open, cart_set_line, catalog_status, receive_stock, room_lock, session_logout.
+- gear_write khớp build_save, build_to_cart, food_poll, room_create, room_manage.
+
+Chưa chạy nghiệp vụ ghi hoặc chứng minh tài khoản ứng dụng được phép EXECUTE.

@@ -17,3 +17,14 @@ test('BE-22A / FR-IAM-005 · procedure inventories cover all LAB API grants',()=
     assert.deepEqual(actual,expected,file)
   }
 })
+
+test('BE-22B · all nine Dev43 gaps and eleven supporting procedures are checked read-only',()=>{
+  const text=readFileSync(new URL('../../handoff/I7A/BE-22B.sql',import.meta.url),'utf8').replace(/^--.*$/gm,'')
+  const ids=Array.from(text.matchAll(/SELECT '(gear_\w+)'(?: AS db_name)?,\s*'(\w+)'(?: AS proc_name)?,\s*'(\w+)'/g))
+  assert.equal(ids.length,20)
+  assert.equal(new Set(ids.map(([,s,p])=>s+'.'+p)).size,20)
+  assert.deepEqual(ids.filter(m=>['DELTA','UNRESOLVED'].includes(m[3])).map(m=>m[2]).sort(),
+    ['catalog_edit','check_quantity','combo_draft','food_set_line','invite_reply','quoted_order','quoted_room','room_control','room_invite'])
+  assert.doesNotMatch(text,/\b(CALL|ALTER|INSERT|UPDATE|DELETE|DROP|CREATE|GRANT|REVOKE|ROUTINE_DEFINITION)\b/i)
+  assert.equal(text.split(';').length,2)
+})
