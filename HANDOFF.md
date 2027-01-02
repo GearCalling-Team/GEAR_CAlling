@@ -1,6 +1,6 @@
-# GEAR_CAlling · 01/01/2027
+# GEAR_CAlling · 02/01/2027
 
-**01/01 · [BE-17](handoff/I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 qua MySQL Linux tạm. Chờ Docker Windows.
+**02/01 · [BE-17](handoff/I7A/BE-17.md)** · GAM-054–056, Reaction Time và bảng hạng phòng. T115–T123 đạt trên MySQL Linux và Docker Windows. Chốt SQL + Docker LAB, Dev43 vẫn chỉ đọc.
 
 **01/01 · [BE-16](handoff/I7A/BE-16.md)** · ROM-032–033 và BUD-034–035. T105–T114 qua MySQL Linux và Docker Windows.
 
