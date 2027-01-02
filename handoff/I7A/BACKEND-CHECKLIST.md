@@ -78,7 +78,8 @@ Giữ ngày QA, xác nhận Windows và rà điều kiện tích hợp riêng.
 - [x] Windows đạt `npm run check:dev43:lab` với một SKU mẫu, hai chủ giỏ giả, thu hồi phiên và hoàn tác. Đã xóa container tạm.
 - [x] [BE-22E](BE-22E.md) · Phục hồi theo seed và kiểm tra HTTP GraphQL me, myCart trên hai MySQL Linux với Docker CLI mô phỏng.
 - [x] Windows đạt `npm run check:dev43:restore` theo phạm vi seed Dev43. Kiểm tra HTTP trên bản sao, đã hoàn tác và xóa container.
-- [ ] BE-22F (đề xuất P0) · Thử đăng nhập và ghi giỏ qua GraphQL trên bản sao. Kiểm tra giá, tồn, quyền và lưu giỏ sau đăng nhập lại. Chưa triển khai BE-22C lên Dev43.
+- [x] [BE-22F](BE-22F.md) · Đăng nhập, sửa giỏ, từ chối sai chủ, giá và tồn, đăng nhập lại, gỡ quyền trên MySQL Linux với Docker CLI mô phỏng.
+- [ ] Windows chạy `npm run check:dev43:cart`. Rà nguy cơ tồn thay đổi sau kiểm tra trước khi ghi. Chưa cài BE-22C lên Dev43.
 - [ ] Rà Idempotency-Key với FE.
 - [ ] [BE-20B](BE-20B-dev43.sql) · Đối chiếu 18 thủ tục và danh mục Dev43 với phiên đủ quyền xem metadata.
 - [ ] [BE-19 và BE-20](BE-19-20.md) · Đã rà 5 P0 và thử script metadata trên LAB. Còn đối chiếu Dev43 và các FR khác.
