@@ -8,6 +8,8 @@
 
 ## Git và dữ liệu
 
+- Mật khẩu Dev43 do chủ dự án tự đặt và nhập tại máy. Không tự sinh, đặt lại, thay đổi hay lưu mật khẩu của root, gear_dev hoặc tài khoản dịch vụ Dev43. Không yêu cầu gửi mật khẩu qua chat.
+
 - Nhánh công việc xuất phát từ develop. Tạo pull request về develop. Nhánh main dành cho bản ổn định. Đặt tên theo mẫu feature/fod-001-menu-management khi triển khai từng yêu cầu.
 - Dữ liệu dùng cho kiểm thử phải là dữ liệu giả. Không đưa mật khẩu, token, tệp môi trường thật, ảnh cá nhân, dữ liệu xuất từ MySQL hoặc báo cáo chứa dữ liệu cá nhân vào repository.
 - Không chạy DDL trên pc_picker. Chưa có quy trình triển khai được xác nhận. Khai báo mọi thay đổi schema và ảnh hưởng đến dữ liệu trong pull request.

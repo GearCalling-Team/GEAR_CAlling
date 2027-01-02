@@ -2,6 +2,16 @@
 
 02/01/2027 · FR-CAT-003–005, FR-IAM-005. Windows đã kết nối BE-21 và xác nhận danh sách trống. Workbench trả 0 cho cả categories, brands, products, skus, inventory. Hai truy vấn chi tiết đang BLOCKED vì thiếu dữ liệu. Một lần đăng nhập khác bị từ chối.
 
+## Kiểm tra trước khi nhập
+
+Hai lần thử trên Windows tại d56328e dừng trước backup. Chưa đủ bằng chứng kết luận sai mật khẩu. Chạy npm run check:seed:dev43 trên Windows với mật khẩu root MySQL hiện có do bạn quản lý. Lệnh chỉ kiểm tra kết nối và điều kiện nhập, không chạy backup, thay đổi cờ máy chủ hoặc ghi dữ liệu. Không gửi mật khẩu qua chat.
+
+- ER_ACCESS_DENIED_ERROR (1045) ở bước root login cho biết MySQL từ chối đăng nhập. Dừng và kiểm tra tài khoản root trên đúng container. Không tự đổi mật khẩu.
+- PASS root login kèm STOP preflight cho biết đăng nhập đã đạt. Kiểm tra tên điều kiện được in. Không xóa dữ liệu hoặc chỉnh cờ để qua bước này.
+- PASS BE-21B preflight mới chuyển sang lệnh nhập riêng bên dưới.
+
+Linux MySQL 8.0.46 với Docker CLI giả lập đã thử 1045, kiểm tra chỉ đọc, nhập thành công và từ chối nhập lại. Chờ Windows xác nhận trên Docker Desktop.
+
 ## Chạy một lần trên Windows
 
 Chỉ dùng cho Dev43 cá nhân có danh mục trống. Đóng phiên quản trị có thể ghi khác. Kiểm tra đúng Docker Desktop và cổng 127.0.0.1:3309. Từ gốc dự án chạy npm run seed:dev43 và nhập mật khẩu root MySQL cục bộ tại lời nhắc ẩn. Sau PASS, chạy npm run check:dev43 với gear_dev. Không dùng root cho backend. Không chạy riêng shop.sql trong Workbench.
