@@ -39,3 +39,19 @@ export function reportCheckout(sql,output) {
   console.log('INFO Checkout/Order signatures | '+(result.length-missing.length)+'/10 match | execution NOT RUN')
   if (missing.length) console.log('REVIEW '+missing.map(([target,state])=>target+'='+state).join(' '))
 }
+
+// Names only. A related procedure is never an automatic substitute.
+export const relatedMetadata=`START TRANSACTION READ ONLY;
+SELECT CONCAT(routine_schema,'.',routine_name)
+FROM information_schema.routines
+WHERE routine_type='PROCEDURE'
+AND routine_schema IN ('gear_service','gear_write','gear_frame','gear_calling_dev','ops005_lab','gear_identity')
+AND routine_name REGEXP 'checkout|delivery|order|quote|receipt|room_sale'
+ORDER BY 1;
+ROLLBACK;`
+
+export function relatedNames(output) {
+  const names=output.trim().split(/\r?\n/).filter(n=>n && !targets.includes(n))
+  if(names.some(n=>!/^\w+\.\w+$/.test(n))) throw Error('Invalid routine name')
+  return names.join(' ') || 'none'
+}

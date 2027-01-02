@@ -1,3 +1,4 @@
+import {withPreview,verifyPreview} from './be22j.js'
 import {verifyInventoryWait} from './be22h.js'
 import {rehearseV2} from './be22i.js'
 import {probePool,verifyStockChange} from './be22g.js'
@@ -44,6 +45,8 @@ export function checkDependencies(root,stage) {
 const cart='id version subtotal lines{id skuId quantity seenPrice addedBy{id}}'
 const payload='cart{'+cart+'} errors{code}'
 const docs={
+  deliveryQuote:'query($i:DeliveryQuoteInput!){deliveryQuote(input:$i){fee mode requiresApproval}}',
+  checkoutPreview:'query($i:CheckoutPreviewInput!){checkoutPreview(input:$i){cartId cartVersion subtotal deliveryFee discount total quoteToken}}',
   login:'mutation($i:LoginInput!){login(input:$i){account{id} errors{code}}}',
   logout:'mutation{logout{ok errors{code}}}',
   ensureMyCart:'mutation{ensureMyCart{'+payload+'}}',
@@ -60,9 +63,9 @@ function browser(url) {
     assert.equal(res.status,200)
     const {data,errors}=await res.json()
     const value=data?.[op]
-    if (op==='myCart') {
+    if (['myCart','deliveryQuote','checkoutPreview'].includes(op)) {
       assert.deepEqual(errors?.map(e=>e.extensions.code)??[],expected?[expected]:[])
-      if (expected) assert.equal(value,null)
+      if (expected) assert.equal(op==='myCart'?value:data,null)
     } else {
       assert.equal(errors,undefined)
       if (Array.isArray(expected)) {
@@ -144,6 +147,7 @@ async function exercise({root,seed,stage,probe,port,ca},url) {
   stage('BE-22F edit, logout, replay and persistence')
   const {cart:edited}=await a('setCartLine',edit)
   compare(edited,2,3)
+  if (!probe) await verifyPreview({a,b,edited,root,stage,skuId,seed,owner:first.id})
   assert.equal((await a('logout')).ok,true)
   await a('myCart',undefined,'UNAUTHENTICATED')
   assert.deepEqual(await b('myCart'),other)
@@ -163,7 +167,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
   targetPort('127.0.0.1:'+port)
   checkDependencies(root,stage)
   stage('BE-22F dependencies and isolated grants')
-  const credentials=Object.fromEntries([...Object.keys(routes),'shop'].map(role=>[role,secret()]))
+  const credentials=Object.fromEntries([...Object.keys(routes),'shop','delivery','preview'].map(role=>[role,secret()]))
   const users=Object.keys(credentials).map(key=>"'be22f_"+key+"'@'%'")
   const names=[...owners,...Object.keys(credentials).map(key=>'be22f_'+key)].map(s=>"'"+s+"'").join(',')
   const absent=()=>assert.equal(root(`SELECT (SELECT COUNT(*) FROM mysql.user WHERE User IN (${names})),
@@ -189,7 +193,7 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
     async function run(cartV2) {
       const probe=cartV2?null:probePool(pools.cart)
       const app=await createApp(undefined,{sqlCatalog:readOnlyShop(pools.shop),
-        sqlMember:mysqlMember(probe?{...pools,cart:probe.adapter}:pools,undefined,undefined,{be22c:true,cartV2})})
+        sqlMember:{...mysqlMember(probe?{...pools,cart:probe.adapter}:pools,undefined,undefined,{be22c:true,cartV2}),previewEnabled:cartV2}})
       let server
       try {
         server=app.app.listen(0,'127.0.0.1')
@@ -202,7 +206,10 @@ export async function verifyWrites({root,seed,stage,port,ca}) {
       }
     }
     await run(false)
-    await rehearseV2({root,stage,pool:pools.cart,exercise:()=>run(true)})
+    await rehearseV2({root,stage,pool:pools.cart,exercise:()=>withPreview({root,port,seed,stage},async()=>{
+      await assert.rejects(pools.preview.query('SELECT * FROM gear_delivery_lab.quote_cache LIMIT 0'),{errno:1142})
+      await run(true)
+    })})
   } finally {
     await Promise.all(Object.values(pools).map(p=>p.end()))
   }

@@ -1,4 +1,4 @@
-import {checkoutMetadata,reportCheckout} from './checkout-contract.js'
+import {checkoutMetadata,reportCheckout,relatedMetadata,relatedNames} from './checkout-contract.js'
 import {memberSchema} from './member-schema.js'
 import {verifyWrites} from './be22f.js'
 import {spawnSync} from 'node:child_process'
@@ -30,6 +30,7 @@ function capture() {
   if (process.argv.includes('--be22f')) {
     step='read-only Checkout and Order signatures'
     reportCheckout(memberSchema().sql,read(mysql,checkoutMetadata))
+    console.log('INFO BE-22J related names only | '+relatedNames(read(mysql,relatedMetadata)))
   }
   step='logical export in memory'
   // Only the approved seed tables carry rows. Auxiliary schemas supply definitions.
