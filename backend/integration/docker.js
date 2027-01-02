@@ -5,6 +5,9 @@ import { bootstrap, verifyShop } from './shop.js'
 import { memberSchema } from './member-schema.js'
 import { verifyMember } from './member.js'
 
+import { installCandidate, rollbackCandidate } from './be22c.js'
+
+const be22c = process.argv.includes('--be22c')
 const image = 'mysql:8.0.46'
 const secret = () => randomBytes(32).toString('hex')
 let stage = 'Docker Desktop'
@@ -55,16 +58,27 @@ try {
   stage = 'install isolated core, Shop view and member procedures'
   const password = secret()
   const member = memberSchema()
-  docker(['exec','-i',id,'sh','-c',
-    'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --protocol=socket --default-character-set=utf8mb4 -uroot'],
-    { input:bootstrap(password) + "\n" + member.sql, timeout:90000 })
+  const execute = input => docker(['exec','-i',id,'sh','-c',
+    'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --protocol=socket --default-character-set=utf8mb4 -uroot -NB'],
+    { input, timeout:90000 })
+  execute(bootstrap(password) + "\n" + member.sql)
+  if (be22c) {
+    stage = 'BE-22C install, rollback and reinstall'
+    installCandidate(execute)
+    rollbackCandidate(execute)
+    installCandidate(execute)
+  }
   const ca = docker(['exec',id,'cat','/var/lib/mysql/ca.pem'])
   stage = 'verify Shop over HTTP and TLS'
   if (cancelled) throw new Error('CANCELLED')
   await verifyShop(port, password, ca)
   stage = 'verify SQL member, orders, stock, roles, catalog, builder, food, rooms, budget and game'
   if (cancelled) throw new Error('CANCELLED')
-  await verifyMember(port, ca, password, member.logins)
+  await verifyMember(port, ca, password, member.logins, be22c)
+  if (be22c) {
+    stage = 'BE-22C restore LAB grants and remove candidates'
+    rollbackCandidate(execute)
+  }
 } catch (error) {
   console.error('FAIL', stage, error.code ?? error.message.split('\n')[0].slice(0,80))
   if (stage === 'Docker Desktop' && error.message === 'ENOENT') {

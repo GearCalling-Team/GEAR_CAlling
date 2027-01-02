@@ -10,7 +10,7 @@
 | gear_write.room_invite | LAB thêm p_rv ở vị trí 3, tăng phiên bản và trả hạn mời. | So tham số Dev và kiểm soát thay đổi đồng thời. |
 | gear_write.invite_reply | LAB thêm p_rv ở vị trí 3 và tách xử lý người nhận với link. | Giữ kiểm tra đúng người nhận, hết hạn và phiên bản. |
 
-Đây là khác biệt giữa các tệp nguồn và LAB. Chưa biết chính xác chữ ký Dev43 cho đến khi nhận nhóm DELTA.
+Dev43 xác nhận lần lượt 7, 4, 5 tham số so với LAB 4, 5, 6. Cả hai thủ tục mời trên Dev43 đều thiếu p_rv.
 
 ## Sáu tên chưa thấy
 
@@ -28,4 +28,8 @@
 2. Đơn hàng. Rà delivery_quote, checkout_preview, checkout_status, host_room và receipt. Đối chiếu giao dịch và rollback trên bản sao trước khi đề xuất mở ghi.
 3. CANDIDATE chỉ là tên gợi ý hoặc trùng tên ở schema khác. So hành vi trước khi đề xuất ánh xạ hoặc migration. Không cấp root cho ứng dụng.
 
-Linux MySQL 8.0.46, Docker CLI giả lập, BE-22A giữ 23 kết quả khớp trên LAB. BE-22B trả 20 mục đích danh và 19 tên gợi ý trên LAB. request_link không có trong bootstrap LAB. Node 33/33 và HTTP mock 14/14. Chưa chạy BE-22B trên Dev43.
+Linux MySQL 8.0.46, Docker CLI giả lập, BE-22A giữ 23 kết quả khớp trên LAB. BE-22B trả 20 mục đích danh và 19 tên gợi ý trên LAB. request_link không có trong bootstrap LAB. Node 33/33 và HTTP mock 14/14. 
+
+## Kết quả Dev43 ngày 02/01/2027
+
+Trong 20 mục đích danh, thấy request_link, redeem_link, party_actor và party_right. Ba DELTA như trên. Sáu tên UNRESOLVED, hai SELF và năm CHECKOUT chưa thấy hoặc chưa hiển thị. Chỉ đối chiếu tham số, chưa xác minh thân thủ tục hay quyền chạy. Không cộng lại sáu tên đã kiểm ở BE-22A. Chưa có căn cứ dùng checkout_order hoặc checkout_room thay cho luồng có báo giá. Xem [BE-22C](BE-22C.md).
